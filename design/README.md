@@ -1,32 +1,17 @@
-# RigorLoop engineering model
+# RigorLoop design
 
-This is the current repository-held engineering definition. The reusable method lives in [rem/](../rem/README.md); this tree records its application to RigorLoop. Entity status, review applicability and implementation claims retain their explicit scope. A relocation or generated view does not approve a draft or establish implementation.
+Start with the question you need to answer. Open the [architecture browser](architecture/views/browser/index.html#home) from a local checkout to search the model by name or ID, follow relationships, and inspect diagrams offline. The links below also work when reading the Markdown on GitHub.
 
-| Domain | Owns | Start here |
-| --- | --- | --- |
-| Requirements | IR, SR, AR and governed Scenarios | [Requirement model](requirements/README.md) |
-| System design | Features and logical Functions | [System model](system/README.md) |
-| Architecture | Modules, Interfaces, realization and composition | [Architecture model](architecture/README.md) |
-| Support | Representation, repository practices and shared testing rules | [Support](support/README.md) |
+| Question | Where to look |
+| --- | --- |
+| What must the system do, for whom, and under what conditions? | [Requirements and stakeholder scenarios](requirements/README.md). Each system requirement includes acceptance criteria. |
+| Which behavior delivers that outcome? | [Features and functions](system/README.md). A feature names a capability and its functions describe the behavior that realizes it. |
+| Who owns the behavior or the contract between components? | [Architecture composition](architecture/composition.md) for cooperation and [ownership](support/ownership.md#detailed-contracts) for the detailed contract. |
+| What would demonstrate the behavior? | [System test design](support/test-design/system-test-design.md) gives the expected observations. [Validation](support/validation.md) identifies executable checks and coverage gaps. |
+| How should I edit a record or a diagram? | Use the [model representation](support/README.md) for record fields and relationship ownership, or the [view guide](architecture/views/README.md#generate-and-check) to regenerate a diagram. |
 
-```text
-design/
-├── requirements/     IR → SR → AR; Scenarios
-├── system/           Features and Functions
-├── architecture/
-│   ├── modules/      Module records, detailed contracts and realization
-│   ├── interfaces/   Interface records and realization
-│   ├── composition.md
-│   └── views/        Generated projections and browser
-└── support/          Schemas, development, validation and shared test rules
-```
+For example, to change how agents resume work, start with the [change-control workflow](architecture/modules/MOD-017-engineering-governance/modules/MOD-006-engineering-change-control/workflow.md), then follow the resumption scenario in the system test design. To find a requirement's source, search its ID in the browser and open the linked JSON record.
 
 ## Model boundaries
 
-Requirements define obligations; System Design defines logical behavior; Architecture Design defines accountable boundaries and realization. Stable entity IDs survive display-name and location changes. Author each relationship once and derive inverse views.
-
-Detailed Markdown contracts remain beside their responsible Module or Interface. [Ownership](support/ownership.md) defines their status and maps current responsibilities; [architecture composition](architecture/composition.md) retains system-wide cooperation and integrated acceptance. Contract clause IDs remain source-qualified references, not new REM entities. Repository check execution is supporting practice, distinct from product model conformance.
-
-Current definitions, applicable rationale and design proof intent belong here. CLI-managed local records own mutable Change state, review judgments and execution results; bulky evidence lives in the artifact store. Current meaning is readable without the operational database. Historical assessments keep their original subjects and are not promoted by this consolidation.
-
-The [architecture browser](architecture/views/browser/index.html) projects owned entity, realization and supporting design sources. It is a view of this model, not an independently authored design. See [view documentation](architecture/views/README.md) for generation and limitations.
+Edit the record that owns the fact. Requirements own obligations, Features own their realizing Functions, and Functions identify their accountable Modules. The browser derives reverse relationships and diagrams from those records. The reusable engineering method lives in [REM](../rem/README.md). Actual executions, review judgments, and verification results belong to the project-local Change.
