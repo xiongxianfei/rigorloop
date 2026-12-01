@@ -26,6 +26,9 @@ export function createInput(overrides = {}) {
     }, ...overrides,
   });
 }
+export function updateInput(revision, input) {
+  return createInput({ expected_revision: revision, input });
+}
 export function invoke(root, words, input, extra = []) {
   const args = [...words, '--root', root, '--change', 'navigation', '--format', 'json', ...extra];
   if (input !== undefined) args.push('--input', '-');

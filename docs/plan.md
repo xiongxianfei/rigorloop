@@ -9,6 +9,8 @@ An unavailable record or a compatibility heading does not establish current life
 
 ## Recent plans
 
+- [Reduce test fixture noise](plans/2026-12-01-test-surface.md) — Change `2026-12-01-test-surface`.
+
 - [Reduce noise in the engineering design](plans/2026-12-01-design-reading-surface.md) — Change `2026-12-01-design-reading-surface`.
 
 - [Simplify the skill catalog and its delivery](plans/2026-12-01-lean-skill-delivery.md) — Change `2026-12-01-lean-skill-delivery`.

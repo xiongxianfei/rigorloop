@@ -28,7 +28,7 @@ Follow [Engineering definition ownership](../support/ownership.md). `design/requ
 
 The single [system test design](../support/test-design/system-test-design.md) owns scenario conditions and expected observations across Modules. Shared quality rules and navigation live alongside it. Separate catalog packages and local test-design sections are retired. Directory membership grants neither authority nor approval; the explicit contract registry remains a validation input, not another model inventory.
 
-Historical synthetic protocol JSON lives in `tests/fixtures/cli-contract-examples/`, with Records examples distinguished from general command examples. Change control owns its workflow example. Each namespace selects its current responsible contract. Historical payload identities and judgments are unchanged by relocation.
+Records owns the synthetic store for qualified v3 import. Its location and validation command are listed in [Validation](../support/validation.md#test-sources-groups-and-fixtures). Change control owns its workflow example.
 
 ### Validation source layout
 

@@ -166,12 +166,12 @@ def validate_model_path(root: Path, relative_path: str) -> tuple[ValidationIssue
 def validate_repository_examples(root: Path) -> tuple[tuple[str, ...], tuple[ValidationIssue, ...]]:
     """Check model-document examples and JSON syntax in declared owned namespaces.
 
-    Complete stored records and request/result semantics retain their schema and
-    interaction checks in the model example suites; syntax never grants approval.
+    The separate record-store validator checks the complete legacy fixture
+    against its schema and registry.
     """
     checked = []
     issues = []
-    for namespace in ("tests/fixtures/cli-contract-examples", "design/architecture/modules/MOD-017-engineering-governance/modules/MOD-006-engineering-change-control/examples"):
+    for namespace in ("tests/fixtures/legacy-v3", "design/architecture/modules/MOD-017-engineering-governance/modules/MOD-006-engineering-change-control/examples"):
         base = root / namespace
         if any(parent.is_symlink() for parent in (base, *base.parents) if parent != root):
             issues.append(_issue("BFR-EXAMPLE-PATH", namespace, "example namespace must not traverse symlinks"))

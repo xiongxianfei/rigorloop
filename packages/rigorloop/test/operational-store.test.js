@@ -1,16 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, symlinkSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { tmpdir } from 'node:os';
-import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { validateSnapshot } from '../dist/lib/operational-model.js';
-import { loadSnapshot, saveSnapshot } from '../dist/lib/operational-rows.js';
-
-import { cli,actor,project,createInput,invoke,databasePath } from './helpers/operational-fixture.mjs';
+import { createInput, databasePath, invoke, project } from './helpers/operational-fixture.mjs';
 
 test('operational creation persists relational current work and a second process resumes it', t => {
   const root = project(t);
