@@ -73,12 +73,12 @@ This implementation mapping changes when tests, discovery or coverage change. It
 | Protected storage — [Records][records] | [Store tests][store-tests]. |
 | Recoverable state — [Records][records] | [Maintenance tests][maintenance-tests]. Store/update/maintenance together contain eleven cases. |
 | Existing project preservation — [Installation][installation] | [Skill tests][skill-tests] reject each retired target with a customized project unchanged. |
-| Complete usable directory — [Packaging][packaging] | [Skill tests][skill-tests] validate an isolated directory, version and eight entry points. |
+| Complete usable directory — [Packaging][packaging] | [Skill tests][skill-tests] validate an isolated directory, edition, catalog entries and shared resource freshness. |
 | Usable skill resources — [Skill procedures][skill] | [Skill tests][skill-tests] also reject a missing conditional resource. |
 
 ### Release scope
 
-The v3 unit is the versioned skills directory. Compare a copied directory against its source and exercise the portable instructions. Historic installer, archive and registry tests remain at revision `9d18ea8f`; they qualify only the corresponding earlier interfaces.
+The distribution unit is the versioned skills directory. Compare a copied directory against its source and exercise the portable instructions. Historic installer, archive and registry tests remain at revision `9d18ea8f`; they qualify only the corresponding earlier interfaces.
 
 ### Current system coverage
 

@@ -13,7 +13,7 @@ Use fresh temporary stores, Git repositories, destinations and archives. Invoke 
 | Protected storage — [Records][records] | Opening corrupt storage fails without replacing it with an empty store. Symlinked store paths and storage auxiliary files reject without touching another destination. |
 | Recoverable state — [Records][records] | Backup and restore preserve selected records and payloads. Reject corrupt/unknown bundles, occupied destinations and stale expectations. Interrupt replacement: keep work fenced; explicit finish uses the validated candidate, while rollback restores prior bytes and rejects a stale recovery observation. |
 | Retired installers — [Installation][installation] | Each previous init target rejects with no changes to an existing project or any of its selected skills. |
-| Complete usable directory — [Packaging][packaging] | Copy skills/ to an isolated location. Its version, eight entry points, and every referenced resource must be usable using only that copy. |
+| Complete usable directory — [Packaging][packaging] | Copy skills/ to an isolated location. Its version, catalog entries and every referenced resource must be usable from that copy. A stale projected reference is detected and its canonical source can restore it. |
 | Usable skill resources — [Skill procedures][skill] | Validate canonical skills. Starting from a valid copied skill, delete a declared resource: reject with the missing-resource diagnostic and do not recreate it. |
 
 ## Release scenarios

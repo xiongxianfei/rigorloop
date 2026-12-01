@@ -1,10 +1,10 @@
 # Product package production
 
-The v3 product is the complete versioned `skills/` directory at an identified revision. The release unit preserves the catalog, instructions and local resources byte for byte. [Current directory contract](packaging.md#version-3-skills-directory)
+The published unit is the complete versioned `skills/` directory at an identified revision. The release unit preserves the catalog, instructions and local resources byte for byte. [Current directory contract](packaging.md#versioned-skills-directory)
 
 ## Proposed browser candidate contract
 
-This separate design has no implementation or distribution in the v3 skills directory. Earlier references to a CLI package describe the proposed browser product.
+This separate design has no implementation or distribution in the skills directory. Earlier references to a CLI package describe the proposed browser product.
 
 [Views and traceability’s Build and resources design](../../../MOD-016-engineering-model-management/modules/MOD-004-engineering-context-and-traceability/README.md#build-and-resources) supplies the browser’s required software/resource relationships. Package production consumes that definition and owns assembly, the exact candidate inventory and its qualification. Customer snapshot generation remains MOD-004 runtime behavior; a generated snapshot does not establish a qualified distributable candidate.
 

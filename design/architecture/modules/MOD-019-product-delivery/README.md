@@ -1,6 +1,6 @@
 # Packaging and distribution
 
-Version 3 distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
+Starting with version 3, RigorLoop distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
 
 MOD-019 composes IR-010's customer and maintainer outcomes across Package production (MOD-013), Skill installation (MOD-014) and Release coordination (MOD-015). It provides IF-006 to Command handling (MOD-010); its child MOD-014 performs installation. IF-005 is the internal artifact boundary. Child Functions, state and detailed contracts remain authoritative; the parent adds no duplicate Function, AR or state store.
 

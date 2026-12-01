@@ -15,7 +15,7 @@ Record an explicit Verification assessment, including support and limitations. C
 
 Only after successful final assessment, use change complete to retain the compact delivered outcome, actual acceptance basis, limitations and selected useful attachments. Preserve meaningful deferred follow-up; it cannot waive mandatory acceptance. Completion is historical and stops tracking later repository applicability. A later regression is linked new work; an error in the original account gets an explicit completion note.
 
-Continue to the pr skill when external handoff is authorized. Commit, PR, merge and release remain separate actions; a completion save does not authorize them.
+After final verification, use the receiving project’s handoff process for an authorized external action. Commit, PR submission, merge and release each require the applicable authority.
 
 ## Recording boundary
 

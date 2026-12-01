@@ -12,24 +12,16 @@ See [VISION.md](VISION.md) for goals, non-goals, and falsifiability.
 
 ## Use the skills
 
-Select a trusted revision of this repository and copy its complete [skills directory](skills/). The directory contains its version, eight skill entry points and the resources they load. Use your agent’s skill discovery mechanism to select the entries you need. A copy in a separate location lets you try an upgrade while preserving earlier versions and local edits. [Catalog and upgrade instructions](skills/README.md)
+Select a trusted revision and copy its complete [skills directory](skills/). Use your agent’s skill discovery mechanism to make the chosen skills available. The [catalog](skills/README.md) lists the seven entry points and explains upgrades.
 
-| When you want to… | Start with |
-| --- | --- |
-| Resume a change or find the next authorized action | `route` |
-| Settle requirements, investigate a question, design behavior or plan delivery | `define` |
-| Build a change, explain a failure, repair it or maintain CI | `implement` |
-| Assess requirements, design, a plan or a delivered change | `review` |
-| Decide whether the evidence supports completion | `verify` |
+For example, ask “Fix this bug and show me the failing check before and after the repair.” The implementer delivers the patch. An independent reviewer examines the complete change and returns specific findings to the implementer. After corrections have been reassessed, verification checks the final patch against the original request. You can also ask for a diagnosis or a review on its own.
 
-Use `vision` to set project direction, `learn` to capture a supported lesson, and `pr` for an explicitly requested pull request. For example, “Explain why this test fails” asks for a diagnosis. “Fix it and rerun the test” also authorizes a correction. A request to review a plan produces findings about that plan.
-
-The portable skills work from their own instructions and resources. For projects that explicitly adopt Change-managed recording, the separately supplied local CLI records decisions and evidence in the project’s store. One independent review of the complete change precedes final verification. [Workflow contract](design/architecture/modules/MOD-017-engineering-governance/modules/MOD-006-engineering-change-control/workflow.md) · [Local record CLI](packages/rigorloop/README.md)
+Portable use needs only the chosen skill and its resources. Projects that adopt Change-managed recording separately supply the [local record CLI](packages/rigorloop/README.md). The [workflow contract](design/architecture/modules/MOD-017-engineering-governance/modules/MOD-006-engineering-change-control/workflow.md) explains review and verification.
 
 ## Where to go next
 
 - [Project purpose](VISION.md) and [repository rules](AGENTS.md)
 - [Architecture and implementation entry points](design/architecture/README.md#implementation-entry-points)
 - [Delivery plans](docs/plan.md) and [contributor checks](CONTRIBUTING.md)
-- [3.0.0 distribution changes](docs/releases/v3.0.0/release-notes.md)
+- [4.0.0 catalog changes](docs/releases/v4.0.0/release-notes.md)
 - [License](LICENSE)

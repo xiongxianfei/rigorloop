@@ -19,9 +19,9 @@ Skill owns published engineering guidance and its common invocation, resource an
 | Implement work, diagnose or repair a defect, maintain CI | implement |
 | Assess requirements, design, delivery or code | review |
 | Assess scoped or final success | verify |
-| Author project vision, capture learning or prepare/submit a PR | vision, learn, pr respectively |
+| Set project direction or record evidence-backed learning | vision or learn |
 
-One versioned skills/ directory carries all eight public entries. The latter three are available on demand. Methods inside a skill have distinct subjects and stop conditions. Existing operational stage, review-purpose and record vocabularies remain stable. A catalog rename does not relabel historical decisions. The versioned directory contains every entry and its local resources. Consumers select a pinned revision. No v3 installer transforms instructions or changes an existing installation.
+The catalog ships seven public entries, with vision and learn available on demand. A receiving repository owns its PR handoff, including scope, current evidence and authority for submission. Public entry names are independent of operational stages, review purposes and stored historical decisions. Each selected skill carries its local resources. Shared policies have one authored source and a named set of consumers. Source projection must reproduce their bytes, and check mode must detect drift without repairing it.
 
 ## Subsystem design graph
 
@@ -69,7 +69,7 @@ The caller supplies intent, authority and judgments; the CLI supplies identities
 | SKL-SR-29 | Implementation, Project Foundations, Discovery, Learning and Delivery Handoff MUST preserve the specialist authority, identity, mutation, recovery and usable-output contracts at their declared owners. Shared guidance MUST NOT flatten these distinct behaviors or revive retired lifecycle formats. |
 | SKL-SR-32 | Acceptance of simplification MUST demonstrate a useful improvement on each changed entrypoint's selected reading paths and preserve its applicable exceptional paths. Semantic assessment, obligation coverage and existing resource/consumer checks MUST address the complete affected package. Fewer lines, moved prose or structural success alone MUST NOT establish improvement. Inconclusive or worse usability requires an owned correction or justified retention before completion; no token-cost tooling, score or length quota is introduced. |
 | SKL-SR-33 | The current refinement round MUST assess all 20 current skill packages, including descriptions, conditional resources and assets, against current owners. Apply the selected presentation changes below; retain other packages only with current complete-package evidence. A prior approval or short entrypoint alone MUST NOT establish current retention. |
-| SKL-SR-34 | Route, Verify, PR, Design Review and Delivery Review MUST expose task scope, independent authority classification and essential stops before conditional recording detail. The selected local references MUST supply complete current procedures, retain their existing triggers and preserve all native values, outputs and isolated/portable paths. Required-resource failures and late triggers MUST remain observable before dependent work. |
+| SKL-SR-34 | Published routing, verification and review guidance MUST expose task scope, independent authority classification and essential stops before conditional recording detail. The selected local references MUST supply complete current procedures, retain their existing triggers and preserve all native values, outputs and isolated/portable paths. Required-resource failures and late triggers MUST remain observable before dependent work. |
 | SKL-SR-35 | Current descriptions and output aids MUST name supported responsibilities and current artifact owners. Historical rollout labels and incidental wording MUST NOT become new runtime prerequisites; semantic guidance remains review-owned. Changed resource locations MUST be consumed by every applicable validator and package reader without heading-dependent validation bypass. |
 
 ### Common contract details retained by consolidation
