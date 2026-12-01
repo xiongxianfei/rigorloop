@@ -7,9 +7,10 @@ Historical records labelled unavailable below are absent from this checkout. The
 
 An unavailable record or a compatibility heading does not establish current lifecycle status.
 
-<!-- Current plans only; completed history lives in Git. -->
+## Recent plans
 
-## Active
+- [Simplify the skill catalog and its delivery](plans/2026-12-01-lean-skill-delivery.md) — Change `2026-12-01-lean-skill-delivery`.
+
 - [Deliver the optimized skills](plans/2026-12-01-optimize-skills.md) — Change `2026-12-01-optimize-skills`.
 
 - [Remove the project-map skill](plans/2026-10-18-remove-project-map.md) — Change `2026-10-18-remove-project-map`.

@@ -734,3 +734,7 @@ User direction, 2026-10-18: simplify design and remove intermediate approvals wh
 ## SRC-VERSIONED-SKILLS
 
 On 2026-12-01 the maintainer selected the versioned skills directory as the sole v3 publication unit and retired both target installers. The source directory owns the eight skills and their local resources. Project-local operational records, earlier releases and proposed browser work retain their own scope. The historical SRC-PRODUCT-REALIZATION observations describe their original revisions.
+
+## SRC-LEAN-SKILL-DELIVERY
+
+The 4.0.0 catalog plan retains seven portable skill entry points. The receiving project owns pull-request preparation and submission under its existing authority. Independent review and final verification retain their distinct responsibilities. [Catalog plan](../../docs/plans/2026-12-01-lean-skill-delivery.md)

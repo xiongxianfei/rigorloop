@@ -1,6 +1,6 @@
 # Repository development and qualification
 
-Version 3 distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
+Starting with version 3, RigorLoop distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
 
 Current automation follows [the minimal-suite allocation](validation.md). Existing scenario descriptions retain intent; removed executable variants are explicit coverage gaps, and historical test paths do not establish current protection.
 

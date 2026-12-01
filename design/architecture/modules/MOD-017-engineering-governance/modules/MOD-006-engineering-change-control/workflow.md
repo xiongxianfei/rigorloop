@@ -13,7 +13,7 @@ The current workflow is owned by [Change control (MOD-006)](README.md). Its requ
 ```text
 Request / proposal / issue / incident (RR input)
   → define (requirements, design and proportionate plan) → implement
-  → independent whole-change review (code purpose) → final verify → authorized PR
+  → independent whole-change review (code purpose) → final verify
 ```
 
 Requirement Analysis decides reuse, refinement or creation of IR/SR and supporting Feature/Scenario definitions. The responsible author selects a usable requirement basis without an intermediate approval; unfinished Functions or ARs remain design work. System Design defines logical behavior; Architecture Design assigns Module accountability, Interfaces, realization and ARs. Work on them in one iterative loop, updating only affected owners and material interactions. A usable combined design supports proportionate planning without a Design or Delivery Review gate.
@@ -21,6 +21,8 @@ Requirement Analysis decides reuse, refinement or creation of IR/SR and supporti
 Requirement, integrated Design and Delivery Reviews are available when requested or useful for a consequential uncertainty. They are not default prerequisites. An optional assessment cannot grant execution authority, hide an unresolved decision or replace final whole-change review. Explicitly relied-on formal judgments retain their support requirements; recorded adverse findings remain actionable.
 
 Route coordinates authorized work from the current handoff. It cannot supply a specialist's judgment, expand user authority or settle an upstream defect by assigning a downstream task. Definition issues return to the responsible requirements, design or plan author through define. Implementation corrections and bounded defect repairs return to implement.
+
+A reviewer can use the same or a different model in an independent session. Supply the original request, exact delivered subject and checks. The implementer owns the correction and the reviewer reassesses its effect. When a repeated finding offers no new evidence or authorized correction, or the project’s effort limit is reached, hand the open obligation to its decision owner. A pull request follows final verification when separately authorized.
 
 ## Milestones and reviews
 

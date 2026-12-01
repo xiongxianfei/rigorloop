@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Canonical skill integrity and a meaningful missing-resource counterexample."""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -16,12 +17,14 @@ class SkillIntegrityTests(unittest.TestCase):
     def test_canonical_skills_and_resources(self):
         result = validate(ROOT / 'skills')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual((ROOT / 'skills/VERSION').read_text().strip(), '3.0.0')
-        expected = {'route', 'define', 'implement', 'review', 'verify', 'vision', 'learn', 'pr'}
+        self.assertEqual((ROOT / 'skills/VERSION').read_text().strip(), '4.0.0')
+        expected = {'route', 'define', 'implement', 'review', 'verify', 'vision', 'learn'}
         with tempfile.TemporaryDirectory() as temporary:
             bundle = Path(temporary) / 'skills'
             shutil.copytree(ROOT / 'skills', bundle)
             self.assertEqual({p.parent.name for p in bundle.glob('*/SKILL.md')}, expected)
+            listed = re.findall(r'\]\(([a-z-]+)/SKILL\.md\)', (bundle / 'README.md').read_text())
+            self.assertCountEqual(listed, expected)
             self.assertEqual((bundle / 'LICENSE').read_bytes(), (ROOT / 'LICENSE').read_bytes())
             references = bundle / 'review/references'
             criteria = (references / 'rem-methods-requirement-analysis.md').read_text()
@@ -30,6 +33,60 @@ class SkillIntegrityTests(unittest.TestCase):
                 self.assertTrue((references / method).is_file())
             isolated = validate(bundle)
             self.assertEqual(isolated.returncode, 0, isolated.stdout + isolated.stderr)
+
+    def test_shared_resource_drift_is_detected_and_repaired(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for folder in ('skills', 'templates/shared', 'schemas', 'rem'):
+                shutil.copytree(ROOT / folder, root / folder)
+            for file in ('scripts/project-operational-guidance.py', 'scripts/lib/skill_resources.py'):
+                (root / file).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / file, root / file)
+
+            def project(*flags):
+                return subprocess.run([sys.executable, 'scripts/project-operational-guidance.py', *flags],
+                                      cwd=root, capture_output=True, text=True)
+
+            skill = root / 'skills/review/references'
+            policy = skill / 'review-reliance.md'
+            method = skill / 'rem-methods-requirement-analysis.md'
+            expected = {p: p.read_bytes() for p in (policy, method)}
+            clean = project('--check')
+            self.assertEqual(clean.returncode, 0, clean.stderr)
+            policy.write_text('stale policy')
+            method.unlink()
+            drift = project('--check')
+            self.assertNotEqual(drift.returncode, 0)
+            for path in expected:
+                self.assertIn(path.name, drift.stderr)
+            self.assertEqual(policy.read_text(), 'stale policy')
+            self.assertFalse(method.exists())
+            repair = project()
+            self.assertEqual(repair.returncode, 0, repair.stderr)
+            self.assertEqual({p: p.read_bytes() for p in expected}, expected)
+            check = project('--check')
+            self.assertEqual(check.returncode, 0, check.stderr)
+            stamps = {p: p.stat().st_mtime_ns for p in expected}
+            repeat = project()
+            self.assertEqual(repeat.returncode, 0, repeat.stderr)
+            self.assertEqual({p: p.stat().st_mtime_ns for p in expected}, stamps)
+
+            # The catalog owns valid skill names, including skills without record schemas.
+            config = root / 'scripts/lib/skill_resources.py'
+            source = config.read_text()
+            canonical = 'templates/shared/review-assessment.md'
+            config.write_text(source + f'\nSHARED_RESOURCES[{canonical!r}] = ("review", "vision", "revieew")\n')
+            for flags in (('--check',), ()):
+                rejected = project(*flags)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn('revieew', rejected.stderr)
+                self.assertFalse((root / 'skills/revieew').exists())
+                self.assertFalse((root / 'skills/vision/references/review-assessment.md').exists())
+            config.write_text(source + f'\nSHARED_RESOURCES[{canonical!r}] = ("review", "vision")\n')
+            extended = project()
+            self.assertEqual(extended.returncode, 0, extended.stderr)
+            self.assertEqual((root / 'skills/vision/references/review-assessment.md').read_bytes(),
+                             (root / canonical).read_bytes())
 
     def test_retired_installers_preserve_existing_projects(self):
         cli = ROOT / 'packages/rigorloop/dist/bin/rigorloop.js'

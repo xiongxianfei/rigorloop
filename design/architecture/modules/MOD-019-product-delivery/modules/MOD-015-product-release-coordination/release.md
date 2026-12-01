@@ -2,9 +2,9 @@
 
 Owner: [MOD-015 Release coordination](module.json). This is supporting contract detail, not a separate REM entity. Stable clause IDs retain their responsibility; the workflow-start authority refinement below deliberately revises the former candidate-approval policy. Historical judgments retain their original meaning.
 
-## Version 3 skills directory
+## Versioned skills directory
 
-A v3 candidate consists solely of `skills/` from an identified source revision. Verify the version, complete file inventory, resource integrity, applicable behavioral evidence and independent engineering acceptance. An explicitly authorized maintainer can expose the exact directory at a pinned revision. A public availability claim requires reading the published tree and matching its identity. No release job publishes archives or a registry package for this edition.
+Starting with version 3, a candidate consists solely of `skills/` from an identified source revision. Verify the version, complete file inventory, resource integrity, applicable behavioral evidence and independent engineering acceptance. An explicitly authorized maintainer can expose the exact directory at a pinned revision. A public availability claim requires reading the published tree and matching its identity. No release job publishes archives or a registry package for these editions.
 
 ## Earlier distribution editions
 

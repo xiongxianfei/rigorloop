@@ -2,9 +2,9 @@
 
 Owner: [MOD-013 Package production](module.json). This is supporting contract detail, not a separate REM entity. Source-qualified clause IDs retain their existing meaning.
 
-## Version 3 skills directory
+## Versioned skills directory
 
-Version 3 has one publication unit: the complete `skills/` directory at a trusted revision. Its `VERSION` identifies the edition; its eight named directories own their instructions and conditional assets and references. Select the directory without a build step. An isolated copy must preserve every path and byte and pass skill validation, including a missing-resource counterexample. Public availability is a separate observation.
+Since version 3, each edition publishes the complete `skills/` directory at a trusted revision. Its `VERSION` identifies the edition. Each named skill directory owns its instructions and conditional resources. Version 4 retires the standalone PR entry. Select the directory without a build step. An isolated copy must preserve every path and byte and pass skill validation, including a missing-resource counterexample. Public availability is a separate observation.
 
 ## Earlier distribution editions
 

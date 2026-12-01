@@ -1,6 +1,6 @@
 # Architecture Design
 
-Version 3 distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
+Starting with version 3, RigorLoop distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
 
 The [2026-10-18 workflow refinement](../requirements/sources.md#src-simplified-design-workflow) removes mandatory requirement, design and delivery approvals while retaining final independent whole-change review and Verify. Current owner-selected bases are distinct from approval; earlier assessment accounts below keep their original scope.
 

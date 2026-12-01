@@ -1,6 +1,6 @@
 # RigorLoop local record CLI
 
-This private repository component supports projects that select Change-managed recording. The v3 catalog is distributed separately as a [versioned directory](../../skills/README.md).
+This private repository component supports projects that select Change-managed recording. The skill catalog is distributed separately as a [versioned directory](../../skills/README.md).
 
 Install repository dependencies with `npm ci --prefix packages/rigorloop`. From the repository root, use `node packages/rigorloop/dist/bin/rigorloop.js` wherever the examples below say `rigorloop`. To inspect an existing change, run:
 

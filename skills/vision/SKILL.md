@@ -9,108 +9,62 @@ argument-hint: [project idea, update vision, or sync README]
 
 # Project vision
 
-Define project identity, audience, commitments, refusals, and falsifiability—not specifications, architecture, roadmaps, or trackers.
+Help the owner state who the project serves, what it commits to, what it rules out, and what evidence would challenge that direction. Project instructions govern root `VISION.md`; the README summary is derived from it. Treat lowercase `vision.md` as a separate file requiring its own explicit request.
 
 ## Workflow role
 
 - role_name: vision
 - stage: authoring
-- upstream: explicit owner intent, repository state, and applicable project evidence
+- upstream: owner intent, project instructions and applicable evidence
 - downstream: none automatically
-- summary: Establish or revise canonical project vision and keep derived README front-matter aligned.
-- ownership: Write only authorized `VISION.md`, supporting strategic rationale, README marker-bounded content, and required same-change evidence.
-- must_not_claim: proposal, specification, architecture, plan, implementation, review, verification, branch, PR, release, or deployment completion
+- summary: Establish or revise project direction and keep the authorized README summary aligned.
 
-## Workflow Fit
+## Choose the operation
 
-This upstream skill does not hand off automatically. Use it at project genesis or for a surfaced vision-level conflict.
+Answer read-only questions directly. For a write, resolve the request from user intent and project state.
 
-## Inputs To Read
+| Request | Scope |
+| --- | --- |
+| `establish-vision` | Explicit establishment creates an absent root `VISION.md` and positioning rationale. An existing vision needs revision authority. |
+| `revise-vision` | With an existing vision and explicit update intent, change the requested sections and explain necessary cascades. Confirm whether the revision is editorial or substantive before finalizing. |
+| `sync-readme` | With an existing vision, synchronize only the authorized README front-matter. |
 
-Start with compact project inputs: `AGENTS.md`, root `VISION.md`, README content between `<!-- vision:start -->` and `<!-- vision:end -->`, relevant proposals, and relevant repository source and configuration. Retired root `vision.md` is an ordinary file only when explicitly requested.
+Classify a revision as `editorial`, `substantive-nonmaterial` or `material-repositioning`. A change to audience, scope, commitment, refusal, proposal fit or falsifiability is substantive unless the owner supplies a rationale. Material repositioning can require creating or updating the positioning rationale. Changed assumptions or an authorized conflict correction can also require an update. Preserve unrelated rationale and existing structure on narrower edits. Governed work records decision-relevant causal links in the authorized Change; successful final Verify records the durable explanation.
 
-Use summary and stable-ID first reasoning with check IDs, requirement IDs, proposal IDs, section names, file paths, counts, and line citations. Expand only for insufficient or conflicting evidence.
+## Select resources
 
-## Edit Authorization
+Start with the relevant project instructions, vision, named evidence and affected sections. Read whole files for creation, full rewrites, uncertain placement or conflicting evidence. Use external research only with authority, separate assumptions from researched facts and keep sensitive data out of public text.
 
-Project-selected instructions govern `VISION.md`; `VISION.md` is canonical; `VISION.md` outranks README front-matter. Root `VISION.md` is the only supported project-vision artifact. existing visions are not overwritten without clear update intent.
+| Operation and assembly when synchronizing / skipping | Strategic procedure |
+| --- | --- |
+| README only, `VA0-readme-sync` / `VA0S-readme-skip` | None |
+| Editorial, `VA1-editorial-sync` / `VA1S-editorial-skip` | Load if uncertainty, changed assumptions or conflict requires strategic judgment. |
+| Strategic, `VA2-strategic-sync` / `VA2S-strategic-skip` | Required before judgment or mutation. Establishment uses `VA2-strategic-sync`. |
 
-Do not ask users to choose `create`, `revise`, or `mirror` modes. Legacy words are intent hints only. Loading a reference or copying an asset never grants establishment, revision, insertion, skip, lifecycle, routing, review, or continuation authority.
-
-## State-Based Behavior
-
-This state-based behavior resolves ordinary user intent to exactly `establish-vision`, `revise-vision`, or `sync-readme`; ordinary read-only questions are outside this vocabulary.
-
-- If the user explicitly asks to establish project vision, create root `VISION.md` only when it is absent. Existing vision routes to explicit revision. Do not create the initial `VISION.md` just because this skill is installed or invoked for ordinary README maintenance.
-- `revise-vision` requires existing `VISION.md` and exact update intent. Absent vision routes to establishment. Update only requested or necessarily related sections and explain required cascades.
-- `sync-readme` requires existing `VISION.md`, leaves it unchanged, and changes only authorized README front-matter.
-
-For revision, ask or confirm whether the change is `substantive` or `editorial` before finalizing. Internally classify exactly `editorial`, `substantive-nonmaterial`, or `material-repositioning`. Scope, audience, commitment, refusal, proposal-fit, or falsifiability changes are substantive absent owner rationale. Governed work uses the existing or required change-local pack and records decision-relevant causal links through the CLI; successful final Verify records the durable explanation.
-
-If the user asks this skill to read, edit, merge, delete, or migrate retired root `vision.md` as project vision, stop and explain that root `VISION.md` is the only supported project-vision artifact unless the owner gives a separate non-vision-file instruction.
-
-## Resource classification
-
-Independently classify `strategic_authoring_context` as `false|true` and `readme_sync_context` as `required|skipped`. Pre-resolved skip needs one exact current owner instruction before marker inspection; late skip retains README procedure.
-
-| Assembly | Strategic reference | README reference |
-| --- | --- | --- |
-| `VA0-readme-sync` | no | yes |
-| `VA0S-readme-skip` | no | no |
-| `VA1-editorial-sync` | no | yes |
-| `VA1S-editorial-skip` | no | no |
-| `VA2-strategic-sync` | yes | yes |
-| `VA2S-strategic-skip` | yes | no |
-
-Initial establishment uses `VA2-strategic-sync`. Editorial work uses VA1 unless uncertainty, changed assumptions, or conflict requires late strategic loading. Substantive work loads strategic procedure before final judgment or mutation. Explicit README sync uses VA0. `blocked` is a result, not an assembly.
-
-## Secondary actions and assets
-
-Classify positioning action exactly as `unchanged`, `create`, `update`, `full-rewrite`, or `blocked`, and README action as `synchronize-existing`, `insert-and-synchronize`, `skip`, or `blocked`. Classify both independently from public significance.
-
-Establishment creates positioning rationale. Unaffected editorial or substantive-nonmaterial revision leaves it unchanged. Changed assumptions or authorized conflict correction update it; unresolved choice blocks. Material repositioning updates, creates when required, or uses authorized full rewrite. Never adopt unrelated rationale.
-
-Both asset contexts are exactly `not-required|create-or-full-rewrite`. Copy the vision asset only for establishment or authorized full canonical rewrite; copy the positioning asset only for creation or full rewrite. Narrow historical revisions preserve structure. Assets own structure only, never policy or authority.
-
-## Operation manifest and recovery
-
-Before any write or final skip, resolve one exact operation manifest. Each target records path, role, action, prior identity or absence, intended identity, and evidence state. Governed work persists the complete manifest in authorized change-local authoring evidence before its first target write when that evidence model supports the contract; otherwise stop and require Design before planning. Zero-write sync skip records unchanged canonical vision and skipped README targets with equal prior and intended identities, plus `marker_state: not-evaluated-under-exact-skip`.
-
-Validate operation, significance, actions, paths, authority, content, privacy, provenance, baselines, intended identities, and marker evidence, then reread targets. Write source-first: canonical `VISION.md`, positioning rationale, derived README. Immediately before README action, revalidate canonical and README identities, inspected markers, authority, and manifest. Completion requires read-back of every required target.
-
-Result is exactly `complete`, `partial-retry-required`, or `blocked-before-write`. Blocked mutates nothing. Zero-write skip has no changed files and claims neither synchronization nor marker validity. Partial results name committed and pending targets, identities, manifest, and retry without claiming synchronization. Exact retry binds the same operation, manifest, targets, inputs, identities, actions, and authority, completing matching pending work only. Never adopt or overwrite unrelated, stale, ambiguous, lost, or concurrent state. Portable cross-session recovery stops without its manifest.
-
-## Security And Research Boundaries
-
-Vision and generated README text must not include secrets, credentials, private local filesystem paths, private machine names, or personal data not explicitly intended for publication. Omit sensitive input or request explicit confirmation. The skill must not fetch external information unless the user explicitly requests research or workflow supplies research-backed authority; distinguish researched facts from project assumptions.
-
-## Stop conditions and claims
-
-Stop before dependent work for unclear intent, invalid state, unresolved authority, unsafe content, missing identities, partial conflict, or a missing, unreadable, escaped, stale, contradictory, or mixed-version required resource. Do not reconstruct procedure or structure from memory.
-
-Do not claim review approval, downstream readiness, implementation, validation, verification, branch readiness, PR readiness, publication, release, or deployment. This skill never opens a PR, pushes, or starts another lifecycle stage.
-
-## When full-file read is required
-
-Use full-file reads when creating or replacing root `VISION.md`, when the whole file is the review target, when surrounding context controls an edit, when bounded searches disagree, when README placement depends on complete structure, or when a behavior-changing edit depends on the whole source-of-truth artifact.
+Resolve `strategic_authoring_context` (false or true) independently of `readme_sync_context` (required or skipped). A pre-resolved skip requires an exact current owner instruction before marker inspection. A later skip retains the README procedure. Determine positioning action (`unchanged`, `create`, `update`, `full-rewrite`, `blocked`) and README action (`synchronize-existing`, `insert-and-synchronize`, `skip`, `blocked`) independently. Asset context for each source is `not-required` or `create-or-full-rewrite`.
 
 ## Resource map
 
-- READ `references/strategic-vision-authoring.md` when `strategic_authoring_context` is true. It owns strategic positioning, vision content, drafting, word-limit, and quality procedure.
-- READ `references/readme-vision-sync.md` when `readme_sync_context` is required or marker evidence must be inspected. It owns marker parsing, authorized insertion mechanics, derivation, bounded replacement, idempotence, and README result procedure.
-- COPY `assets/vision-skeleton.md` when vision asset context is `create-or-full-rewrite`.
-- COPY `assets/strategic-positioning-skeleton.md` when positioning asset context is `create-or-full-rewrite`.
+- READ `references/strategic-vision-authoring.md` when strategic authoring is required.
+- READ `references/readme-vision-sync.md` for README synchronization, marker inspection or insertion.
+- COPY `assets/vision-skeleton.md` only for creation or explicitly authorized full vision rewrite.
+- COPY `assets/strategic-positioning-skeleton.md` only for creation or explicitly authorized full positioning rewrite.
 
-Confirm required resources are readable, contained, and from one package version before dependent work.
+## Write and recover
+
+Before writing or finalizing a skip, identify the exact operation, authority and target manifest. For each target record its path, role, action, prior identity or absence, intended identity and evidence state. Governed work persists this manifest in authorized change-local authoring evidence before the first write. If its evidence model cannot represent the manifest, return to design first. A zero-write sync skip records equal prior/intended identities and `marker_state: not-evaluated-under-exact-skip`.
+
+Check content, provenance, privacy, source and target identities, marker evidence and authority. Stop on conflicts or missing, escaped, unreadable, stale, contradictory or mixed-edition required resources. Write the canonical vision first, then positioning, then the derived README. Immediately before each write, compare its target with the original manifest and recheck the committed inputs it depends on. For README, recheck the vision, marker evidence and authority as well. If a target or input drifted, preserve the intervening edit, stop the remaining writes and report which targets committed. Read back every required target before claiming completion.
+
+Return `complete`, `blocked-before-write` or `partial-retry-required`. A skip claims neither synchronization nor marker validity. A partial result identifies committed and pending targets and their identities. Retry only matching pending work under the same manifest, inputs, target identities, actions and authority. Preserve intervening changes. Portable recovery across sessions requires the original manifest.
 
 ## Output skeleton
 
-```md
-COPY applicable structural asset for creation or authorized full rewrite.
-Fill <every applicable field> and remove insertion markers and placeholders.
-Preserve <existing structure> for narrow revision.
+```text
+Files changed: <paths>
+README front-matter: <observed result>
 ```
 
 ## Expected output
 
-Report `Files changed:`, `README front-matter:`, operation, assembly, manifest, target results, blockers, and claims. Establishment adds `Assumptions:`, open questions, positioning summary, and rationale path. Revision adds `Sections changed:`, significance, and whether the required causal link was recorded or not required. README-only sync adds ``VISION.md` unchanged:`.
+Report the operation, assembly, manifest, target results, blockers and limits. Establishment also reports assumptions, open questions and the positioning rationale path and summary. Revision reports sections changed, significance and the causal link or its non-applicability. For README-only sync report the unchanged vision. Stop after the requested outcome.

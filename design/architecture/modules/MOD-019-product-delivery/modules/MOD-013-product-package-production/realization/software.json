@@ -12,7 +12,7 @@
     ],
     "sources": [
       {
-        "source": "SRC-VERSIONED-SKILLS",
+        "source": "SRC-LEAN-SKILL-DELIVERY",
         "locator": "skills/VERSION, skills/README.md and tests/skill/test-skill-validator.py",
         "basis": "The authored directory identifies the catalog, its version and its local resource validation. Public availability requires a separate observation."
       }
@@ -24,10 +24,10 @@
         "test_sources": [
           {
             "path": "tests/skill/test-skill-validator.py",
-            "role": "Validates all eight entries in an isolated copy and rejects a missing resource."
+            "role": "Validates the complete catalog in an isolated copy and checks missing and stale resources."
           }
         ],
-        "observation_boundary": "The complete copied directory and one deliberately incomplete skill.",
+        "observation_boundary": "The complete copied directory and deliberately incomplete or stale resources.",
         "fixtures": [],
         "execution": {
           "owner_contract": "design/support/validation.md",
@@ -41,7 +41,7 @@
           "entrypoints": [
             {
               "path": "tests/skill/test-skill-validator.py",
-              "role": "Validates all eight entries in an isolated copy and rejects a missing resource."
+              "role": "Validates the complete catalog in an isolated copy and checks missing and stale resources."
             }
           ]
         },

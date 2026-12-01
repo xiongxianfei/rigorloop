@@ -1,76 +1,19 @@
 #!/usr/bin/env python3
-"""Shared validation helpers for first-release RigorLoop skill checks."""
+"""Structural and resource validation for standalone RigorLoop skills."""
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from lib.validation.boundary_first_reference import (
-    GOVERNED_SKILLS as BOUNDARY_FIRST_GOVERNED_SKILLS,
-)
-from lib.validation.boundary_first_reference import (
-    ProjectionContractError,
-    format_contract_error,
-    load_resource_manifest,
-)
-
+from lib.skill_resources import shared_copies
 
 ROOT = Path(__file__).resolve().parents[3]
 CANONICAL_SKILLS_DIR = ROOT / "skills"
 GENERATED_SKILLS_DIR = ROOT / ".codex" / "skills"
 SKILL_SCHEMA_PATH = ROOT / "schemas" / "skill.schema.json"
-REQUIREMENT_DELIVERY_MODEL_SOURCE = ROOT / "templates" / "shared" / "requirement-to-delivery-model.md"
-REQUIREMENT_DELIVERY_MODEL_CONSUMERS = frozenset({"define", "review", "verify"})
-REQUIREMENT_DELIVERY_MODEL_TARGET = Path("references/requirement-to-delivery-model.md")
-DISCOVERY_SUPPORT_SOURCE = ROOT / "templates" / "shared" / "discovery-support.md"
-DISCOVERY_SUPPORT_CONSUMERS = frozenset({"define"})
-DISCOVERY_SUPPORT_TARGET = Path("references/discovery-support.md")
-REVIEW_CLOSEOUT_CONSUMERS = frozenset({"define", "implement", "review", "verify", "route", "pr"})
-REVIEW_ASSESSMENT_CONSUMERS = frozenset({"review"})
-TEST_QUALITY_CONSUMERS = frozenset({"define", "implement", "review", "verify", "route"})
-TEST_MAINTENANCE_CONSUMERS = TEST_QUALITY_CONSUMERS
-
-
-def validate_test_policy_copies(skill_path: Path, skill_name: str, *, source: Path | None = None) -> list[str]:
-    """Check packaged application bytes, never semantic judgment or readiness."""
-    if skill_name not in TEST_QUALITY_CONSUMERS:
-        return [f"{skill_path}: unknown test-policy consumer {skill_name!r}"]
-    source = source if source is not None else ROOT / "templates" / "shared"
-    names = ["test-quality"]
-    if skill_name in TEST_MAINTENANCE_CONSUMERS:
-        names.append("test-maintenance")
-    errors = []
-    for name in names:
-        canonical = source / f"{name}.md"
-        local = skill_path.parent / "references" / f"{name}.md"
-        if not canonical.is_file() or not local.is_file():
-            errors.append(f"{local}: test-policy reference is missing (source {canonical})")
-        elif local.read_bytes() != canonical.read_bytes():
-            errors.append(f"{local}: test-policy reference differs from canonical source")
-    return errors
-
-
-def validate_review_closeout_copies(skill_path: Path, skill_name: str, *, source: Path | None = None) -> list[str]:
-    """Check packaged application bytes, never semantic judgment or readiness."""
-    if skill_name not in REVIEW_CLOSEOUT_CONSUMERS:
-        return [f"{skill_path}: unknown review-closeout consumer {skill_name!r}"]
-    source = source if source is not None else ROOT / "templates" / "shared"
-    names = ["review-reliance"]
-    if skill_name in REVIEW_ASSESSMENT_CONSUMERS:
-        names.append("review-assessment")
-    errors = []
-    for name in names:
-        canonical = source / f"{name}.md"
-        local = skill_path.parent / "references" / f"{name}.md"
-        if not canonical.is_file() or not local.is_file():
-            errors.append(f"{local}: review-closeout reference is missing (source {canonical})")
-        elif local.read_bytes() != canonical.read_bytes():
-            errors.append(f"{local}: review-closeout reference differs from canonical source")
-    return errors
 
 
 @dataclass(frozen=True)
@@ -90,61 +33,6 @@ class ResourceInstructionSegment:
 
     def line_number_for_offset(self, offset: int) -> int:
         return self.start_line + self.text[:offset].count("\n")
-
-
-@dataclass(frozen=True)
-class MappedResourceIdentity:
-    skill_name: str
-    relative_path: str
-    path: Path
-    sha256: str
-
-
-def validate_requirement_delivery_model_copy(
-    skill_path: Path,
-    skill_name: str | None,
-    *,
-    canonical_path: Path | None = None,
-) -> list[str]:
-    """Require every selected canonical consumer to carry the shared bytes."""
-
-    if skill_name not in REQUIREMENT_DELIVERY_MODEL_CONSUMERS:
-        return []
-    if canonical_path is None:
-        canonical_path = REQUIREMENT_DELIVERY_MODEL_SOURCE
-    local_path = skill_path.parent / REQUIREMENT_DELIVERY_MODEL_TARGET
-    if not canonical_path.is_file():
-        return [f"{canonical_path}: requirement-to-delivery canonical reference is missing"]
-    if not local_path.is_file():
-        return [f"{local_path}: mapped requirement-to-delivery reference is missing"]
-    if local_path.read_bytes() != canonical_path.read_bytes():
-        return [f"{local_path}: mapped requirement-to-delivery reference differs from canonical source"]
-    return []
-
-
-def validate_discovery_support_copy(
-    local_path: Path,
-    skill_name: str,
-    *,
-    canonical_path: Path | None = None,
-) -> list[str]:
-    """Require each closed discovery consumer to carry the shared bytes."""
-
-    if skill_name not in DISCOVERY_SUPPORT_CONSUMERS:
-        allowed = ", ".join(sorted(DISCOVERY_SUPPORT_CONSUMERS))
-        return [
-            f"{local_path}: unknown discovery support consumer '{skill_name}'; "
-            f"expected one of {allowed}"
-        ]
-    if canonical_path is None:
-        canonical_path = DISCOVERY_SUPPORT_SOURCE
-    if not canonical_path.is_file():
-        return [f"{canonical_path}: discovery-support canonical reference is missing"]
-    if not local_path.is_file():
-        return [f"{local_path}: mapped discovery-support reference is missing"]
-    if local_path.read_bytes() != canonical_path.read_bytes():
-        return [f"{local_path}: mapped discovery-support reference differs from canonical source"]
-    return []
 
 
 PLACEHOLDER_PATTERN = re.compile(r"\b(TODO|TBD)\b")
@@ -200,30 +88,6 @@ RESOURCE_MAP_ENTRY_PATTERN = re.compile(
     r"^\s*-\s*(?P<verb>COPY|READ|RUN)\s+`(?P<path>[^`]+)`",
     re.IGNORECASE,
 )
-def _is_approved_packaged_non_asset_resource(
-    skill_name: str | None,
-    relative_resource: str,
-) -> bool:
-    if skill_name in TEST_QUALITY_CONSUMERS and relative_resource == "references/test-quality.md":
-        return True
-    if skill_name in TEST_MAINTENANCE_CONSUMERS and relative_resource == "references/test-maintenance.md":
-        return True
-    if skill_name in REVIEW_CLOSEOUT_CONSUMERS and relative_resource == "references/review-reliance.md":
-        return True
-    if skill_name in REVIEW_ASSESSMENT_CONSUMERS and relative_resource == "references/review-assessment.md":
-        return True
-    if skill_name in REQUIREMENT_DELIVERY_MODEL_CONSUMERS and relative_resource == REQUIREMENT_DELIVERY_MODEL_TARGET.as_posix():
-        return True
-    if skill_name not in BOUNDARY_FIRST_GOVERNED_SKILLS:
-        return False
-    manifest = load_resource_manifest(ROOT)
-    return any(
-        skill_name in resource.consumers
-        and relative_resource == resource.target.as_posix()
-        for resource in manifest.resources
-    )
-
-
 MARKDOWN_LIST_ITEM_PATTERN = re.compile(
     r"^(?P<indent>[ \t]*)(?P<marker>[-+*]|\d+[.)])(?P<spacing>[ \t]+)(?P<body>.*)$"
 )
@@ -336,37 +200,6 @@ PUBLISHED_ALLOWED_PROJECT_LOCAL_TERMS = [
     "direct target",
     "packaged",
 ]
-PLAN_ASSET_PLACEHOLDER_PATTERN = re.compile(r"<[^>\n]+>|\[FILL IN\]")
-PLAN_ASSET_FIELDS_TO_FILL_PATTERN = re.compile(r"\b(?:Fill|Fields|Structures):", re.IGNORECASE)
-PLAN_ASSET_METADATA_PATTERN = re.compile(r"^<!--\s*(?P<key>[^:]+):\s*(?P<value>.*?)\s*-->$")
-PLAN_ASSET_SECTIONS_PATTERN = re.compile(
-    r"\bSections:\s*(?P<sections>.*?)(?:\s+Do not emit|\s+Fill:|\s*$)",
-    re.IGNORECASE,
-)
-SHARED_ASSET_REQUIRED_METADATA_FIELDS = {
-    "Template",
-    "Skill",
-    "Template status",
-    "Maintained alongside",
-}
-SHARED_ASSET_TEMPLATE_STATUS_VALUES = {"normative", "optional"}
-SHARED_ASSET_PLACEHOLDER_PATTERN = re.compile(r"<[^>\n]+>|\[FILL IN\]|TODO:")
-SHARED_ASSET_FILLER_PATTERN = re.compile(
-    r"\b(?:your text here|lorem ipsum)\b",
-    re.IGNORECASE,
-)
-ASSET_FIELD_LABEL_PATTERN = re.compile(
-    r"^\s*(?:[-*]\s*)?(?P<label>[A-Za-z][A-Za-z /_-]*):\s*<[^>\n]+>\s*$"
-)
-PROPOSAL_FAMILY_ASSET_APPROVED_ASSETS = {
-    "proposal": {
-        "assets/proposal-skeleton.md",
-    },
-    "requirement-review": {
-        "assets/review-result-skeleton.md",
-        "assets/material-finding.md",
-    },
-}
 CI_ASSEMBLY_NAMES = (
     "CIM0-narrow-review", "CIM1-coverage-review",
     "CIM2-ordinary-github-create", "CIM3-narrow-github-revise",
@@ -377,35 +210,6 @@ CI_ASSEMBLY_NAMES = (
 CI_MAINTENANCE_SKELETON = "assets/github-workflow-skeleton.yml"
 CI_MAINTENANCE_RISK_MAP = "references/risk-to-check-map.md"
 CI_MAINTENANCE_AUTHORING_REFERENCE = "references/github-workflow-authoring.md"
-REVIEW_FAMILY_FIRST_SLICE_SKILLS = {
-    "code-review",
-    "requirement-review",
-}
-REVIEW_FAMILY_ASSET_APPROVED_ASSETS = {
-    skill_name: {
-        "assets/material-finding.md",
-        "assets/review-result-skeleton.md",
-    }
-    for skill_name in REVIEW_FAMILY_FIRST_SLICE_SKILLS
-}
-REVIEW_FAMILY_PARSER_FIELD_LABELS = (
-    "Finding ID",
-    "Severity",
-    "Location",
-    "Evidence",
-    "Required outcome",
-    "Safe resolution path",
-)
-REVIEW_FAMILY_MATERIAL_FINDING_ALLOWED_LABELS = {
-    *REVIEW_FAMILY_PARSER_FIELD_LABELS,
-    "needs-decision rationale",
-}
-ASSET_ROLLOUT_APPROVED_ASSETS = {
-    **PROPOSAL_FAMILY_ASSET_APPROVED_ASSETS,
-    **REVIEW_FAMILY_ASSET_APPROVED_ASSETS,
-}
-
-
 @dataclass(frozen=True)
 class ValidationResult:
     checked_files: list[Path]
@@ -425,10 +229,6 @@ def _strip_quotes(value: str) -> str:
     if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
         return value[1:-1]
     return value
-
-
-def _normalized_asset_label(label: str) -> str:
-    return re.sub(r"[-_\s]+", "-", label.strip().lower())
 
 
 def _consume_block(lines: list[str], index: int) -> tuple[list[str], int]:
@@ -602,10 +402,6 @@ def _extract_markdown_section(body: str, heading: str) -> str | None:
     return "\n".join(section_lines).strip()
 
 
-def _normalized_prose(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip().lower()
-
-
 def _parse_colon_fields(section: str) -> dict[str, str]:
     fields: dict[str, str] = {}
     for raw_line in section.splitlines():
@@ -680,79 +476,6 @@ def _resource_map_entries(section: str) -> list[tuple[str, str, str]]:
             )
         )
     return entries
-
-
-def _sha256_bytes(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def mapped_resource_identities_for_skill(skill_dir: Path) -> tuple[MappedResourceIdentity, ...]:
-    """Return mapped skill-local resource identities from canonical skill source."""
-
-    skill_file = skill_dir / "SKILL.md"
-    if not skill_file.is_file():
-        return ()
-
-    try:
-        metadata, body = load_skill_file(skill_file)
-    except (OSError, ValueError):
-        return ()
-
-    skill_name = metadata.get("name")
-    if not isinstance(skill_name, str) or not skill_name:
-        skill_name = skill_dir.name
-
-    section = _extract_markdown_section(body, "Resource map")
-    if section is None:
-        return ()
-
-    identities: list[MappedResourceIdentity] = []
-    for _verb, relative_path, _entry in _resource_map_entries(section):
-        if _mapped_resource_containment_error(relative_path, skill_dir) is not None:
-            continue
-        path = skill_dir / relative_path
-        if not path.is_file():
-            continue
-        identities.append(
-            MappedResourceIdentity(
-                skill_name=skill_name,
-                relative_path=relative_path,
-                path=path,
-                sha256=_sha256_bytes(path),
-            )
-        )
-    return tuple(identities)
-
-
-def mapped_resource_parity_errors(
-    canonical_skill_dir: Path,
-    generated_skill_dir: Path,
-    *,
-    skill_label: str | None = None,
-    surface_label: str,
-    actual_hash_label: str = "generated",
-) -> list[str]:
-    """Compare mapped resources by skill-root relative path and raw-byte SHA-256."""
-
-    errors: list[str] = []
-    for identity in mapped_resource_identities_for_skill(canonical_skill_dir):
-        label = skill_label or identity.skill_name
-        generated_path = generated_skill_dir / identity.relative_path
-        if not generated_path.is_file():
-            errors.append(
-                f"mapped resource missing: {label}: {identity.relative_path} "
-                f"in {surface_label}"
-            )
-            continue
-
-        actual_sha256 = _sha256_bytes(generated_path)
-        if actual_sha256 != identity.sha256:
-            errors.append(
-                f"mapped resource parity mismatch: {label}: {identity.relative_path}: "
-                f"canonical sha256={identity.sha256}; "
-                f"{actual_hash_label} sha256={actual_sha256}"
-            )
-    return errors
 
 
 def _mapped_resource_containment_error(resource_path: str, skill_dir: Path) -> str | None:
@@ -845,141 +568,6 @@ def _iter_unmapped_skill_local_resource_references(
                 continue
             references.append((reference.line_number, reference.path, segment.text.strip()))
     return references
-
-
-def _asset_metadata(text: str) -> dict[str, str]:
-    metadata: dict[str, str] = {}
-    for line in text.splitlines():
-        stripped = line.strip()
-        if not stripped:
-            continue
-        match = PLAN_ASSET_METADATA_PATTERN.match(stripped)
-        if not match:
-            continue
-        metadata[match.group("key").strip()] = match.group("value").strip()
-    return metadata
-
-
-def _asset_structural_fingerprint(text: str) -> str:
-    normalized_lines: list[str] = []
-    for raw_line in text.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        if line.startswith("<!--") and line.endswith("-->"):
-            continue
-        line = PLAN_ASSET_PLACEHOLDER_PATTERN.sub("<>", line)
-        normalized_lines.append(line)
-    normalized = "\n".join(normalized_lines)
-    return "sha256:" + hashlib.sha256(normalized.encode("utf-8")).hexdigest()
-
-
-def _markdown_h2_sections(text: str) -> list[str]:
-    sections: list[str] = []
-    for line in text.splitlines():
-        if not line.startswith("## "):
-            continue
-        heading = line[3:].strip()
-        if heading:
-            sections.append(heading)
-    return sections
-
-
-def _expected_sections_from_resource_entry(entry: str) -> list[str]:
-    match = PLAN_ASSET_SECTIONS_PATTERN.search(entry)
-    if not match:
-        return []
-    raw_sections = match.group("sections")
-    return [
-        section.strip().rstrip(".")
-        for section in raw_sections.split(";")
-        if section.strip()
-    ]
-
-
-def _asset_body_without_metadata(text: str) -> str:
-    lines = [
-        line
-        for line in text.splitlines()
-        if not (line.strip().startswith("<!--") and line.strip().endswith("-->"))
-    ]
-    return "\n".join(lines)
-
-
-def _asset_field_labels(asset_body: str) -> list[str]:
-    labels: list[str] = []
-    for line in asset_body.splitlines():
-        field_label_match = ASSET_FIELD_LABEL_PATTERN.match(line)
-        if field_label_match is not None:
-            labels.append(field_label_match.group("label"))
-    return labels
-
-
-def _review_family_material_finding_field_block(asset_body: str) -> str:
-    block_lines: list[str] = []
-    for line in asset_body.splitlines():
-        field_label_match = ASSET_FIELD_LABEL_PATTERN.match(line)
-        if field_label_match is None:
-            continue
-        label = field_label_match.group("label")
-        if label in REVIEW_FAMILY_MATERIAL_FINDING_ALLOWED_LABELS:
-            block_lines.append(line.strip())
-    return "\n".join(block_lines)
-
-
-def mapped_asset_paths_for_skill(skill_dir: Path) -> list[str]:
-    skill_file = skill_dir / "SKILL.md"
-    if not skill_file.is_file():
-        return []
-
-    try:
-        metadata, body = load_skill_file(skill_file)
-    except ValueError:
-        return []
-
-    skill_name = metadata.get("name")
-    if not isinstance(skill_name, str) or skill_name not in ASSET_ROLLOUT_APPROVED_ASSETS:
-        return []
-
-    section = _extract_markdown_section(body, "Resource map")
-    if section is None:
-        return []
-
-    mapped_assets: list[str] = []
-    for relative_resource in sorted(ASSET_ROLLOUT_APPROVED_ASSETS[skill_name]):
-        entry = _resource_entry_text(section, relative_resource)
-        if entry is not None and entry.startswith(f"- COPY `{relative_resource}`"):
-            mapped_assets.append(relative_resource)
-    return mapped_assets
-
-
-def validate_generated_asset_presence(
-    *,
-    skill_name: str,
-    canonical_skill_dir: Path,
-    generated_skill_dir: Path,
-    surface_label: str,
-) -> list[str]:
-    """Return stable validation errors for mapped assets missing from generated output."""
-    errors: list[str] = []
-
-    for relative_resource in mapped_asset_paths_for_skill(canonical_skill_dir):
-        canonical_path = canonical_skill_dir / relative_resource
-        generated_path = generated_skill_dir / relative_resource
-
-        if not canonical_path.is_file():
-            errors.append(
-                f"Canonical skill '{skill_name}' maps missing asset '{relative_resource}'"
-            )
-            continue
-
-        if not generated_path.is_file():
-            errors.append(
-                f"Generated output for skill '{skill_name}' is missing mapped asset "
-                f"'{relative_resource}' in {surface_label}"
-            )
-
-    return errors
 
 
 def _references_packaged_resource(line: str, skill_dir: Path) -> bool:
@@ -1531,18 +1119,13 @@ def validate_skill_file(path: Path, schema: dict) -> tuple[list[str], str | None
     errors.extend(_validate_published_self_containment(path, metadata, body))
     errors.extend(validate_readability_contract(path, metadata, body))
     if skill_name and _is_relative_to(path.resolve(), CANONICAL_SKILLS_DIR.resolve()):
-        errors.extend(validate_requirement_delivery_model_copy(path, skill_name))
-        if skill_name in TEST_QUALITY_CONSUMERS:
-            errors.extend(validate_test_policy_copies(path, skill_name))
-        if skill_name in REVIEW_CLOSEOUT_CONSUMERS:
-            errors.extend(validate_review_closeout_copies(path, skill_name))
-        if skill_name in DISCOVERY_SUPPORT_CONSUMERS:
-            errors.extend(
-                validate_discovery_support_copy(
-                    path.parent / DISCOVERY_SUPPORT_TARGET,
-                    skill_name,
-                )
-            )
+        if path.parent.name != skill_name:
+            errors.append(f"{path}: skill name must match its published directory")
+        for source, target in shared_copies(ROOT, path.parent.name):
+            if not source.is_file() or not target.is_file():
+                errors.append(f"{target}: missing shared reference or canonical source {source}")
+            elif source.read_bytes() != target.read_bytes():
+                errors.append(f"{target}: shared reference differs from {source}")
     return errors, skill_name
 
 
@@ -1576,20 +1159,7 @@ def validate_skill_tree(target: Path, *, allow_generated: bool = False) -> Valid
             errors.append(f"{path}: missing required skill file")
             continue
         checked_files.append(path)
-        try:
-            file_errors, name = validate_skill_file(path, schema)
-        except ProjectionContractError as exc:
-            try:
-                diagnostic_path = path.resolve().relative_to(
-                    ROOT.resolve()
-                ).as_posix()
-            except ValueError:
-                diagnostic_path = "<external-skill>"
-            file_errors = [
-                f"{diagnostic_path}: boundary resource contract invalid: "
-                f"{format_contract_error(exc)}"
-            ]
-            name = None
+        file_errors, name = validate_skill_file(path, schema)
         errors.extend(file_errors)
         if not name:
             continue

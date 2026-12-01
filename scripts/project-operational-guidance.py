@@ -6,9 +6,9 @@ import hashlib
 import re
 from pathlib import Path, PurePosixPath
 
+from lib.skill_resources import SHARED_RESOURCES, shared_copies
+
 ROOT=Path(__file__).resolve().parents[1]
-CORE=('route','define','implement','review','verify')
-SUPPORT=('learn','pr')
 REM_SOURCES={
  'define':('methods/requirement-analysis.md','methods/scenario-analysis.md','methods/5w2h.md','models/requirements.md','models/scenarios.md','models/system-design.md','methods/functional-analysis.md','methods/architecture-design.md','methods/architecture-allocation.md','methods/architecture-views.md','models/architecture-design.md','methods/plan-and-assess-verification.md','methods/validate-stakeholder-outcomes.md','concepts/assurance.md','models/README.md','practices/WORKED-EXAMPLE.md','practices/engineer-a-change.md','practices/make-an-architecture-decision.md'),
  'review':('models/requirements.md','models/scenarios.md','models/system-design.md','methods/requirement-analysis.md','models/architecture-design.md','methods/architecture-views.md'),
@@ -48,28 +48,47 @@ def projected_rem(source: str, selected: tuple[str,...]) -> bytes:
     text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,text)
     return (f'<!-- Generated from rem/{source}; source SHA-256 {hashlib.sha256(raw).hexdigest()}. Edit the owning REM source. -->\n\n'+text).encode()
 
-def outputs():
-    for name in CORE+SUPPORT:
-        root=ROOT/'skills'/name/'references'
-        yield root/'operational-recording.md',(ROOT/'templates/shared/operational-recording.md').read_bytes()
-        for schema in ('targeted-recording-v2.schema.json','rigorloop-records-v4.schema.json'):
-            yield root/schema,(ROOT/'schemas'/schema).read_bytes()
-        for source in REM_SOURCES.get(name,()):yield root/destination(source),projected_rem(source,REM_SOURCES[name])
+def outputs(skills):
+    for name in skills:
+        for source, target in shared_copies(ROOT, name):
+            yield target, source.read_bytes()
+        for source in REM_SOURCES.get(name, ()):
+            target = ROOT / "skills" / name / "references" / destination(source)
+            yield target, projected_rem(source, REM_SOURCES[name])
+
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
-    errors=[]
-    expected={path for path,_ in outputs()}
-    for name in CORE+SUPPORT:
-        root=ROOT/'skills'/name/'references'
-        for path in root.glob('rem-*.md'):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    skills = sorted(path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md"))
+    consumers = set(REM_SOURCES)
+    for targets in SHARED_RESOURCES.values():
+        consumers.update(targets)
+    unknown = consumers.difference(skills)
+    if unknown:
+        raise SystemExit("Unknown skill resource consumers: " + ", ".join(sorted(unknown)))
+    expected = dict(outputs(skills))
+    errors = []
+    for name in skills:
+        for path in (ROOT / "skills" / name / "references").glob("rem-*.md"):
             if path not in expected and path.read_text().startswith(GENERATED_REM_PREFIX):
-                if args.check:errors.append(str(path.relative_to(ROOT))+' (obsolete generated resource)')
-                else:path.unlink()
-    for target,data in outputs():
+                if args.check:
+                    errors.append(f"{path.relative_to(ROOT)} (obsolete generated resource)")
+                else:
+                    path.unlink()
+    for path, data in expected.items():
+        if path.is_file() and path.read_bytes() == data:
+            continue
         if args.check:
-            if not target.is_file() or target.read_bytes()!=data:errors.append(str(target.relative_to(ROOT)))
-        else:target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
-    if errors:raise SystemExit('Stale or missing operational guidance: '+', '.join(errors))
-    print('Operational guidance projections are current.' if args.check else 'Projected current operational guidance.')
-if __name__=='__main__':main()
+            errors.append(str(path.relative_to(ROOT)))
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+    if errors:
+        raise SystemExit("Stale or missing operational guidance: " + ", ".join(errors))
+    print("Operational guidance projections are current." if args.check else "Projected current operational guidance.")
+
+
+if __name__ == "__main__":
+    main()

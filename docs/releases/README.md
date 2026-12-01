@@ -1,3 +1,3 @@
-# Release Records
+# Release records
 
-Version 3.0.0 delivers the versioned `skills/` directory. Its [release notes](v3.0.0/release-notes.md) describe the catalog and how to switch versions. Earlier release notes and profiles document their original distribution process. [Earlier release index](index.md)
+The [4.0.0 candidate notes](v4.0.0/release-notes.md) describe the seven-entry catalog and how to switch editions. The [3.0.0 notes](v3.0.0/release-notes.md) document the first source-directory edition. The [earlier release index](index.md) retains prior distribution records.

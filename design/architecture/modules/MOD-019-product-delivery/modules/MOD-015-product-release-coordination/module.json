@@ -3,7 +3,7 @@
   "type": "module",
   "title": "Release coordination",
   "status": "draft",
-  "description": "V3 qualification binds the exact skills directory to a version and source revision. Public availability requires separate authority and observation. Earlier design: Coordinates release preparation, qualification, publication and recovery around an exact candidate and applicable authority.",
+  "description": "Directory qualification binds the exact skills directory to a version and source revision. Public availability requires separate authority and observation. Earlier design: Coordinates release preparation, qualification, publication and recovery around an exact candidate and applicable authority.",
   "responsibilities": [
     "Determine eligible release identity and prepare profile-owned projections without inventing upstream version or compatibility decisions.",
     "Qualify and retain a candidate, bind publication authority to it, and perform only its authorized publication steps.",
