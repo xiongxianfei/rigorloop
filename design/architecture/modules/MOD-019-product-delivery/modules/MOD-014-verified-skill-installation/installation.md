@@ -2,6 +2,14 @@
 
 Owner: [MOD-014 Skill installation](module.json). This is supporting contract detail, not a separate REM entity. Source-qualified clause IDs retain their existing meaning.
 
+## Version 3 skills directory
+
+Version 3 retires both adapter installers. Selecting the versioned skills directory performs no writes to discovery roots, local modifications or project records. Acquire the new revision separately, preserve the original and point the chosen consumer at the desired skill directories. Returning to the previous selection restores the user's earlier version. The local record CLI rejects retired init requests.
+
+## Earlier distribution editions
+
+The remaining clauses, commands and views document the pre-v3 distribution and its design history. They apply only to those editions. Their source and tools are available at revision `9d18ea8f`.
+
 Model validation contract: model-document-v1
 
 Test scenarios and expected observations are defined in the single [system test design](../../../../../support/test-design/system-test-design.md).

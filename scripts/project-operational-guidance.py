@@ -7,20 +7,17 @@ import re
 from pathlib import Path, PurePosixPath
 
 ROOT=Path(__file__).resolve().parents[1]
-CORE=('route','requirement-analysis','requirement-review','system-design','architecture-design','design-review','plan','delivery-review','implement','code-review','verify')
-SUPPORT=('bugfix','explore','learn','research','ci-maintenance','pr')
+CORE=('route','define','implement','review','verify')
+SUPPORT=('learn','pr')
 REM_SOURCES={
- 'requirement-analysis':('methods/requirement-analysis.md','methods/scenario-analysis.md','methods/5w2h.md','models/requirements.md','models/scenarios.md','models/system-design.md'),
- 'requirement-review':('models/requirements.md','models/scenarios.md','models/system-design.md','methods/requirement-analysis.md'),
- 'system-design':('methods/functional-analysis.md','models/system-design.md','models/requirements.md'),
- 'architecture-design':('methods/architecture-design.md','methods/architecture-allocation.md','methods/architecture-views.md','methods/5w2h.md','models/architecture-design.md','models/requirements.md'),
- 'design-review':('models/system-design.md','models/architecture-design.md','models/requirements.md','methods/architecture-views.md'),
- 'plan':('methods/plan-and-assess-verification.md','methods/validate-stakeholder-outcomes.md','concepts/assurance.md','models/README.md','practices/WORKED-EXAMPLE.md'),
+ 'define':('methods/requirement-analysis.md','methods/scenario-analysis.md','methods/5w2h.md','models/requirements.md','models/scenarios.md','models/system-design.md','methods/functional-analysis.md','methods/architecture-design.md','methods/architecture-allocation.md','methods/architecture-views.md','models/architecture-design.md','methods/plan-and-assess-verification.md','methods/validate-stakeholder-outcomes.md','concepts/assurance.md','models/README.md','practices/WORKED-EXAMPLE.md','practices/engineer-a-change.md','practices/make-an-architecture-decision.md'),
+ 'review':('models/requirements.md','models/scenarios.md','models/system-design.md','methods/requirement-analysis.md','models/architecture-design.md','methods/architecture-views.md'),
  'verify':('methods/plan-and-assess-verification.md','methods/validate-stakeholder-outcomes.md','concepts/assurance.md','models/README.md','practices/verify-and-validate-a-bounded-slice.md','practices/WORKED-EXAMPLE.md'),
 }
 
 # A split procedure/model remains complete in every distribution that selects it.
 REM_PARTS={
+ 'methods/requirement-analysis.md':('methods/5w2h.md','methods/scenario-analysis.md'),
  'models/architecture-design.md':('models/architecture-allocation.md','models/architecture-boundaries.md','models/architecture-realization.md','models/operational-support.md'),
  'models/system-design.md':('models/operational-support.md',),
  'models/README.md':('models/operational-support.md',),
@@ -29,11 +26,6 @@ REM_PARTS={
 }
 for skill, sources in tuple(REM_SOURCES.items()):
     REM_SOURCES[skill]=tuple(dict.fromkeys(source for parent in sources for source in (parent,*REM_PARTS.get(parent,()))))
-for skill in ('requirement-analysis','system-design','architecture-design'):
-    REM_SOURCES[skill]+=('practices/engineer-a-change.md','practices/WORKED-EXAMPLE.md')
-
-REM_SOURCES['architecture-design']+=('practices/make-an-architecture-decision.md',)
-
 GENERATED_REM_PREFIX='<!-- Generated from rem/'
 
 def destination(source: str) -> str:

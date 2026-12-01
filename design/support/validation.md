@@ -12,7 +12,7 @@ Run a small essential regression suite through ordinary native test runners. The
 
 ## Architecture Constraints
 
-The supported routine command is `bash scripts/ci.sh`, without arguments. It executes the same four groups locally, on pull requests and on main. Native runners own discovery, failure output and process exit status. There is no path classification, worker scheduler, report destination, result cache, broad-smoke mode or implicit release-candidate preparation. Removed contributor options fail with a usage error instead of silently narrowing checks.
+The supported routine command is `bash scripts/ci.sh`, without arguments. It executes the same declared groups locally, on pull requests and on main. Native runners own discovery, failure output and process exit status. There is no path classification, worker scheduler, report destination, result cache, broad-smoke mode or implicit release-candidate preparation. Removed contributor options fail with a usage error instead of silently narrowing checks.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ Reuse assertions for high-consequence outcomes, consolidate setup only where use
 
 ## Architecture Overview
 
-`ci.sh` invokes native Node tests for workflow, storage/recovery and installation safety, then Python tests for packed installation/archive integrity and skill resources. GitHub CI installs the existing Node dependency and invokes that same command. Release invokes its actual qualification commands and a small release-boundary group. Tests use real temporary stores and archives; no repository-global test result store is introduced.
+`ci.sh` runs native Node workflow and storage tests, then Python tests for the standalone skills directory and withdrawal of both installers. Local and hosted CI use the same command.
 
 ## Runtime View
 
@@ -50,9 +50,9 @@ The [system test design](test-design/system-test-design.md) owns scenarios and e
 | --- | --- |
 | Workflow | `packages/rigorloop/test/operational-review.test.js` |
 | Storage/recovery | `packages/rigorloop/test/operational-{store,update,maintenance}.test.js` |
-| Installation | `packages/rigorloop/test/installer-replacement.test.js`; `tests/engineering/packaging/test-npm-package-publication.py`; `tests/engineering/packaging/test-adapter-distribution.py` |
+| Retired installer rejection | `tests/skill/test-skill-validator.py` |
 | Skill integrity | `tests/skill/test-skill-validator.py` |
-| Release boundary | `tests/engineering/release/test-release-transaction.py`; existing release validators |
+
 
 Keep support local and small. Tests may contain an ordered recovery scenario; native runner execution does not require a custom scheduler or a receipt per case. Runtime generators, release scripts and record examples are product inputs and are not deleted merely because they live under scripts or fixtures.
 
@@ -72,16 +72,13 @@ This implementation mapping changes when tests, discovery or coverage change. It
 | Durable, atomic changes — [CLI][cli], [Records][records] | [Store tests][store-tests] and [update tests][update-tests]. |
 | Protected storage — [Records][records] | [Store tests][store-tests]. |
 | Recoverable state — [Records][records] | [Maintenance tests][maintenance-tests]. Store/update/maintenance together contain eleven cases. |
-| Safe installation — [Installation][installation] | [Installer tests][installer-tests]: three cases with actual filesystem effects. |
-| Complete usable artifacts — [Packaging][packaging], [Installation][installation] | [Archive test][archive-tests] and [package tests][package-tests]: three Python cases, including clean installation and a packed-CLI workflow check. |
-| Usable skill resources — [Skill procedures][skill] | [Skill tests][skill-tests]: two cases. Archive inventory above supplies the additional packaged-resource observation. |
+| Existing project preservation — [Installation][installation] | [Skill tests][skill-tests] reject each retired target with a customized project unchanged. |
+| Complete usable directory — [Packaging][packaging] | [Skill tests][skill-tests] validate an isolated directory, version and eight entry points. |
+| Usable skill resources — [Skill procedures][skill] | [Skill tests][skill-tests] also reject a missing conditional resource. |
 
-### Current release scenarios
+### Release scope
 
-| Design outcome | Current execution allocation and limits |
-| --- | --- |
-| Exact publication authority — [Release][release], especially REL-SR-08/12/23 | [Tag identity tests][release-identity] and authority cases in [release execution tests][release-execution]. |
-| Honest publication and retry — [Release][release], especially REL-SR-10/14/24 | Executor cases in [release execution tests][release-execution]. Eight cases in total through the [release entrypoint][release-tests]. |
+The v3 unit is the versioned skills directory. Compare a copied directory against its source and exercise the portable instructions. Historic installer, archive and registry tests remain at revision `9d18ea8f`; they qualify only the corresponding earlier interfaces.
 
 ### Current system coverage
 
@@ -92,7 +89,7 @@ This implementation mapping changes when tests, discovery or coverage change. It
 | Payload and historical-account preservation — SCN-023/045–047; SR-006/023/024/043–047 | Backup/restore assertions observe selected records and payloads. Full retention/cleanup races, compaction and completion-retry variants remain gaps. |
 | Bounded transactional interfaces — SR-040–047/074–077 | Store/update tests cover selected rejection, stale-update and COMMIT-fault cases. Capacity limits, cross-Change cycles, before/after comparison races and complete selector discovery need focused proof when affected. |
 | Maintenance and acquired-runtime coherence — SR-043–047/074–077 | Existing maintenance and installed-package cases are partial proof. Rare lease/payload races, legacy import preservation and the full platform qualification matrix remain unproved by routine CI. |
-| Explicit obsolete-skill replacement — SCN-063 and [Installation][installation] | Generic conflict, unsafe-path and partial-install assertions remain. The full versioned replacement-profile and actual agent-discovery observations require their own qualified candidate proof. |
+| Earlier installations — SCN-063 | V3 provides a separately selectable directory. The retired init commands must leave existing files untouched. |
 | Customer browser and projection — SR-084–088; AR-043–051 | Current structural checks and freshness establish only their explicit boundaries. Full customer/offline/publication, semantic topology and reader-configuration proof remain gaps. |
 | Requirement-tree reading — [reading contract][requirement-tree] | Intended reading/assessment observations; the essential suite does not implement this browser coverage. Use independent fixture relationships and actual rendered/offline inspection for affected work. |
 | Model custody and authoring — SR-001–005 and MOD-002 | Proposed model-engine behavior and semantic readability require actual boundary proof; operational-store tests do not qualify model custody. |
@@ -114,8 +111,8 @@ The essential suite is intentionally small. For changes affecting the areas belo
 | Skill structure and resources | Every metadata/description boundary, readability vocabulary, resource verb/directory rule, escaped/unlisted paths, shared-resource projection drift and unknown-consumer precedence. Current validation and one missing-resource fault do not prove every negative rule or semantic portability. |
 | Specialist operations | All Bugfix write/proof-authority variants; CI assembly selection, concurrent replacement, partial write/retry and bounded PR repair; late invocation/recording triggers. Assess actual authority, original failing-proof identity, preserved newer state and hosted observations for the affected operation. |
 | Models and views | The integrated browser/projection/requirement-tree observations above remain unqualified by the essential suite. Structural checks and generated freshness establish only their stated boundaries. |
-| Release preparation and qualification | All profile/version-intent partitions, source/tooling identity faults, seal/receipt variants, cheap preflight/discovery failures, remote-tag uncertainty, generated-marker/literal ownership, check-mode no-write behavior, idempotence and interrupted preparation. Qualification must still use the actual candidate and preserve human content and earlier evidence. |
-| Publication and reporting | All concurrent attempts, unknown/uncertain remote states and bounded polling, partial assets, public identity conflicts or drift during smoke, authority revocation between writes, lost reporting, neighbor preservation and diagnostic-timing tolerance. Preserve observed public facts; a failed or incomplete report must not prompt duplicate immutable publication. |
+| Release qualification | Verify exact directory identity and inherited behavioral findings. Public availability requires an authorized release and a subsequent public read. |
+| Publication and reporting | Local qualification does not establish public availability. Earlier publication models apply to their original editions. |
 | Exceptional release or incident | Routine eligibility needs its existing engineering basis. Exceptional authentication/deferral needs explicit bounded authority. Recovery from bad public contents preserves failed history and uses the authorized correction path. These are actual-event assessments, not synthetic permission or extra routine review gates. |
 
 These gaps retain the reduced-assurance decision from the minimal-suite change. Centralizing documentation removes no retained executable assertion and does not retire supported product behavior or weaken final review/Verify.
@@ -177,11 +174,5 @@ The prior validation contract and removed tests are recoverable at `d7761c8c9c34
 [store-tests]: ../../packages/rigorloop/test/operational-store.test.js
 [update-tests]: ../../packages/rigorloop/test/operational-update.test.js
 [maintenance-tests]: ../../packages/rigorloop/test/operational-maintenance.test.js
-[installer-tests]: ../../packages/rigorloop/test/installer-replacement.test.js
-[archive-tests]: ../../tests/engineering/packaging/adapter_archive_tests.py
-[package-tests]: ../../tests/engineering/packaging/test-npm-package-publication.py
 [skill-tests]: ../../tests/skill/test-skill-validator.py
-[release-identity]: ../../tests/engineering/release/release_identity_tests.py
-[release-execution]: ../../tests/engineering/release/release_execution_tests.py
-[release-tests]: ../../tests/engineering/release/test-release-transaction.py
 [requirement-tree]: ../architecture/modules/MOD-016-engineering-model-management/modules/MOD-004-engineering-context-and-traceability/requirement-tree.md

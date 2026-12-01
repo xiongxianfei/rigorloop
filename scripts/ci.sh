@@ -7,6 +7,4 @@ if [[ $# -ne 0 ]]; then
   exit 2
 fi
 node --test packages/rigorloop/test/*.test.js
-python3 tests/engineering/packaging/test-adapter-distribution.py
-python3 tests/engineering/packaging/test-npm-package-publication.py
 python3 tests/skill/test-skill-validator.py

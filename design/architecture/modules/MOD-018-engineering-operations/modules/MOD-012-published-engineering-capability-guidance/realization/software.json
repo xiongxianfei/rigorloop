@@ -2,136 +2,66 @@
   "observed": {
     "public_entries": [
       {
-        "name": "requirement-analysis",
-        "group": "Requirements",
-        "purpose": "Interpret RR, reuse or refine existing IR/SR and supporting Features/Scenarios, and propose new requirements only for distinct needs.",
-        "contract": "design/requirements/workflow-refactor.md",
-        "source_path": "skills/requirement-analysis/SKILL.md"
-      },
-      {
-        "name": "requirement-review",
-        "group": "Requirements",
-        "purpose": "Optionally assess a requirement basis or justified reuse; owner selection does not require intermediate approval.",
-        "contract": "design/architecture/modules/MOD-017-engineering-governance/README.md",
-        "source_path": "skills/requirement-review/SKILL.md"
-      },
-      {
-        "name": "system-design",
-        "group": "Design",
-        "purpose": "Define logical Functions and behavior against accepted SRs, preserving Feature intent and requirement ownership.",
-        "contract": "design/architecture/modules/MOD-018-engineering-operations/README.md#authoring-assessment-and-handoff-protocol",
-        "source_path": "skills/system-design/SKILL.md"
-      },
-      {
-        "name": "architecture-design",
-        "group": "Design",
-        "purpose": "Define responsible Modules, Interfaces, realization and derived ARs; use the architecture views to examine the design.",
-        "contract": "design/architecture/modules/MOD-018-engineering-operations/README.md#authoring-assessment-and-handoff-protocol",
-        "source_path": "skills/architecture-design/SKILL.md"
-      },
-      {
-        "name": "design-review",
-        "group": "Design",
-        "purpose": "Optionally assess logical and architectural design together against the selected requirement basis.",
-        "contract": "design/architecture/modules/MOD-017-engineering-governance/README.md",
-        "source_path": "skills/design-review/SKILL.md"
-      },
-      {
-        "name": "plan",
-        "group": "Delivery",
-        "purpose": "Define implementation milestones, dependencies, proof and recovery from accepted requirements and usable design.",
-        "contract": "design/architecture/modules/MOD-018-engineering-operations/README.md#authoring-assessment-and-handoff-protocol",
-        "source_path": "skills/plan/SKILL.md"
-      },
-      {
-        "name": "delivery-review",
-        "group": "Delivery",
-        "purpose": "Optionally assess sequencing and proof allocation; preserve one final whole-change review and Verify.",
-        "contract": "design/architecture/modules/MOD-017-engineering-governance/README.md",
-        "source_path": "skills/delivery-review/SKILL.md"
-      },
-      {
-        "name": "implement",
-        "group": "Delivery",
-        "purpose": "Implement authorized work with relevant checks; continue across milestones when conditions permit and hand off the complete scope for review.",
-        "contract": "design/architecture/modules/MOD-018-engineering-operations/README.md#authoring-assessment-and-handoff-protocol",
-        "source_path": "skills/implement/SKILL.md"
-      },
-      {
-        "name": "code-review",
-        "group": "Delivery",
-        "purpose": "Provide optional interim advice or the mandatory independent whole-change review; reassess corrections within the same gate.",
-        "contract": "design/architecture/modules/MOD-017-engineering-governance/README.md",
-        "source_path": "skills/code-review/SKILL.md"
-      },
-      {
-        "name": "verify",
-        "group": "Completion",
-        "purpose": "Assess the final completion claim using current evidence and applicable whole-change approval; return defects to their owner.",
-        "contract": "design/architecture/modules/MOD-017-engineering-governance/README.md",
-        "source_path": "skills/verify/SKILL.md"
-      },
-      {
         "name": "route",
-        "group": "Coordination",
+        "group": "Core",
         "purpose": "Coordinate authorized activities, blockers and correction ownership without creating engineering approval.",
         "contract": "design/architecture/modules/MOD-018-engineering-operations/README.md#authoring-assessment-and-handoff-protocol",
         "source_path": "skills/route/SKILL.md"
       },
       {
+        "name": "define",
+        "group": "Core",
+        "purpose": "Resolve requirements, behavior, ownership, delivery intent and bounded investigations.",
+        "contract": "design/architecture/modules/MOD-018-engineering-operations/modules/MOD-012-published-engineering-capability-guidance/capability-contract.md",
+        "source_path": "skills/define/SKILL.md"
+      },
+      {
+        "name": "implement",
+        "group": "Core",
+        "purpose": "Build authorized changes, diagnose and repair defects, and maintain CI with relevant proof.",
+        "contract": "design/architecture/modules/MOD-018-engineering-operations/modules/MOD-012-published-engineering-capability-guidance/capability-contract.md",
+        "source_path": "skills/implement/SKILL.md"
+      },
+      {
+        "name": "review",
+        "group": "Core",
+        "purpose": "Assess the selected requirements, design, delivery or implemented subjects and preserve purpose, scope and independence.",
+        "contract": "design/architecture/modules/MOD-018-engineering-operations/modules/MOD-012-published-engineering-capability-guidance/capability-contract.md",
+        "source_path": "skills/review/SKILL.md"
+      },
+      {
+        "name": "verify",
+        "group": "Core",
+        "purpose": "Assess the final completion claim using current evidence and applicable whole-change approval; return defects to their owner.",
+        "contract": "design/architecture/modules/MOD-017-engineering-governance/README.md",
+        "source_path": "skills/verify/SKILL.md"
+      },
+      {
         "name": "vision",
-        "group": "Foundations",
+        "group": "On demand",
         "purpose": "Establish or revise the project purpose, intended outcomes, and product direction.",
         "contract": "design/architecture/modules/MOD-017-engineering-governance/modules/MOD-008-engineering-authoring-guidance/vision.md",
         "source_path": "skills/vision/SKILL.md"
       },
       {
-        "name": "explore",
-        "group": "Discovery",
-        "purpose": "Compare materially distinct directions for an unsettled engineering problem.",
-        "contract": "design/architecture/modules/MOD-017-engineering-governance/modules/MOD-008-engineering-authoring-guidance/explore.md",
-        "source_path": "skills/explore/SKILL.md"
-      },
-      {
-        "name": "research",
-        "group": "Discovery",
-        "purpose": "Resolve a bounded factual uncertainty with attributable evidence and an explicit conclusion.",
-        "contract": "design/architecture/modules/MOD-017-engineering-governance/modules/MOD-008-engineering-authoring-guidance/research.md",
-        "source_path": "skills/research/SKILL.md"
-      },
-      {
-        "name": "bugfix",
-        "group": "Implementation",
-        "purpose": "Diagnose or correct a bounded defect against its governing behavior and reproducible evidence.",
-        "contract": "design/architecture/modules/MOD-018-engineering-operations/modules/MOD-012-published-engineering-capability-guidance/capability-contract.md#bugfix",
-        "source_path": "skills/bugfix/SKILL.md"
-      },
-      {
-        "name": "ci-maintenance",
-        "group": "Implementation",
-        "purpose": "Review or revise repository automation for coverage, execution, permissions, and maintenance needs.",
-        "contract": "design/architecture/modules/MOD-018-engineering-operations/modules/MOD-012-published-engineering-capability-guidance/capability-contract.md#ci-maintenance",
-        "source_path": "skills/ci-maintenance/SKILL.md"
-      },
-      {
-        "name": "pr",
-        "group": "Coordination and completion",
-        "purpose": "Prepare or perform an explicitly authorized pull-request handoff from the current verified subject.",
-        "contract": "design/architecture/modules/MOD-017-engineering-governance/modules/MOD-006-engineering-change-control/delivery-handoff.md",
-        "source_path": "skills/pr/SKILL.md"
-      },
-      {
         "name": "learn",
-        "group": "Coordination and completion",
+        "group": "On demand",
         "purpose": "Capture supported reusable lessons and route derivative work to its accountable owner.",
         "contract": "design/architecture/modules/MOD-017-engineering-governance/modules/MOD-009-engineering-learning/learning.md",
         "source_path": "skills/learn/SKILL.md"
+      },
+      {
+        "name": "pr",
+        "group": "On demand",
+        "purpose": "Prepare or perform an explicitly authorized pull-request handoff from the current verified subject.",
+        "contract": "design/architecture/modules/MOD-017-engineering-governance/modules/MOD-006-engineering-change-control/delivery-handoff.md",
+        "source_path": "skills/pr/SKILL.md"
       }
     ],
     "sources": [
       {
         "source": "SRC-SQLITE-ADOPTION",
-        "locator": "skills/architecture-design/SKILL.md; skills/bugfix/SKILL.md; skills/ci-maintenance/SKILL.md; skills/code-review/SKILL.md; skills/delivery-review/SKILL.md; skills/design-review/SKILL.md; skills/explore/SKILL.md; skills/implement/SKILL.md; skills/learn/SKILL.md; skills/plan/SKILL.md; skills/pr/SKILL.md; skills/requirement-analysis/SKILL.md; skills/requirement-review/SKILL.md; skills/research/SKILL.md; skills/route/SKILL.md; skills/system-design/SKILL.md; skills/verify/SKILL.md; skills/vision/SKILL.md",
+        "locator": "skills/route/SKILL.md; skills/define/SKILL.md; skills/implement/SKILL.md; skills/review/SKILL.md; skills/verify/SKILL.md; skills/vision/SKILL.md; skills/learn/SKILL.md; skills/pr/SKILL.md",
         "basis": "Static inspection of the successor working-tree source identifies this implementation binding. It does not establish passing tests, installed availability, publication or engineering approval. Prior observations remain recoverable at 39be9c81."
       }
     ]
@@ -147,8 +77,8 @@
       "consequences": [
         "The relation guides denotes an agent-facing procedure for the stated Function contribution, not a service invocation, runtime implementation, or proven conformance. Features and accountable Modules are derived from the existing Function relationships.",
         "FUNC-050, FUNC-051, and FUNC-052 define the common capability-selection, invocation, and resource boundary across this inventory. Entry mappings emphasize the selected activity and distinguish partial common correspondence from specialist coverage; they are not exhaustive instruction or call graphs.",
-        "Current specialist contracts retain their detailed clauses and output boundaries. Requirement Analysis, System Design and Architecture Design are distinct current source entrypoints; retired proposal-first and combined-design routes remain historical. A common mapping does not adopt a customer workflow or certify installed output support.",
-        "All twenty current source entries have an explicit mapping disposition. Common guidance contributions and linked specialist contracts remain distinguishable; source correspondence alone does not establish complete specialist runtime realization."
+        "Each method retains its engineering purpose, authority and scope. Existing record stages identify activities independently of public entry names.",
+        "All eight entries retain explicit mapping dispositions. Static correspondence does not establish installed behavior."
       ],
       "revisit_when": [
         "An adopted change alters a skill's public purpose, canonical name, source contract, or output scope.",
@@ -156,150 +86,45 @@
       ],
       "public_entry_mappings": [
         {
-          "entry": "requirement-analysis",
+          "entry": "route",
+          "functions": [
+            {
+              "function": "FUNC-026",
+              "relation": "guides",
+              "contribution": "Coordinate authorized activities, blockers and correction ownership without creating engineering approval."
+            },
+            {
+              "function": "FUNC-054",
+              "relation": "guides",
+              "contribution": "Coordinate authorized activities, blockers and correction ownership without creating engineering approval."
+            },
+            {
+              "function": "FUNC-055",
+              "relation": "guides",
+              "contribution": "Coordinate authorized activities, blockers and correction ownership without creating engineering approval."
+            }
+          ],
+          "limits": [
+            "Static source binding only; actual availability is reported by the installed executable/package."
+          ]
+        },
+        {
+          "entry": "define",
           "functions": [
             {
               "function": "FUNC-032",
               "relation": "guides",
-              "contribution": "Interpret RR, reuse or refine existing IR/SR and supporting Features/Scenarios, and propose new requirements only for distinct needs."
+              "contribution": "Interpret RR, reuse or refine existing IR/SR and supporting Features/Scenarios, and propose new requirements only for distinct needs. Define logical Functions and behavior against accepted SRs, preserving Feature intent and requirement ownership. Define responsible Modules, Interfaces, realization and derived ARs; use the architecture views to examine the design."
             },
             {
               "function": "FUNC-033",
               "relation": "guides",
-              "contribution": "Interpret RR, reuse or refine existing IR/SR and supporting Features/Scenarios, and propose new requirements only for distinct needs."
+              "contribution": "Interpret RR, reuse or refine existing IR/SR and supporting Features/Scenarios, and propose new requirements only for distinct needs. Define logical Functions and behavior against accepted SRs, preserving Feature intent and requirement ownership. Define responsible Modules, Interfaces, realization and derived ARs; use the architecture views to examine the design."
             },
             {
               "function": "FUNC-053",
               "relation": "guides",
-              "contribution": "Interpret RR, reuse or refine existing IR/SR and supporting Features/Scenarios, and propose new requirements only for distinct needs."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "requirement-review",
-          "functions": [
-            {
-              "function": "FUNC-029",
-              "relation": "guides",
-              "contribution": "Optionally assess a requirement basis or justified reuse; owner selection does not require intermediate approval."
-            },
-            {
-              "function": "FUNC-031",
-              "relation": "guides",
-              "contribution": "Optionally assess a requirement basis or justified reuse; owner selection does not require intermediate approval."
-            },
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Optionally assess a requirement basis or justified reuse; owner selection does not require intermediate approval."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "system-design",
-          "functions": [
-            {
-              "function": "FUNC-032",
-              "relation": "guides",
-              "contribution": "Define logical Functions and behavior against accepted SRs, preserving Feature intent and requirement ownership."
-            },
-            {
-              "function": "FUNC-033",
-              "relation": "guides",
-              "contribution": "Define logical Functions and behavior against accepted SRs, preserving Feature intent and requirement ownership."
-            },
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Define logical Functions and behavior against accepted SRs, preserving Feature intent and requirement ownership."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "architecture-design",
-          "functions": [
-            {
-              "function": "FUNC-032",
-              "relation": "guides",
-              "contribution": "Define responsible Modules, Interfaces, realization and derived ARs; use the architecture views to examine the design."
-            },
-            {
-              "function": "FUNC-033",
-              "relation": "guides",
-              "contribution": "Define responsible Modules, Interfaces, realization and derived ARs; use the architecture views to examine the design."
-            },
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Define responsible Modules, Interfaces, realization and derived ARs; use the architecture views to examine the design."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "design-review",
-          "functions": [
-            {
-              "function": "FUNC-029",
-              "relation": "guides",
-              "contribution": "Optionally assess logical and architectural design together against the selected requirement basis."
-            },
-            {
-              "function": "FUNC-031",
-              "relation": "guides",
-              "contribution": "Optionally assess logical and architectural design together against the selected requirement basis."
-            },
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Optionally assess logical and architectural design together against the selected requirement basis."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "plan",
-          "functions": [
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Define implementation milestones, dependencies, proof and recovery from accepted requirements and usable design."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "delivery-review",
-          "functions": [
-            {
-              "function": "FUNC-029",
-              "relation": "guides",
-              "contribution": "Optionally assess sequencing and proof allocation; preserve one final whole-change review and Verify."
-            },
-            {
-              "function": "FUNC-031",
-              "relation": "guides",
-              "contribution": "Optionally assess sequencing and proof allocation; preserve one final whole-change review and Verify."
-            },
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Optionally assess sequencing and proof allocation; preserve one final whole-change review and Verify."
+              "contribution": "Interpret RR, reuse or refine existing IR/SR and supporting Features/Scenarios, and propose new requirements only for distinct needs. Define logical Functions and behavior against accepted SRs, preserving Feature intent and requirement ownership. Define responsible Modules, Interfaces, realization and derived ARs; use the architecture views to examine the design. Define implementation milestones, dependencies, proof and recovery from accepted requirements and usable design. Guide bounded option exploration, material tradeoffs, and an explicit direction decision need. Guide a decision-relevant factual investigation with source attribution, confidence, and unresolved limits."
             }
           ],
           "limits": [
@@ -312,7 +137,7 @@
             {
               "function": "FUNC-053",
               "relation": "guides",
-              "contribution": "Implement authorized work with relevant checks; continue across milestones when conditions permit and hand off the complete scope for review."
+              "contribution": "Implement authorized work with relevant checks; continue across milestones when conditions permit and hand off the complete scope for review. Guide contract-based diagnosis, cause/proof classification, bounded correction, and an honest diagnosis or fix result. Guide the CI activity selected by provider, review/authoring intent, coverage, and privilege boundaries."
             }
           ],
           "limits": [
@@ -320,22 +145,22 @@
           ]
         },
         {
-          "entry": "code-review",
+          "entry": "review",
           "functions": [
             {
               "function": "FUNC-029",
               "relation": "guides",
-              "contribution": "Provide optional interim advice or the mandatory independent whole-change review; reassess corrections within the same gate."
+              "contribution": "Optionally assess a requirement basis or justified reuse; owner selection does not require intermediate approval. Optionally assess logical and architectural design together against the selected requirement basis. Optionally assess sequencing and proof allocation; preserve one final whole-change review and Verify. Provide optional interim advice or the mandatory independent whole-change review; reassess corrections within the same gate."
             },
             {
               "function": "FUNC-031",
               "relation": "guides",
-              "contribution": "Provide optional interim advice or the mandatory independent whole-change review; reassess corrections within the same gate."
+              "contribution": "Optionally assess a requirement basis or justified reuse; owner selection does not require intermediate approval. Optionally assess logical and architectural design together against the selected requirement basis. Optionally assess sequencing and proof allocation; preserve one final whole-change review and Verify. Provide optional interim advice or the mandatory independent whole-change review; reassess corrections within the same gate."
             },
             {
               "function": "FUNC-053",
               "relation": "guides",
-              "contribution": "Provide optional interim advice or the mandatory independent whole-change review; reassess corrections within the same gate."
+              "contribution": "Optionally assess a requirement basis or justified reuse; owner selection does not require intermediate approval. Optionally assess logical and architectural design together against the selected requirement basis. Optionally assess sequencing and proof allocation; preserve one final whole-change review and Verify. Provide optional interim advice or the mandatory independent whole-change review; reassess corrections within the same gate."
             }
           ],
           "limits": [
@@ -371,29 +196,6 @@
           ]
         },
         {
-          "entry": "route",
-          "functions": [
-            {
-              "function": "FUNC-026",
-              "relation": "guides",
-              "contribution": "Coordinate authorized activities, blockers and correction ownership without creating engineering approval."
-            },
-            {
-              "function": "FUNC-054",
-              "relation": "guides",
-              "contribution": "Coordinate authorized activities, blockers and correction ownership without creating engineering approval."
-            },
-            {
-              "function": "FUNC-055",
-              "relation": "guides",
-              "contribution": "Coordinate authorized activities, blockers and correction ownership without creating engineering approval."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
           "entry": "vision",
           "functions": [
             {
@@ -407,51 +209,17 @@
           ]
         },
         {
-          "entry": "explore",
+          "entry": "learn",
           "functions": [
             {
               "function": "FUNC-053",
               "relation": "guides",
-              "contribution": "Guide bounded option exploration, material tradeoffs, and an explicit direction decision need."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "research",
-          "functions": [
+              "contribution": "Guide the scoped learning session or exact route-result update, preserving confirmation and destination-owner boundaries."
+            },
             {
-              "function": "FUNC-053",
+              "function": "FUNC-035",
               "relation": "guides",
-              "contribution": "Guide a decision-relevant factual investigation with source attribution, confidence, and unresolved limits."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "bugfix",
-          "functions": [
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Guide contract-based diagnosis, cause/proof classification, bounded correction, and an honest diagnosis or fix result."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "ci-maintenance",
-          "functions": [
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Guide the CI activity selected by provider, review/authoring intent, coverage, and privilege boundaries."
+              "contribution": "Guide the separation of observations, inferred causes, reusable implications, and no-durable-lesson outcomes."
             }
           ],
           "limits": [
@@ -475,24 +243,6 @@
               "function": "FUNC-029",
               "relation": "guides",
               "contribution": "Guide the current Verify/readiness basis check, including applicable evidence-only descendant limits."
-            }
-          ],
-          "limits": [
-            "Static source binding only; actual availability is reported by the installed executable/package."
-          ]
-        },
-        {
-          "entry": "learn",
-          "functions": [
-            {
-              "function": "FUNC-053",
-              "relation": "guides",
-              "contribution": "Guide the scoped learning session or exact route-result update, preserving confirmation and destination-owner boundaries."
-            },
-            {
-              "function": "FUNC-035",
-              "relation": "guides",
-              "contribution": "Guide the separation of observations, inferred causes, reusable implications, and no-durable-lesson outcomes."
             }
           ],
           "limits": [

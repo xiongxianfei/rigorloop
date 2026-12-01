@@ -12,27 +12,17 @@ from typing import Mapping
 METHOD_VERSION = "boundary-first-v1"
 RESOURCE_MANIFEST = Path("scripts/resources/boundary-first/boundary-first-resources.yaml")
 RESOURCE_MANIFEST_SHA256 = (
-    "72e29796dfb9a477490bf90a9444ea8a11c3aebb4ccccc047efd448c67fde6eb"
+    "852f517864563915f5964289fdeb51138d292fbfebf4f8dea178f5e26e6de240"
 )
 CANONICAL_REFERENCE = Path(
     "templates/shared/boundary-first-method-v1.md"
 )
 PROJECTED_REFERENCE = Path("references/boundary-first-method-v1.md")
-GOVERNED_SKILLS = (
-    "route",
-    "system-design",
-    "architecture-design",
-    "design-review",
-    "plan",
-    "delivery-review",
-    "implement",
-    "code-review",
-    "verify",
-)
+GOVERNED_SKILLS = ("route", "define", "implement", "review", "verify")
 RESOURCE_IDS = ("compact-core",)
 RESOURCE_IDENTITY_SHA256 = {
     "compact-core": (
-        "ba90e67d3da9fa2efb27ef1cdc54c366e5966ef6a1f728ee2c6ef43e8366cc84"
+        "65fa3f807253954d1727edb17ae6649f4f7bd8c41ffe085ccb0dfb11da8f7b21"
     ),
 
 }

@@ -1,7 +1,7 @@
 {
   "observed": {
     "packaging": [
-      "The npm package co-locates command handling, SQLite operational storage and installation implementations; logical responsibility remains distinct."
+      "The operational store implementation ships in the private local CLI source tree."
     ],
     "sources": [
       {

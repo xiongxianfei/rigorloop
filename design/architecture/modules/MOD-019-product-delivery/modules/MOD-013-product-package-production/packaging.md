@@ -2,6 +2,14 @@
 
 Owner: [MOD-013 Package production](module.json). This is supporting contract detail, not a separate REM entity. Source-qualified clause IDs retain their existing meaning.
 
+## Version 3 skills directory
+
+Version 3 has one publication unit: the complete `skills/` directory at a trusted revision. Its `VERSION` identifies the edition; its eight named directories own their instructions and conditional assets and references. Select the directory without a build step. An isolated copy must preserve every path and byte and pass skill validation, including a missing-resource counterexample. Public availability is a separate observation.
+
+## Earlier distribution editions
+
+The remaining clauses, commands and views document the pre-v3 distribution and its design history. They apply only to those editions. Their source and tools are available at revision `9d18ea8f`.
+
 Model validation contract: model-document-v1
 
 Test scenarios and expected observations are defined in the single [system test design](../../../../../support/test-design/system-test-design.md).

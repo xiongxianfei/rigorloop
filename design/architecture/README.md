@@ -1,5 +1,7 @@
 # Architecture Design
 
+Version 3 distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
+
 The [2026-10-18 workflow refinement](../requirements/sources.md#src-simplified-design-workflow) removes mandatory requirement, design and delivery approvals while retaining final independent whole-change review and Verify. Current owner-selected bases are distinct from approval; earlier assessment accounts below keep their original scope.
 
 [Architecture composition](composition.md) owns integrated acceptance and shared policy; [definition ownership](../support/ownership.md) locates detailed contracts under their accountable Modules. The former document hierarchy is retired. Entity status and scoped implementation qualifications below retain their declared meaning; relocation grants no new approval.
@@ -15,11 +17,11 @@ Use these current source boundaries for orientation, then inspect the relevant i
 
 | Area | Source and responsibility |
 | --- | --- |
-| Public executable | [CLI entry](../../packages/rigorloop/dist/bin/rigorloop.js) dispatches installation, operational and diagnostic commands. The tracked implementation is under `packages/rigorloop/dist/`; there is no separate source tree. |
-| State and installation | [Operational store](../../packages/rigorloop/dist/lib/operational-store.js) owns project-local SQLite access; [installer](../../packages/rigorloop/dist/lib/installer-replacement.js) owns bounded installation effects. Engineering definitions and stable plans remain files. |
+| Local executable | [CLI entry](../../packages/rigorloop/dist/bin/rigorloop.js) dispatches operational and diagnostic commands. The tracked implementation is under `packages/rigorloop/dist/`; there is no separate source tree. |
+| State | [Operational store](../../packages/rigorloop/dist/lib/operational-store.js) owns project-local SQLite access. Engineering definitions and stable plans remain files. |
 | Skills and routing | [Canonical skills](../../skills/) supply portable guidance. [Route](../../skills/route/SKILL.md) interprets authorized next work; the CLI supplies deterministic context and persistence. Skills do not write SQL. |
-| Validation and packaging | [Essential runner](../../scripts/ci.sh) invokes native tests; [Validation](../support/validation.md) owns current sources and coverage limits. [Adapter builder](../../scripts/build-adapters.py) produces skill archives from canonical resources. |
-| Release | [Release coordinator](../../scripts/release-coordinator.py) coordinates candidate qualification and separately authorized publication. [Release design](modules/MOD-019-product-delivery/modules/MOD-015-product-release-coordination/release.md) owns identity and public-observation requirements. |
+| Validation and packaging | [Essential runner](../../scripts/ci.sh) invokes native tests; [Validation](../support/validation.md) owns current sources and coverage limits. [Skill validation](../../scripts/validate-skills.py) checks the complete directory and its resources. |
+| Release | [Release design](modules/MOD-019-product-delivery/modules/MOD-015-product-release-coordination/release.md) owns identity and public-observation requirements. |
 
 ## Scope and approach
 

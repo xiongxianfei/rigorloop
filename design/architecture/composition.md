@@ -6,7 +6,7 @@ Model validation contract: model-document-v1
 
 RigorLoop's current engineering definition starts at [design/](../README.md). Requirements define obligations, Features and Functions define logical behavior, and the [architecture index](README.md) composes accountable Modules and Interfaces. This supporting contract retains system-wide interaction, acceptance and shared test-policy clauses; it is not a separate System submodel.
 
-Published skills guide bounded activities and the CLI performs explicit inspection, recording and installation. Individual skill use need not invoke the CLI. Change-managed recording uses the adopted CLI contract and project-local SQLite. Current engineering definitions remain repository files; operational storage does not own the engineering model.
+Published skills guide bounded activities and the CLI performs explicit inspection and recording. Individual skill use need not invoke the CLI. Change-managed recording uses the adopted CLI contract and project-local SQLite. Current engineering definitions remain repository files; operational storage does not own the engineering model.
 
 ## Architecture Overview
 
@@ -63,7 +63,7 @@ The maintainer-selected [minimal repository suite](../support/validation.md) int
 | SYS-SR-02 | Each system interaction MUST reference its shared-contract owner and affected consumers. System prose MUST NOT duplicate local normative contracts or silently resolve a governance/component conflict by declaring itself superior. |
 | SYS-SR-03 | A normal authored change MUST preserve a traceable chain from approved direction through affected Design requirements/decisions to Delivery allocation and implementation/evidence, with the independently assessed subjects identifiable. No handoff may require reconstructing a competing spec/architecture pair for a migrated obligation. |
 | SYS-SR-04 | A shared authoring or interface change MUST reconcile producer and consumer behavior across the affected path before downstream reliance. Local checks alone MUST NOT establish the system-wide claim when a routing, review, planning, packaging or installation mismatch can violate it. |
-| SYS-SR-05 | The assembled source/package/install path MUST preserve the one current authoring contract selected by Design DES-SR-01/15/17/18, alongside existing resource-integrity, installer-safety and separate adoption authorities. Packaging success MUST NOT imply Design approval, publication permission or customer adoption. |
+| SYS-SR-05 | The versioned directory MUST preserve the selected authoring contract and complete local resources. Acquisition, workflow adoption and authority to publish remain separate. |
 | SYS-SR-06 | Current model truth, mutable work state, review judgments, proof and historical sources MUST remain distinguishable across composition. Identity/applicability checks and correction paths MUST consume Review and Closeout, Workflow, Record Format and CLI contracts without granting readiness through a save or reusing old approvals for new subjects. |
 | SYS-SR-07 | The selected migration MUST retire the mapped current method/composition authority after coherent adoption, preserve the mixed architecture's unmigrated responsibilities and historical meaning, and leave named follow-up ownership. No unlisted source is a blanket deletion target. |
 | SYS-SR-08 | The Design and System slice MUST include representative integrated acceptance outcomes and sufficient observation boundaries to distinguish coherent operation from a local-only success. System owns the shared TEST-SR proof-quality criteria; Delivery and specialists retain concrete allocation and assessment. |
@@ -98,7 +98,7 @@ The maintainer-selected [minimal repository suite](../support/validation.md) int
 
 ## Product and environment boundaries
 
-Canonical skill sources are `skills/<name>/SKILL.md` and mapped resources; Distribution's generation contract now belongs to Engineering Packaging. `packages/rigorloop/` supplies the `@xiongxianfei/rigorloop` npm package and `rigorloop` executable. User/agent runtimes execute skill instructions; CLI commands execute explicit requests. Customer project artifacts, records, installed filesystem state and public release hosts are separate observation boundaries.
+Canonical skill sources are `skills/<name>/SKILL.md` and mapped resources. The complete directory is the v3 distribution unit. `packages/rigorloop/` supplies the private repository-local record executable. User/agent runtimes execute skill instructions; CLI commands execute explicit requests. Customer project artifacts, records, installed filesystem state and public release hosts are separate observation boundaries.
 
 Skills can produce a portable scoped artifact or assessment without recording workflow state. For governed recording, skills instruct the agent to read scoped context and exact subjects, make its decision and submit the appropriate CLI request. CLI validates and preserves that explicit update; it does not infer the next activity or approve its caller's decision. Project governance and actual execution permissions always remain applicable.
 
@@ -108,7 +108,7 @@ Skills can produce a portable scoped artifact or assessment without recording wo
 | --- | --- | --- |
 | Published skills → agent → CLI | Skill behavior; CLI request/result contract | Documented commands accept the documented selectors and input; scope/diagnostics remain explicit and are interpreted before continuation. |
 | Actor decisions → stored records → another actor | Workflow/Assessment for meaning; Records for representation; Persistence for writes | Current work, findings, evidence and closeout can be understood without prior chat; a successful save does not establish justified approval. |
-| Package builder → installer | Packaging for descriptor/archive/metadata identity; Installation for trust and destination writes | Actual packed-CLI installation consumes verified candidates, preserves unrelated data and never adopts workflow governance. |
+| Skills directory → consumer | Packaging owns version and complete resources; users select their discovery mechanism | A separately acquired copy preserves the selected source. |
 | Product contracts → validation and assessment | Product owner for intended behavior; Validation for proof; Assessment for judgment | Checks demonstrate meaningful protected outcomes, and specialists assess their adequacy against exact subjects. |
 | Engineering candidates → public products | Packaging for artifacts; Release for public transaction | Candidate and published identities agree; local passes cannot substitute for public observations or authorization. |
 
@@ -142,16 +142,16 @@ flowchart LR
   Candidate --> Release
   Authority["Separate publication authority"] --> Release
   Release --> Public["Publish and observe public candidate"]
-  Public --> Install["MOD-014 Verified installation"]
+  Public --> Install["Consumer selects skills directory"]
 ```
 
 This is a design cooperation view, not an automation engine or publication permission. Check and assessment findings return to their responsible author; the authoritative workflow defines the required gates and correction behavior.
 
-Accepted requirements guide logical and architectural design, proportionate delivery allocation and implementation. Skill procedures provide guidance; Change control coordinates authorized handoffs; Review and verification owns independent judgments. Repository validation produces observations. Package production supplies identified candidates, Skill installation verifies bounded destination effects, and Release coordination separately qualifies and publishes authorized candidates.
+Accepted requirements guide logical and architectural design, proportionate delivery allocation and implementation. Skill procedures provide guidance; Change control coordinates authorized handoffs; Review and verification owns independent judgments. Repository validation produces observations. Package production identifies the complete skills directory. Release coordination separately qualifies the directory and observes any authorized publication.
 
 Source/resource validity cannot establish semantic instruction adequacy, installation safety or observed public availability. Exercise actual producer/consumer boundaries where their agreement is claimed. A contract gap returns to its design owner; an implementation defect returns to implementation. One whole-change independent Code Review precedes distinct final Verify. Publication requires separate authority even after successful verification.
 
-Current entrypoints include `scripts/build-adapters.py`, `scripts/validate-adapters.py`, package tests, `scripts/ci.sh` and `scripts/release-verify.sh`. Delivery and Release select their applicable proof under the responsible contracts.
+Current entrypoints include `scripts/validate-skills.py` and `scripts/ci.sh`. Release qualification identifies the complete directory and its source revision.
 
 ## Integrated acceptance
 

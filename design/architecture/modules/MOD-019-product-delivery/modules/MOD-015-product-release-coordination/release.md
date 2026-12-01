@@ -2,6 +2,14 @@
 
 Owner: [MOD-015 Release coordination](module.json). This is supporting contract detail, not a separate REM entity. Stable clause IDs retain their responsibility; the workflow-start authority refinement below deliberately revises the former candidate-approval policy. Historical judgments retain their original meaning.
 
+## Version 3 skills directory
+
+A v3 candidate consists solely of `skills/` from an identified source revision. Verify the version, complete file inventory, resource integrity, applicable behavioral evidence and independent engineering acceptance. An explicitly authorized maintainer can expose the exact directory at a pinned revision. A public availability claim requires reading the published tree and matching its identity. No release job publishes archives or a registry package for this edition.
+
+## Earlier distribution editions
+
+The remaining clauses, commands and views document the pre-v3 distribution and its design history. They apply only to those editions. Their source and tools are available at revision `9d18ea8f`.
+
 Model validation contract: model-document-v1
 
 Test scenarios and expected observations are defined in the single [system test design](../../../../../support/test-design/system-test-design.md).
@@ -21,7 +29,7 @@ For this repository’s complete source retirement (historical operational mater
 
 Release owns the recurring operation that prepares, verifies, publishes and records an already-reviewed release, including identity, transaction-profile authority, publication boundaries, evidence and recovery. The [approved direction](../../../../../../docs/proposals/2026-09-09-release-model-source-consolidation.md) selects this model and removal of superseded design sources. The owning change (historical operational material, unavailable in the current tree) records exact subjects, assessments and adoption evidence.
 
-See the [publication sequence](README.md#publication-flow) and separate [recovery flow](README.md#publication-recovery).
+See the publication sequence (module README at `9d18ea8f`, section `publication-flow`) and separate recovery flow (module README at `9d18ea8f`, section `publication-recovery`).
 
 | Phase | Responsible actor | Observable result |
 | --- | --- | --- |
@@ -146,13 +154,13 @@ Reviewed source, exact candidate proof, workflow-start authority and provider ou
 
 ### Building Block diagram
 
-See the [Development: release code and dependencies diagram](README.md#release-code).
+See the Development: release code and dependencies diagram (module README at `9d18ea8f`, section `release-code`).
 
 Existing coordinator, candidate, execution and evidence helpers compose the transaction without a new policy service. Detailed requirements and scenarios in this model remain authoritative.
 
 ### Deployment diagram
 
-See the [Physical: release jobs and destinations diagram](README.md#release-placement).
+See the Physical: release jobs and destinations diagram (module README at `9d18ea8f`, section `release-placement`).
 
 Default-branch preparation, publishing execution and external providers have different credentials and mutation authority. Detailed requirements and scenarios in this model remain authoritative.
 
@@ -299,7 +307,7 @@ Changes to release orchestration, profile/input derivation, generated evidence, 
 
 ## Publication procedure
 
-This is the operator path implemented by the checked-in workflow, subject to the remote setup and historical-state checks in [Adoption boundary](#adoption-boundary). See the [publication sequence](README.md#publication-flow), [recovery flow](README.md#publication-recovery), [Development](README.md#release-code) and [Physical](README.md#release-placement) views.
+This is the operator path implemented by the checked-in workflow, subject to the remote setup and historical-state checks in [Adoption boundary](#adoption-boundary). See the publication sequence (module README at `9d18ea8f`, section `publication-flow`), recovery flow (module README at `9d18ea8f`, section `publication-recovery`), Development (module README at `9d18ea8f`, section `release-code`) and Physical (module README at `9d18ea8f`, section `release-placement`) views.
 
 1. **Initiate the intended release.** Under the configured main-push policy, merging reviewed release-ready input to protected `main` starts and authorizes the release. Its version intent, notes and destinations must be established. There is no separate manual start or candidate approval.
 2. **Let preparation qualify and retain packages.** The workflow derives supported release inputs, builds and checks the packages, and retains the exact set with its manifest. Failed preparation stops; it cannot be bypassed by the authority to start.

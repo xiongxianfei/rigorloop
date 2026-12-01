@@ -24,29 +24,15 @@ CANONICAL_SKILLS_DIR = ROOT / "skills"
 GENERATED_SKILLS_DIR = ROOT / ".codex" / "skills"
 SKILL_SCHEMA_PATH = ROOT / "schemas" / "skill.schema.json"
 REQUIREMENT_DELIVERY_MODEL_SOURCE = ROOT / "templates" / "shared" / "requirement-to-delivery-model.md"
-REQUIREMENT_DELIVERY_MODEL_CONSUMERS = frozenset(
-    {
-        "requirement-analysis",
-        "requirement-review",
-        "design-review",
-        "plan",
-        "delivery-review",
-        "code-review",
-        "verify",
-    }
-)
+REQUIREMENT_DELIVERY_MODEL_CONSUMERS = frozenset({"define", "review", "verify"})
 REQUIREMENT_DELIVERY_MODEL_TARGET = Path("references/requirement-to-delivery-model.md")
 DISCOVERY_SUPPORT_SOURCE = ROOT / "templates" / "shared" / "discovery-support.md"
-DISCOVERY_SUPPORT_CONSUMERS = frozenset({"explore", "research"})
+DISCOVERY_SUPPORT_CONSUMERS = frozenset({"define"})
 DISCOVERY_SUPPORT_TARGET = Path("references/discovery-support.md")
-
-REVIEW_CLOSEOUT_CONSUMERS = frozenset({"requirement-review", "design-review", "delivery-review", "code-review", "plan", "route", "verify", "pr", "implement", "ci-maintenance"})
-REVIEW_ASSESSMENT_CONSUMERS = frozenset({"requirement-review", "design-review", "delivery-review", "code-review"})
-
-
-TEST_QUALITY_CONSUMERS = frozenset(['system-design', 'architecture-design', 'bugfix', 'ci-maintenance', 'code-review', 'delivery-review', 'design-review', 'implement', 'plan', 'route', 'verify'])
-
-TEST_MAINTENANCE_CONSUMERS = frozenset(['bugfix', 'ci-maintenance', 'code-review', 'delivery-review', 'implement', 'plan', 'route', 'verify'])
+REVIEW_CLOSEOUT_CONSUMERS = frozenset({"define", "implement", "review", "verify", "route", "pr"})
+REVIEW_ASSESSMENT_CONSUMERS = frozenset({"review"})
+TEST_QUALITY_CONSUMERS = frozenset({"define", "implement", "review", "verify", "route"})
+TEST_MAINTENANCE_CONSUMERS = TEST_QUALITY_CONSUMERS
 
 
 def validate_test_policy_copies(skill_path: Path, skill_name: str, *, source: Path | None = None) -> list[str]:
@@ -214,19 +200,6 @@ RESOURCE_MAP_ENTRY_PATTERN = re.compile(
     r"^\s*-\s*(?P<verb>COPY|READ|RUN)\s+`(?P<path>[^`]+)`",
     re.IGNORECASE,
 )
-PACKAGED_NON_ASSET_RESOURCE_ALLOWLIST = {
-    ("code-review", "references/governed-code-review-recording.md"),
-    ("code-review", "references/workflow-managed-automated-review.md"),
-    ("code-review", "references/requirement-to-delivery-model.md"),
-    ("requirement-analysis", "references/governed-proposal-authoring.md"),
-    ("requirement-analysis", "references/requirement-to-delivery-model.md"),
-    ("requirement-analysis", "references/strategic-and-scope-gates.md"),
-    ("requirement-review", "references/proposal-review-recording-and-settlement.md"),
-    ("requirement-review", "references/conditional-proposal-gates.md"),
-    ("requirement-review", "references/requirement-to-delivery-model.md"),
-}
-
-
 def _is_approved_packaged_non_asset_resource(
     skill_name: str | None,
     relative_resource: str,
@@ -239,7 +212,7 @@ def _is_approved_packaged_non_asset_resource(
         return True
     if skill_name in REVIEW_ASSESSMENT_CONSUMERS and relative_resource == "references/review-assessment.md":
         return True
-    if (skill_name, relative_resource) in PACKAGED_NON_ASSET_RESOURCE_ALLOWLIST:
+    if skill_name in REQUIREMENT_DELIVERY_MODEL_CONSUMERS and relative_resource == REQUIREMENT_DELIVERY_MODEL_TARGET.as_posix():
         return True
     if skill_name not in BOUNDARY_FIRST_GOVERNED_SKILLS:
         return False
@@ -394,7 +367,6 @@ PROPOSAL_FAMILY_ASSET_APPROVED_ASSETS = {
         "assets/material-finding.md",
     },
 }
-CI_MAINTENANCE_SKILL_NAME = "ci-maintenance"
 CI_ASSEMBLY_NAMES = (
     "CIM0-narrow-review", "CIM1-coverage-review",
     "CIM2-ordinary-github-create", "CIM3-narrow-github-revise",
@@ -1266,20 +1238,14 @@ def validate_ci_maintenance_contract(
     metadata: dict[str, str],
     body: str,
 ) -> list[str]:
-    is_ci_maintenance_path = path.parent.name == CI_MAINTENANCE_SKILL_NAME
-    is_ci_maintenance_name = metadata.get("name") == CI_MAINTENANCE_SKILL_NAME
-    if not is_ci_maintenance_path and not is_ci_maintenance_name:
+    if metadata.get("name") != "implement":
         return []
-
-    errors = _validate_ci_assembly_declaration(path, body)
-    if metadata.get("name") != CI_MAINTENANCE_SKILL_NAME:
-        errors.append(f"{path}: ci-maintenance frontmatter must use name: ci-maintenance")
-    non_codex_adapter_path = any(part in {".claude", ".opencode"} for part in path.parts)
-    if not non_codex_adapter_path:
-        if not metadata.get("version"):
-            errors.append(f"{path}: ci-maintenance frontmatter must include version")
-        if metadata.get("schema-version") != READABILITY_SCHEMA_VERSION:
-            errors.append(f"{path}: ci-maintenance frontmatter must include schema-version")
+    method_path = path.parent / "references/ci-maintenance-method.md"
+    if not method_path.is_file():
+        return [f"{path}: missing CI maintenance method"]
+    resource_map = _extract_markdown_section(body, "Resource map")
+    body = method_path.read_text(encoding="utf-8")
+    errors = _validate_ci_assembly_declaration(method_path, body)
 
     stale_identifier_patterns = (
         r"(?m)^\s*-\s*role_name:\s*ci\s*$",
@@ -1295,7 +1261,6 @@ def validate_ci_maintenance_contract(
     if re.search(r"\bnarrower(?:\s+job-specific)?\s+elevation\b", body, re.IGNORECASE):
         errors.append(f"{path}: permissions wording must not say narrower elevation")
 
-    resource_map = _extract_markdown_section(body, "Resource map")
     if resource_map is None:
         errors.append(f"{path}: ci-maintenance requires a Resource map")
     else:

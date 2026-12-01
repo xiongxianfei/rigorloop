@@ -9,7 +9,7 @@ State whether the requested assessment is scoped or final. Read accepted IR/SRs 
 
 Run the applicable repository checks and any required direct validation; report commands actually executed, results and limitations. Reuse evidence only where its scope and applicability justify it. Trace evidence through implementation/work to governing SR/AR and accepted IR/request basis. Saving records or passing schemas does not satisfy engineering obligations.
 
-Keep correction ownership: implementation defects return to implement, requirement defects to requirement-analysis, and design defects to their responsible designer. Independently reassess materially changed subjects, then reverify. Verify cannot fix code and silently approve that correction. An evidence-collection retry alone does not require another Code Review; contradictory evidence requires assessing its effect on earlier reliance.
+Keep correction ownership: implementation defects return to implement, requirement defects to the requirements author, and design defects to their responsible designer. Independently reassess materially changed subjects, then reverify. Verify cannot fix code and silently approve that correction. An evidence-collection retry alone does not require another Code Review; contradictory evidence requires assessing its effect on earlier reliance.
 
 Record an explicit Verification assessment, including support and limitations. Current support means recorded dependencies are reconciled; it does not establish unreported repository stability. Renewing a Review does not renew a stale Verification automatically. Failed and inconclusive results remain recordable without a success claim.
 
@@ -48,4 +48,4 @@ For Change-managed work, read the packaged operational interface reference befor
 
 ## Expected output
 
-Report the actual scoped outcome, governing basis, changed subjects or recorded judgment, material gaps and the next authorized action. Distinguish progress, review approval, final verification and external publication; claim only outcomes supported by this invocation.
+Report the assessed scope, actual observations, applicable independent review, open obligations and verification outcome. Identify exactly what prevents completion when evidence is missing.

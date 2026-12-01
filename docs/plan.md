@@ -10,6 +10,7 @@ An unavailable record or a compatibility heading does not establish current life
 <!-- Current plans only; completed history lives in Git. -->
 
 ## Active
+- [Deliver the optimized skills](plans/2026-12-01-optimize-skills.md) — Change `2026-12-01-optimize-skills`.
 
 - [Remove the project-map skill](plans/2026-10-18-remove-project-map.md) — Change `2026-10-18-remove-project-map`.
 

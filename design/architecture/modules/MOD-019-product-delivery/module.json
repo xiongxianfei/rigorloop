@@ -3,7 +3,7 @@
   "type": "module",
   "title": "Packaging and distribution",
   "status": "draft",
-  "description": "Coordinates package production, installation and release around an identified product candidate.",
+  "description": "V3 delivers the versioned skills directory. Earlier installer and registry interfaces remain attributed to their original editions. Earlier design: Coordinates package production, installation and release around an identified product candidate.",
   "responsibilities": [
     "Compose candidate production, verified installation, and release coordination so downstream actions refer to the actual selected candidate and its applicable qualification.",
     "Keep package integrity, installation destination effects, publication authority, and observed release outcomes distinct while preserving their end-to-end relationship.",

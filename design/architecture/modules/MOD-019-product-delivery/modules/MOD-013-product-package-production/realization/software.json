@@ -2,119 +2,33 @@
   "observed": {
     "software_units": [
       {
-        "path": "scripts/build-adapters.py",
-        "role": "The explicit --output-dir branch of main calls build_adapter_archives for a selected version; --check uses a temporary candidate. The remaining default-sync behavior is a recorded conformance gap."
+        "path": "skills/VERSION",
+        "role": "Identifies the complete catalog edition."
       },
       {
-        "path": "scripts/lib/packaging/adapter_distribution.py",
-        "role": "Supported target descriptors, expected_adapter_files, render_skill_for_adapter, resource copying, build_adapter_archives, and archive/hash helpers turn canonical skill sources into target archives. They package existing instructions; they do not synthesize instructions from REM."
-      },
-      {
-        "path": "scripts/lib/release/release_candidate.py",
-        "role": "prepare_candidate orchestrates archive generation/validation, write_archive_metadata, and npm pack in an isolated prepared checkout. These production operations contribute to MOD-013; release-intent admission, qualification, candidate sealing, and publication coordination remain MOD-015 responsibilities in the shared implementation file."
-      },
-      {
-        "path": "packages/rigorloop/package.json",
-        "role": "Declares the npm package name, existing dist/ payload, public README and license, one rigorloop executable, and yaml dependency. Its scripts contain no command-code compilation or generation step."
-      }
-    ],
-    "production_paths": [
-      {
-        "name": "Skill archive production",
-        "inputs": [
-          {
-            "path": "skills",
-            "role": "Canonical authored skill directories and their assets, references, and scripts. This pass inspected directory names and the generator, not SKILL.md contents."
-          },
-          {
-            "path": "scripts/resources/adapter-templates",
-            "role": "Canonical thin target entrypoint templates selected by the codex and claude descriptors."
-          },
-          {
-            "path": "scripts/lib/packaging/adapter_distribution.py",
-            "role": "Supported target inventory, inclusion/transform rules, deterministic ZIP layout, and requested-version handling used by the wrapper."
-          }
-        ],
-        "transformation": {
-          "path": "scripts/build-adapters.py",
-          "description": "With an explicit isolated --output-dir and selected --version, main calls build_adapter_archives. The shared helper validates canonical inventory, applies declared frontmatter transformations, copies selected resources, renders target entrypoints, and writes one ZIP per supported target. Candidate generation does not install or publish."
-        },
-        "outputs": [
-          {
-            "path": "rigorloop-adapter-codex-{release}.zip",
-            "role": "Relative to the explicitly selected candidate output directory; {release} is the supplied archive version. Members include the Codex support entrypoint and .agents/skills/{skill}/ instruction/resource trees. This is a declared source-derived layout, not an existing or qualified artifact."
-          },
-          {
-            "path": "rigorloop-adapter-claude-{release}.zip",
-            "role": "Relative to the same candidate output directory; members include the Claude Code support entrypoint and .claude/skills/{skill}/ instruction/resource trees. This is a declared source-derived layout, not an existing or qualified artifact."
-          }
-        ]
-      },
-      {
-        "name": "CLI candidate composition",
-        "inputs": [
-          {
-            "path": "packages/rigorloop",
-            "role": "Canonical package.json, README.md, LICENSE, existing dist/ JavaScript runtime, and bundled metadata inputs selected by the package allowlist. The CLI source is packaged, not generated from REM."
-          },
-          {
-            "path": "scripts/lib/packaging/adapter_distribution.py",
-            "role": "Archive-production and hash definitions used by the candidate coordinator. At execution, the coordinator also consumes the actual target ZIP bytes produced by Skill archive production; candidate ZIPs are outputs, not canonical repository inputs."
-          },
-          {
-            "path": "scripts/validate-adapters.py",
-            "role": "The candidate coordinator runs this archive validator successfully before calling write_archive_metadata; source inspection does not assert that validation ran for this architecture pass."
-          }
-        ],
-        "transformation": {
-          "path": "scripts/lib/release/release_candidate.py",
-          "description": "prepare_candidate uses an isolated prepared checkout, builds and validates target ZIPs, calls write_archive_metadata to overlay archive facts and their trusted index in the candidate package, then invokes npm pack --json --ignore-scripts --pack-destination on packages/rigorloop. Packaging steps are mapped here; Release retains selection, qualification, sealing, and publication decisions."
-        },
-        "outputs": [
-          {
-            "path": "xiongxianfei-rigorloop-{version}.tgz",
-            "role": "Relative to the selected candidate output directory; the filename is supplied by npm pack for @xiongxianfei/rigorloop. Its package/ tree contains the selected existing runtime and candidate dist/metadata overlay, with rigorloop mapped to dist/bin/rigorloop.js. No artifact was produced in this pass."
-          },
-          {
-            "path": "adapter-artifacts-{release}.json",
-            "role": "Relative to the candidate output directory; write_archive_metadata also copies the same metadata bytes into dist/metadata/ within the isolated package tree and updates that tree's releases.json trust index before packing."
-          },
-          {
-            "path": "archive-proof-{release}.json",
-            "role": "Relative to the candidate output directory; write_archive_metadata records the source commit, archive identities, and archive-validation result for the preceding validated candidate sequence. The helper is not independent verification or public-release evidence; this pass does not execute or approve it."
-          }
-        ]
+        "path": "skills/README.md",
+        "role": "Catalog selection, discovery and upgrade instructions."
       }
     ],
     "sources": [
       {
-        "source": "SRC-PRODUCT-REALIZATION",
-        "locator": "scripts/build-adapters.py main; scripts/lib/packaging/adapter_distribution.py expected_adapter_files, _expected_adapter_files_from_reports, render_skill_for_adapter, build_adapter_archives; scripts/lib/release/release_candidate.py prepare_candidate, write_archive_metadata; packages/rigorloop/package.json at 33f56fe84ff730d7bd48900cef32170fd0682412",
-        "basis": "Static inspection of unchanged tracked source establishes the described implementation path, not an executed build, passing qualification, installed artifact, public release, or permission to perform those operations. Skill instructions were neither read nor invoked."
-      },
-      {
-        "source": "SRC-PRODUCT-REALIZATION",
-        "locator": "design/support/test-design/system-test-design.md; tests/engineering/packaging/adapter_archive_tests.py; tests/engineering/packaging/adapter_fixture_helpers.py; tests/engineering/packaging/npm_fixture_helpers.py; tests/engineering/packaging/test-npm-package-publication.py; packages/rigorloop/package.json; scripts/ci.sh",
-        "basis": "Static inspection of retained test-design contracts, current test sources, fixture helpers and execution callers identifies these bounded test groups and dependencies. No mapped product suite or CI was executed, no skill instructions were read, and source organization is not coverage, passing evidence or a transfer of Verification/Evidence responsibility. Current test-design/source navigation is reconciled with the central system document; the prior locator is recoverable at dc55c7f7a565ff0e61735fcea6b8c2bef2ef5f72 at this file path. This update does not renew earlier execution evidence."
+        "source": "SRC-VERSIONED-SKILLS",
+        "locator": "skills/VERSION, skills/README.md and tests/skill/test-skill-validator.py",
+        "basis": "The authored directory identifies the catalog, its version and its local resource validation. Public availability requires a separate observation."
       }
     ],
     "test_groups": [
       {
-        "name": "Isolated archive generation and integrity",
+        "name": "Versioned directory integrity",
         "contract": "design/support/test-design/system-test-design.md",
         "test_sources": [
           {
-            "path": "tests/engineering/packaging/adapter_archive_tests.py",
-            "role": "Selected essential assertions in this retained source; the broader former regression population is intentionally removed."
+            "path": "tests/skill/test-skill-validator.py",
+            "role": "Validates all eight entries in an isolated copy and rejects a missing resource."
           }
         ],
-        "observation_boundary": "Actual retained assertions in private stores, filesystem or archive fixtures. Historical group titles do not establish coverage of removed variants.",
-        "fixtures": [
-          {
-            "path": "tests/engineering/packaging/adapter_fixture_helpers.py",
-            "role": "Copies selected immutable adapter fixtures, constructs explicit generated outputs and isolates diagnostic directories; tests own mutable output roots."
-          }
-        ],
+        "observation_boundary": "The complete copied directory and one deliberately incomplete skill.",
+        "fixtures": [],
         "execution": {
           "owner_contract": "design/support/validation.md",
           "selection": [],
@@ -126,86 +40,18 @@
           ],
           "entrypoints": [
             {
-              "path": "tests/engineering/packaging/adapter_archive_tests.py",
-              "role": "Retained native test source; see the direct runner for its group entrypoint."
+              "path": "tests/skill/test-skill-validator.py",
+              "role": "Validates all eight entries in an isolated copy and rejects a missing resource."
             }
           ]
         },
         "required_artifacts": [
-          "Python, current adapter production/validation modules and canonical source resources.",
-          "Private target ZIPs, generated manifests and independently specified integrity metadata produced or mutated by the group.",
-          "For local archive-consumer smoke, Node and a private source-copied CLI candidate with generated trust metadata; this is distinct from the packed npm consumer below."
+          "The source skills directory and a temporary copy."
         ],
         "limits": [
-          "Source attribution only; execution results remain operational evidence.",
-          "The maintainer selected reduced automated coverage. Detailed rendering, acquisition, malformed-input, model and concurrency variants outside retained assertions are proof gaps.",
-          "See design/support/validation.md for the complete selected allocation and actual entrypoints."
-        ]
-      },
-      {
-        "name": "Packed candidate and installed-consumer composition",
-        "contract": "design/support/test-design/system-test-design.md",
-        "test_sources": [
-          {
-            "path": "tests/engineering/packaging/test-npm-package-publication.py",
-            "role": "Selected essential assertions in this retained source; the broader former regression population is intentionally removed."
-          }
-        ],
-        "observation_boundary": "Actual retained assertions in private stores, filesystem or archive fixtures. Historical group titles do not establish coverage of removed variants.",
-        "fixtures": [
-          {
-            "path": "tests/engineering/packaging/npm_fixture_helpers.py",
-            "role": "Builds private candidate metadata/archives when absent, performs npm pack and gives each case private npm cache and log roots."
-          }
-        ],
-        "execution": {
-          "owner_contract": "design/support/validation.md",
-          "selection": [],
-          "runners": [
-            {
-              "path": "scripts/ci.sh",
-              "role": "Direct native Node/Python commands run the complete essential suite without path selection or custom scheduling."
-            }
-          ],
-          "entrypoints": [
-            {
-              "path": "tests/engineering/packaging/test-npm-package-publication.py",
-              "role": "Retained native test source; see the direct runner for its group entrypoint."
-            }
-          ]
-        },
-        "required_artifacts": [
-          "Node, npm, Python and permitted dependency acquisition or prepared local dependencies.",
-          "The actual current candidate npm tarball, target ZIPs, bundled trust metadata/index, runtime schemas/templates and private installed consumer roots."
-        ],
-        "limits": [
-          "Source attribution only; execution results remain operational evidence.",
-          "The maintainer selected reduced automated coverage. Detailed rendering, acquisition, malformed-input, model and concurrency variants outside retained assertions are proof gaps.",
-          "See design/support/validation.md for the complete selected allocation and actual entrypoints."
+          "These assertions do not establish semantic behavior or public availability."
         ]
       }
     ]
-  },
-  "deferred": [
-    "Packaging DIST-SR-22 requires rejection when neither --check nor --output-dir is selected, but the inspected build-adapters.py main still calls sync_adapter_output in that case. This mapping documents the explicit-output path and retains the discrepancy for implementation correction; no default invocation was run.",
-    "Complete dependency/resource inventory, semantic preservation of generated skill guidance, reproducibility, archive-integrity proof, actual packed-content inspection, and current release qualification require their existing owners and executable evidence.",
-    "The recorded output templates describe source-derived layouts, not files known to exist. Shared release_candidate.py code does not transfer release authority to MOD-013. No automatic synthesis of skill instructions or command code from REM is designed."
-  ],
-  "proposed": [
-    {
-      "choice": "Generate one coherent replacement capability distribution from canonical methods and authored skills.",
-      "rationale": "Package identity must cover the selected replacement inventory and conditional resources so source correctness cannot mask a missing installed dependency.",
-      "alternatives": [
-        "Independently maintain per-skill copies of REM.",
-        "Publish mixed old and replacement authoring contracts."
-      ],
-      "consequences": [
-        "Reconcile catalogs, templates, generator inputs, adapters and validation selectors together; qualification remains distinct from project workflow activation.",
-        "The subordinate production contract defines a checksum-bound workflow descriptor and a new release identity, preserving the existing trusted metadata and root hash algorithms while rejecting old-client/new-candidate substitution."
-      ],
-      "revisit_when": [
-        "Reviewed replacement inventory or support/packaging contracts change."
-      ]
-    }
-  ]
+  }
 }

@@ -3,7 +3,7 @@
   "type": "module",
   "title": "Skill installation",
   "status": "draft",
-  "description": "Acquires and verifies selected skill packages, applies permitted installation changes and reports conflicts, outcomes and recovery limits.",
+  "description": "This module describes pre-v3 installation. V3 has no installer implementation or target-write operation.",
   "responsibilities": [
     "Verify trusted package metadata, archive identity, extraction boundaries, and candidate completeness before relying on content.",
     "Preflight all selected destination units and apply only authorized creation or replacement while preserving unrelated content.",

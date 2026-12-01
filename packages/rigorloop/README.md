@@ -1,47 +1,18 @@
-# @xiongxianfei/rigorloop
+# RigorLoop local record CLI
 
-RigorLoop CLI for repository-local AI-assisted software delivery.
+This private repository component supports projects that select Change-managed recording. The v3 catalog is distributed separately as a [versioned directory](../../skills/README.md).
 
-This package exposes the `rigorloop` binary for approved CLI workflows such as target initialization and current engineering handoffs. Release archives remain verified GitHub release artifacts; they are not bundled into the npm package. npm is the CLI delivery channel, not the canonical source for workflow rules, skills, schemas, templates, or adapter archives.
+Install repository dependencies with `npm ci --prefix packages/rigorloop`. From the repository root, use `node packages/rigorloop/dist/bin/rigorloop.js` wherever the examples below say `rigorloop`. To inspect an existing change, run:
 
-## Quick Start
-
-Run directly with `npx`; no install step is required:
-
-```bash
-npx @xiongxianfei/rigorloop@latest --help
-npx @xiongxianfei/rigorloop@latest version
-npx @xiongxianfei/rigorloop@latest init codex
-npx @xiongxianfei/rigorloop@latest init claude
-```
-
-After the candidate is published, pin its version for reproducible setup:
-
-```bash
-npx @xiongxianfei/rigorloop@2.0.0 init codex
-```
-
-Install as a project-local development dependency:
-
-```bash
-npm install --save-dev @xiongxianfei/rigorloop
-npx rigorloop --help
-npx rigorloop init codex
-```
-
-Install globally only if you want a machine-wide `rigorloop` command:
-
-```bash
-npm install --global @xiongxianfei/rigorloop
-rigorloop --help
-rigorloop init codex
+```sh
+node packages/rigorloop/dist/bin/rigorloop.js change context --root . --change CHANGE --format json
 ```
 
 ## Commands
 
 The successor uses targeted-recording-v2 / rigorloop-records-v4 and project-local SQLite. Skills supply engineering intent and judgments through the CLI; they do not execute SQL. Installation alone does not adopt a workflow, import records or approve work.
 
-Create a tracked `.rigorloop.json` containing `{"schema_version":1,"project_id":"<stable UUID>"}` and ignore `.rigorloop/`. Current requirements, designs and implementation stay in the repository. Operational state lives in `.rigorloop/rigorloop.db`; selected large payloads live under `.rigorloop/artifacts/changes/`. Use a qualified Node 24.15.0+ build within Node 24, with SQLite 3.51.3+; current coordination and safe installation require Linux filesystem primitives.
+Create a tracked `.rigorloop.json` containing `{"schema_version":1,"project_id":"<stable UUID>"}` and ignore `.rigorloop/`. Current requirements, designs and implementation stay in the repository. Operational state lives in `.rigorloop/rigorloop.db`; selected large payloads live under `.rigorloop/artifacts/changes/`. Use a qualified Node 24.15.0+ build within Node 24, with SQLite 3.51.3+; current store coordination requires Linux filesystem primitives.
 
 ```sh
 rigorloop capabilities --root . --format json
@@ -83,67 +54,10 @@ For qualified v3 import use `migrate` with `mode: "legacy-import"`, exact source
 
 An interrupted operation is visible through `capabilities`. Resume the same task using `input: {"resume":{"operation_id":"...","expected_observation":"sha256:...","action":"finish"},"actor":{"id":"engineer","role":"human"},"reason":"Inspected recovery state"}`. `rollback` is available only while the inspected state permits it. Resume does not accept `--dry-run`; stale observations and foreign content stop recovery. No successful save or recovery establishes review approval.
 
-### Installation and diagnostics
-
-```sh
-rigorloop --help
-rigorloop version
-rigorloop init codex|claude [--force] [--from-archive <path>] [--dry-run] [--json]
-rigorloop init codex --replace-workflow requirement-first-v1 --force
-rigorloop logs [--format human|json]
-rigorloop logs --invocation <invocation-id> [--format human|json]
-```
-
-Every successor archive includes a verified workflow descriptor. Explicit replacement retires only `proposal`, `proposal-review` and `design` under the selected target root and retains originals outside discovery. It installs the verified candidate without sweeping unrelated skills or other targets. Ordinary force cannot retire the old workflow. Init result schema 2 reports actual per-unit effects, including partial failures; retry does not imply rollback. Dry-run reports a preliminary plan without acquiring an archive.
-
 ## Local CLI logs and concise results
 
 RigorLoop records privacy-bounded local JSON Lines diagnostics by default and prints console diagnostics at `error` level by default. Routine success is therefore quiet on stderr. Logs rotate at 5 MiB and retain `rigorloop.jsonl` plus four archives in the platform user-state directory; use `rigorloop logs` to locate it and `rigorloop logs --invocation <invocation-id>` for exact lookup.
 
-For installation and general commands, use `--no-file-log` or `RIGORLOOP_FILE_LOG=off` to disable file logging. Set `--file-log-level debug|info|warning|error` and `--console-log-level debug|info|warning|error|off` for one invocation; the matching environment variables are `RIGORLOOP_FILE_LOG_LEVEL` and `RIGORLOOP_CONSOLE_LOG_LEVEL`. `RIGORLOOP_LOG_DIR` accepts only an absolute, non-symlinked safe directory. Operational recording commands, `capabilities` and `store` must be the first argument; they reject these flags, ignore this logging environment and emit only their model-defined results.
+For general commands, use `--no-file-log` or `RIGORLOOP_FILE_LOG=off` to disable file logging. Set `--file-log-level debug|info|warning|error` and `--console-log-level debug|info|warning|error|off` for one invocation; the matching environment variables are `RIGORLOOP_FILE_LOG_LEVEL` and `RIGORLOOP_CONSOLE_LOG_LEVEL`. `RIGORLOOP_LOG_DIR` accepts only an absolute, non-symlinked safe directory. Operational recording commands, `capabilities` and `store` must be the first argument; they reject these flags, ignore this logging environment and emit only their model-defined results.
 
 General commands support `--json`. Agents can opt into compact results with `--format concise-json` or `--format concise-human`; complete results remain available with `--format detailed-json`. Local logs are diagnostics only and never authorize lifecycle transitions.
-
-## Target Init
-
-Use `rigorloop init codex|claude` to install verified skills into `.agents/skills/` or `.claude/skills/`. Package-bundled trusted metadata identifies the official archive. `--from-archive <path>` uses the same trusted metadata and verification for a local copy; it does not accept a substitute trust root.
-
-Installation checks every candidate skill destination after archive verification. Any existing skill directory or declared file is a conflict, even if empty or identical. It lists the conflicts and installs nothing. Shared parent directories and unrelated skills are preserved.
-
-The installer currently requires Linux with accessible `/proc/self/fd` directory descriptors and a filesystem supporting hard links. If those safety primitives are unavailable, installation stops without replacing existing skills. This requirement applies to fresh installation as well as force replacement.
-
-Use `--force` to replace existing destination skills completely. Local changes and obsolete files within replaced skill directories leave the active installation. Originals remain at reported private paths outside skill discovery for separate inspection and cleanup. Symlinks, unsafe paths and intervening changes still stop installation. Partial failure reports what completed, what failed and what remains untouched; retry performs verification again and existing destinations still require explicit `--force`.
-
-```bash
-rigorloop init codex --dry-run --json
-rigorloop init claude --from-archive ./rigorloop-adapter-claude-<version>.zip --json
-rigorloop init codex --force
-```
-
-Dry-run reports preliminary destination checks and unperformed archive verification without downloading, extracting or writing. Installation does not read or write `rigorloop.yaml` or `rigorloop.lock`; their presence and contents do not affect installation. `--write-state` and `--adapter` are retired, and OpenCode is unsupported, including pinned and local-archive requests through this CLI.
-
-Network failures report bounded diagnostics without proxy credentials. Configure Node's `NODE_USE_ENV_PROXY` or `--use-env-proxy` support when needed, or download the matching official archive and use `--from-archive`.
-
-## New Change recording
-
-Use `rigorloop change create --help` for the request envelope and bundled schema location. Submit a v2 request for the v4 record contract with `--root PATH --change ID --input - --format json`. Creation requires explicit authority and an unused Change ID; it grants no engineering judgment. The removed `new-change` scaffold is unsupported.
-
-## Version guidance
-
-This source describes the 2.0.0 candidate. It does not assert that the candidate is published. Pin an actually published version for repeatable installation; historical releases retain their original interface and runtime requirements.
-
-## Source of Truth
-
-npm is the CLI delivery channel. The canonical workflow sources, skills, Designs, schemas, and release records live in the GitHub repository:
-
-```text
-https://github.com/xiongxianfei/rigorloop
-```
-
-## Upgrading retired authoring skills
-
-The successor supplies `requirement-analysis`, `requirement-review`, `system-design` and `architecture-design`. Use the explicit workflow replacement above to retire `proposal`, `proposal-review` and `design`. Earlier unrelated retired entries are not swept. Historical archives require their matching earlier executable; the successor requires its verified workflow descriptor. Importing old records is a separate, qualified maintenance operation.
-
-## Feature-format support change
-
-Current skills author living Designs with model-owned test intent and Delivery allocation. Feature-spec amendments and companion test-spec/proof-map operations are no longer supported. Existing documents remain readable sources under project authority; installation does not convert or delete them. A project requiring the old output can use another tool or explicitly authorize scoped adoption into living Designs. This compatibility change applies to the next artifact built from these sources, not to previously released archives.
