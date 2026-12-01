@@ -1,0 +1,10 @@
+# Reduce test fixture noise
+
+Change `2026-12-01-test-surface` keeps the current test suite easy to find and the supported v3 import source easy to exercise. The [validation contract](../../design/support/validation.md#test-sources-groups-and-fixtures) owns the commands. [Test maintenance](../../design/support/test-design/rules.md) requires explaining the defect each retained or retired group can expose.
+
+1. Check native tests, helpers, fixture readers, the legacy importer and documentation. Keep the complete five-record v3 store byte-for-byte in its registered layout. Retire synthetic wire exchanges, isolated editorial variants and the superseded continuation digest with a Git recovery reference. Preserve the current interfaces and customer data.
+2. Simplify shared test setup where a successful write already supplies the next revision. Preserve independent reads that assert persistence, conflicts and review standing, as well as the subprocesses that exercise interruptions. Check that a repeated backup preserves existing output and interrupted rollback restores the newer database bytes.
+3. Reject a previously occupied backup destination before creating a maintenance fence. Retain the destination checks during capture and publication. Recover an existing v1 maintenance manifest that recorded no output or staging. Verify both outcomes through the CLI, including an occupied output that belongs to someone else, a retry of interrupted rollback and a published backup that rejects rollback.
+4. Compare discovered cases and assertions with the baseline. Validate the retained records, exercise a real isolated import, reject a damaged record set, run essential CI and the focused browser regression, and check ownership and generated consumers. Complete independent whole-change review and a separate final verification.
+
+The entire previous fixture collection and test sources are recoverable from `7e39fe0b470298d00c3db1c43943706b4c431828`. Restore their consumers together if the relevant historical interface becomes supported again.

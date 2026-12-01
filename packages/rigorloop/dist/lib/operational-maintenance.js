@@ -197,6 +197,9 @@ function validateRecoveryManifest(info, current) {
     if (units.some(unit=>!Object.hasOwn(m[key],unit)||m[key][unit]!==null&&!Array.isArray(m[key][unit]))) fail('maintenance-required','Invalid replacement inventory.');
   }
   if (m.task==='store.backup') {
+    if (m.output === null && (m.stage !== undefined || m.stage_identity !== undefined || m.integrity !== null || m.publication_started || m.publication_durable)) {
+      fail('maintenance-required', 'Backup capture metadata is inconsistent with an unselected output.');
+    }
     if (m.output && m.output!==resolve(info.root,m.input.output) || m.stage && m.stage!==join(dirname(resolve(info.root,m.input.output)),'.rigorloop-backup-'+m.id) || m.phase==='complete'&&!m.rolled_back&&(!m.integrity||!m.stage_identity)) fail('maintenance-required','Inconsistent backup publication.');
   } else if (m.output && m.output!==join(info.root,'.rigorloop/rigorloop.db') || m.retained_prior && m.retained_prior!==join(current.operation,'displaced')) fail('maintenance-required','Inconsistent replacement locations.');
 }
@@ -227,7 +230,8 @@ async function resumeMaintenance(info,task,input) {
   }
   const {operation}=current;let manifest=current.manifest;
   let releaseLegacy;
-  let committed=manifest?.phase==='activated'||manifest?.task==='store.backup'&&manifest.phase==='complete';
+  const publishedBackup = manifest?.task === 'store.backup' && manifest.phase === 'complete' && !manifest.rolled_back;
+  let committed = manifest?.phase === 'activated' || publishedBackup;
   try {
     const rollback=input.resume.action==='rollback';
     if(!manifest) {
@@ -254,7 +258,7 @@ async function resumeMaintenance(info,task,input) {
       committed=false;
     } else if(task==='store.backup') {
       if(rollback) {
-        if(stat(manifest.output))fail('destination-conflict','Output exists; inspect publication before rollback.');
+        if(manifest.output !== null && stat(manifest.output))fail('destination-conflict','Output exists; inspect publication before rollback.');
         if(manifest.stage&&stat(manifest.stage)) {
           if(manifest.stage_identity) {
             if(!sameInventory(manifest.stage,manifest.stage_identity))fail('destination-conflict','Staging bytes changed.');
@@ -339,6 +343,8 @@ export async function executeMaintenance(request) {
         return outcome(request.task,'preview',false,manifest);
       } finally{lease.release();}
     }
+    // Reject an existing backup before fencing. Capture and publication recheck the destination.
+    if (request.task === 'store.backup') absolutePath(input.output, info, true);
     lock=await fence(info,request.task);({operation,manifest}=createOperation(lock,request.task,input));
     if(source) {
       manifest.legacy_locks=legacyLockDescriptors(source.root,input.changes);writeManifest(operation,manifest);

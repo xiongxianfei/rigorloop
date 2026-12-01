@@ -50,11 +50,15 @@ The [system test design](test-design/system-test-design.md) owns scenarios and e
 | --- | --- |
 | Workflow | `packages/rigorloop/test/operational-review.test.js` |
 | Storage/recovery | `packages/rigorloop/test/operational-{store,update,maintenance}.test.js` |
-| Retired installer rejection | `tests/skill/test-skill-validator.py` |
-| Skill integrity | `tests/skill/test-skill-validator.py` |
+| Skill integrity and retired installer rejection | `tests/skill/test-skill-validator.py` |
 
+Run `python3 tests/engineering/test-browser-exports.py` on demand for generated-file ownership. The record validator accepts the legacy import fixture directly.
 
-Keep support local and small. Tests may contain an ordered recovery scenario; native runner execution does not require a custom scheduler or a receipt per case. Runtime generators, release scripts and record examples are product inputs and are not deleted merely because they live under scripts or fixtures.
+```sh
+node scripts/validate-record-store.mjs tests/fixtures/legacy-v3/docs/changes/example-change/change.json
+```
+
+The fixture root is `tests/fixtures/legacy-v3/`. The Change registers four supporting records. The validator checks their structure and references, and the importer reads the same layout. The judgments and engineering subject hashes are synthetic. Copy the fixture to a temporary directory before exercising an import. The [historical CLI collection](https://github.com/xiongxianfei/rigorloop/tree/7e39fe0b470298d00c3db1c43943706b4c431828/tests/fixtures/cli-contract-examples) preserves the retired wire exchanges, individual record variants and continuation digest examples at their original revision.
 
 ### Proof quality, maintenance and evidence
 
@@ -71,7 +75,7 @@ This implementation mapping changes when tests, discovery or coverage change. It
 | Valid completion — [Workflow][workflow], [Assessment][assessment] | [Workflow tests][workflow-tests]: six cases exercising actual CLI records and transitions. |
 | Durable, atomic changes — [CLI][cli], [Records][records] | [Store tests][store-tests] and [update tests][update-tests]. |
 | Protected storage — [Records][records] | [Store tests][store-tests]. |
-| Recoverable state — [Records][records] | [Maintenance tests][maintenance-tests]. Store/update/maintenance together contain eleven cases. |
+| Recoverable state — [Records][records] | [Maintenance tests][maintenance-tests]. These tests also check occupied backup rejection and explicit recovery of a backup interrupted before capture. |
 | Existing project preservation — [Installation][installation] | [Skill tests][skill-tests] reject each retired target with a customized project unchanged. |
 | Complete usable directory — [Packaging][packaging] | [Skill tests][skill-tests] validate an isolated directory, edition, catalog entries and shared resource freshness. |
 | Usable skill resources — [Skill procedures][skill] | [Skill tests][skill-tests] also reject a missing conditional resource. |
@@ -88,9 +92,9 @@ The distribution unit is the versioned skills directory. Compare a copied direct
 | Coherent adoption — SCN-082; SR-023/024/055/083 | Proposed integrated activation/migration proof. Retained installation/store checks supply only their listed boundaries. |
 | Payload and historical-account preservation — SCN-023/045–047; SR-006/023/024/043–047 | Backup/restore assertions observe selected records and payloads. Full retention/cleanup races, compaction and completion-retry variants remain gaps. |
 | Bounded transactional interfaces — SR-040–047/074–077 | Store/update tests cover selected rejection, stale-update and COMMIT-fault cases. Capacity limits, cross-Change cycles, before/after comparison races and complete selector discovery need focused proof when affected. |
-| Maintenance and acquired-runtime coherence — SR-043–047/074–077 | Existing maintenance and installed-package cases are partial proof. Rare lease/payload races, legacy import preservation and the full platform qualification matrix remain unproved by routine CI. |
-| Earlier installations — SCN-063 | V3 provides a separately selectable directory. The retired init commands must leave existing files untouched. |
-| Customer browser and projection — SR-084–088; AR-043–051 | The [browser generation and check commands](../architecture/views/README.md#generate-and-check) cover compact and full exports. Run `python3 tests/engineering/test-browser-exports.py` for the focused file-retirement regression. Current structural checks and freshness establish only their explicit boundaries. Full customer/offline/publication, semantic topology and reader-configuration proof remain gaps. |
+| Maintenance and acquired-runtime coherence — SR-043–047/074–077 | Maintenance tests exercise the repository CLI. Rare lease/payload races, legacy import preservation and the full platform qualification matrix remain unproved by routine CI. |
+| Earlier installations — SCN-063 | The skill tests invoke both retired init commands and compare existing project paths and skill contents before and after rejection. |
+| Customer browser and projection — SR-084–088; AR-043–051 | The [browser generation and check commands](../architecture/views/README.md#generate-and-check) cover compact and full exports. The [focused file-retirement regression](#test-sources-groups-and-fixtures) exercises ownership of obsolete exports. Current structural checks and freshness establish only their explicit boundaries. Full customer/offline/publication, semantic topology and reader-configuration proof remain gaps. |
 | Requirement-tree reading — [reading contract][requirement-tree] | Intended reading/assessment observations; the essential suite does not implement this browser coverage. Use independent fixture relationships and actual rendered/offline inspection for affected work. |
 | Model custody and authoring — SR-001–005 and MOD-002 | Proposed model-engine behavior and semantic readability require actual boundary proof; operational-store tests do not qualify model custody. |
 | Conformance and migration — SR-012–015 | Schema checks cover only declared structures. Actual decoding, graph checks, transformation and consumer compatibility need affected proof. |
@@ -108,7 +112,7 @@ The essential suite is intentionally small. For changes affecting the areas belo
 | Area | Significant outcomes not established by the retained suite |
 | --- | --- |
 | Input, compatibility and presentation | Exhaustive malformed-input permutations, detailed CLI diagnostics/rendering, legacy import/migration variants, all closed-vocabulary boundaries and private-data suppression. Use the affected public boundary and preserved-state/privacy observations when changing these contracts. |
-| Skill structure and resources | Every metadata/description boundary, readability vocabulary, resource verb/directory rule, escaped/unlisted paths, shared-resource projection drift and unknown-consumer precedence. Current validation and one missing-resource fault do not prove every negative rule or semantic portability. |
+| Skill structure and resources | The skill tests detect a missing reference, projection drift, and an unknown resource consumer. Metadata, readability, escaped paths and semantic portability still require focused assessment when affected. |
 | Specialist operations | All Bugfix write/proof-authority variants; CI assembly selection, concurrent replacement, partial write/retry and bounded PR repair; late invocation/recording triggers. Assess actual authority, original failing-proof identity, preserved newer state and hosted observations for the affected operation. |
 | Models and views | The integrated browser/projection/requirement-tree observations above remain unqualified by the essential suite. Structural checks and generated freshness establish only their stated boundaries. |
 | Release qualification | Verify exact directory identity and inherited behavioral findings. Public availability requires an authorized release and a subsequent public read. |

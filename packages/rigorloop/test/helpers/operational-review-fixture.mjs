@@ -1,25 +1,24 @@
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {actor,project,createInput,invoke} from './operational-fixture.mjs';
+import {actor,project,createInput,invoke,updateInput} from './operational-fixture.mjs';
 export const reviewer={id:'reviewer-b',role:'review'};
-export const envelope=(revision,input)=>({...createInput(),expected_revision:revision,input});
-export const observation={method:'reported',actor:reviewer,scope:'Assessed candidate',summary:'Reviewer reports the assessment applies to this scope'};
-export function fixture(t) {
-  const root=project(t);writeFileSync(join(root,'implementation.txt'),'implementation candidate');
-  const created=invoke(root,['change','create'],createInput());assert.equal(created.exit,0,JSON.stringify(created));
-  return {root,revision:created.result.revision};
-}
+const observation={method:'reported',actor:reviewer,scope:'Assessed candidate',summary:'Reviewer reports the assessment applies to this scope'};
 export const prepare=(scope='formal')=>({purpose:'code',scope,selection:[{path:'implementation.txt',state:'present'}],basis_refs:[],plan_path:null,coverage_rationale:'Complete delivered implementation',description:'Whole implementation',actor});
 export const assessment=(subjects,judgment='approved')=>({reviewer,contributors:[actor],independence_basis:'Reviewer did not author implementation',judgment,assessed_subjects:subjects,governing_basis:[],summary:'Reviewed delivered scope',rationale:['The implementation satisfies the selected scope'],limitations:[],evidence_refs:[],support:[]});
 export const applicability={value:'current',actor:reviewer,rationale:'No intervening material changes reported',observation};
 
 export function deliveryFixture(t,{intermediateReviews=true,finalReview=true}={}) {
-  const state=fixture(t),root=state.root;
-  const send=(words,input)=>{
-    const revision=invoke(root,['change','context'],{schema_version:2,interface:'targeted-recording-v2',contract:'rigorloop-records-v4',selectors:[{kind:'change',id:'navigation'}],include_observations:false}).result.revision;
-    const result=invoke(root,words,envelope(revision,input));assert.equal(result.exit,0,JSON.stringify(result));return result;
-  };
+  const root = project(t);
+  writeFileSync(join(root, 'implementation.txt'), 'implementation candidate');
+  const created = invoke(root, ['change', 'create'], createInput());
+  assert.equal(created.exit, 0, JSON.stringify(created));
+  let revision = created.result.revision;
+  function send(words, input) {
+    const result = invoke(root, words, updateInput(revision, input));
+    assert.equal(result.exit, 0, JSON.stringify(result));
+    revision = result.result.revision;
+  }
   const subjects=[];
   for(const [kind,file] of [['requirements','requirements.md'],['design','architecture.md']]) {
     writeFileSync(join(root,file),kind+' definition');
