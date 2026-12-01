@@ -29,6 +29,7 @@ SCRIPTS = Path(__file__).resolve().parent
 ASSETS = SCRIPTS / "resources/rem-architecture-browser"
 OUTPUT = Path("design/architecture/views/browser")
 D2_VERSION = "v0.9.0"
+MANIFEST_HEADER = "# Generated browser artifacts; not canonical engineering records."
 DIAGRAM_NAME = (r"(?:authored-MOD-[0-9]+-[a-z0-9-]+|overview|module-[A-Za-z0-9-]+|process|development|physical|scenarios|"
                 r"(?:process|development|physical)-(?:MOD|IF)-[0-9]+|scenario-SCN-[0-9]+|"
                 r"process-(?:publication|recovery|coordination)|physical-(?:consumer|storage|production)|"
@@ -115,7 +116,7 @@ def render(model, d2, assessments=None, design_reviews=None):
         svg = re.sub(r'((?:xlink:)?href=")#(?=(?:module|interface|entity|scenario|process|development|physical)/|(?:scenarios|process|development|physical)(?:"|$))',
                      r'\1../index.html#', svgs[name])
         outputs[f"diagrams/{name}.svg"] = svg.encode()
-    manifest = ["# Generated browser artifacts; not canonical engineering records.",
+    manifest = [MANIFEST_HEADER,
                 f"# Source SHA-256: {model.digest}", f"# D2 {D2_VERSION}; ELK layout"]
     if topics:
         manifest.append("# Authored topics: D2; Dagre layout; qualified source digests embedded in HTML")
@@ -127,10 +128,24 @@ def render(model, d2, assessments=None, design_reviews=None):
 
 
 def obsolete_diagrams(directory, outputs):
-    """Only this generator's strictly named diagram files can be retired."""
-    return [path for path in sorted((directory / "diagrams").glob("*"))
-            if re.fullmatch(DIAGRAM_NAME + r"\.(?:d2|mmd|svg)", path.name)
-            and path.relative_to(directory).as_posix() not in outputs]
+    """Retire only an unmodified export listed in the previous generated manifest."""
+    manifest = directory / "manifest.sha256"
+    if manifest.is_symlink() or not manifest.is_file():
+        return []
+    lines = manifest.read_bytes().splitlines()
+    if not lines or lines[0] != MANIFEST_HEADER.encode():
+        return []
+    entry = re.compile(r"([a-f0-9]{64})  (diagrams/" + DIAGRAM_NAME + r"\.(?:d2|mmd|svg))")
+    obsolete = set()
+    for line in lines[1:]:
+        match = entry.fullmatch(line.decode("ascii", errors="replace"))
+        if not match:
+            continue
+        expected, name = match.groups()
+        path = directory / name
+        if name not in outputs and not path.is_symlink() and path.is_file() and digest(path.read_bytes()) == expected:
+            obsolete.add(path)
+    return sorted(obsolete)
 
 
 def main():
@@ -138,6 +153,8 @@ def main():
     parser.add_argument("--root", type=Path, default=SCRIPTS.parent)
     parser.add_argument("--d2", default=os.environ.get("REM_D2", "d2"), help="path to D2 0.9.0")
     parser.add_argument("--check", action="store_true", help="regenerate and compare without writes")
+    parser.add_argument("--with-diagrams", action="store_true",
+                        help="write or check every standalone D2 and SVG file alongside the offline page")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--assessments", type=Path, help="explicitly selected sanitized operational assessment export")
     selection.add_argument("--clear-assessments", action="store_true", help="replace frozen selection with explicit absence")
@@ -149,28 +166,40 @@ def main():
         root = args.root.resolve()
         model = Model(root)
         directory = root / OUTPUT
+        if (directory / "diagrams").is_symlink():
+            raise ValueError("The diagram export directory must not be a symbolic link")
         selected_path = args.assessments if args.assessments is not None else directory / SNAPSHOT
         assessments = EMPTY if args.clear_assessments or (args.assessments is None and not selected_path.exists()) else read_assessments(selected_path)
         design_path = args.design_reviews if args.design_reviews is not None else directory / DESIGN_SNAPSHOT
         design_reviews = EMPTY_DESIGN if args.clear_design_reviews or (args.design_reviews is None and not design_path.exists()) else read_design_reviews(design_path)
         outputs = render(model, args.d2, assessments, design_reviews)
-        drift = [name for name, content in outputs.items()
-                 if not (directory / name).is_file() or (directory / name).read_bytes() != content]
+        drift = []
+        for name, content in outputs.items():
+            target = directory / name
+            if target.is_symlink():
+                raise ValueError(f"Expected a generated file, found a symbolic link: {name}")
+            # The manifest covers every rendering. Loose exports are optional in
+            # a checkout, but an existing export must still match the model.
+            if name.startswith("diagrams/") and not args.with_diagrams and not target.exists():
+                continue
+            if not target.is_file() or target.read_bytes() != content:
+                drift.append(name)
         obsolete = obsolete_diagrams(directory, outputs)
         if args.check:
             if drift or obsolete:
                 names = drift + [path.relative_to(directory).as_posix() for path in obsolete]
                 print("Architecture browser drift: " + ", ".join(names), file=sys.stderr)
                 return 1
-            print(f"Architecture browser and {sum(name.endswith('.svg') for name in outputs)} diagrams current; source {model.digest}")
+            count = sum(name.endswith(".svg") for name in outputs)
+            print(f"Architecture browser current ({count} diagrams verified against manifest); source {model.digest}")
             return 0
         # Validate and compile the entire subject before publishing any output.
+        for path in obsolete:
+            path.unlink()
         for name in drift:
             target = directory / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(outputs[name])
-        for path in obsolete:
-            path.unlink()
         print(f"Generated architecture browser ({len(drift)} outputs changed); source {model.digest}")
         return 0
     except (ValueError, OSError, KeyError, TypeError, ET.ParseError, subprocess.TimeoutExpired) as error:

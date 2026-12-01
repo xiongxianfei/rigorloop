@@ -20,24 +20,25 @@ The [publication](browser/index.html#scenario/SCN-046) and [recovery](browser/in
 
 ## Generate and check
 
-Edit the owning engineering records and explicitly registered source diagrams, then run from the repository root:
+Open [the offline page](browser/index.html) to read, search, or zoom a diagram. A clean checkout includes the page, two frozen assessment selections, and a checksum manifest. The page embeds all its diagrams. The manifest identifies the complete reproducible output, including optional loose exports.
 
-```bash
+Edit the owning model record or registered diagram source. From the repository root, use D2 0.9.0 on `PATH` or set `REM_D2` to its executable. ELK lays out derived diagrams and Dagre lays out authored diagrams.
+
+```sh
 python3 scripts/render-rem-product-inventory.py
-python3 scripts/render-rem-architecture-browser.py --d2 /path/to/d2
+python3 scripts/render-rem-architecture-browser.py
 python3 scripts/render-rem-product-inventory.py --check
-python3 scripts/render-rem-architecture-browser.py --d2 /path/to/d2 --check
+python3 scripts/render-rem-architecture-browser.py --check
 ```
 
-Generation uses D2 0.9.0 with ELK for derived projections and Dagre for authored diagrams. Supply `--d2` or `REM_D2`, or put D2 on PATH. No Mermaid or browser runtime is needed to generate diagrams. Missing required tools fail generation; no implicit downloader runs in the generator. Reading needs only a browser. `--root PATH` selects a repository snapshot. Checks compare expected bytes without writing. Reload the browser after regeneration.
+The default check recompiles every diagram, verifies the complete manifest, and compares the page, selections, and any loose exports already present. It writes nothing. To obtain all standalone D2 sources and SVGs at their original paths under `browser/diagrams/`, run the following commands. Keep that directory beside the HTML so SVG links return to the browser.
 
-For reader changes, open the generated page directly and exercise the affected navigation or diagram. The generator’s byte check covers reproducibility. Automated interaction coverage was retired with the former browser test suite.
+```sh
+python3 scripts/render-rem-architecture-browser.py --with-diagrams
+python3 scripts/render-rem-architecture-browser.py --with-diagrams --check
+```
 
-`browser/` contains replaceable generated HTML, D2/SVG diagrams and a hash manifest. The shared model/projection lives in `scripts/lib/rem_architecture_model.py`; browser templates and interaction code live in `scripts/resources/rem-architecture-browser/`. The separate inventory generator owns only the marked block in `design/requirements/published-products.md`. Do not hand-edit generated output.
-
-The [REM method](../../../rem/methods/architecture-views.md) defines the concerns; the [application profile](../../support/README.md#four-plus-one-view-projection) defines their repository interpretation. Canonical records own facts and source qualifications. This directory maintains one browser presentation and this reading guide.
-
-The consolidation record (historical operational reference; original assessment unavailable in the current tree) records validation and the recovery revision for retired Markdown views and their earlier evidence links. Historical subjects retain their original meaning; current generation does not depend on retired files.
+The second check also requires every loose export to exist. Standalone files are local build outputs. Use a disposable checkout for a clean export. When a diagram is retired, generation removes its loose file only if the previous generated manifest lists it and its bytes still match. Unlisted files and local edits to retired exports stay in place. Use `--root PATH` to select a different project snapshot. After a reader change, open the page offline and exercise the affected route. The [application profile](../../support/README.md#four-plus-one-view-projection) describes the records behind the views.
 
 ## Workflow design projections
 
@@ -91,22 +92,12 @@ The Public capabilities navigation includes [Architecture browser](browser/index
 
 ## Inline diagram reading
 
-Module realization pages adapt to their available content. [MOD-009 Development](browser/index.html#development/MOD-009) shows the scoped absence of recorded detail. [MOD-006 Process](browser/index.html#process/MOD-006) displays its one Resume and coordinate work graph directly. [MOD-004 Development](browser/index.html#development/MOD-004) displays software organization, file/package containment and build/artifact graphs with section navigation. [MOD-004 Process](browser/index.html#process/MOD-004) presents three concern-ordered graphs with section navigation. Each graph retains its qualification, independent Zoom/Fit controls and expanded link. Section jumps preserve the current route; expanded pages return to the same Module and view. Sources are collapsed below the graphs, and parent-owned diagrams remain attributed links. The system overview retains its composition and scoped navigation.
+A Module page shows its registered diagrams in reading order. Use the section links, Zoom, Fit, and expanded reading controls to inspect individual graphs. Each graph carries its own source and qualification. A parent-owned diagram opens under its parent, and a Module without a diagram shows the gap.
 
-The Logical page presents responsibilities and technical components/contracts. The Development page leads with source/package organization and its rationale. [MOD-004 Development](browser/index.html#development/MOD-004) keeps the software-organization, file/package and build/artifact diagrams visible and places the existing Python and web-resource mapping in collapsed **Implementation references** below the design content. Expand it to read source links and current limitations. The table comes from the owning Module README; it is not separately authored in the browser. Design remains independent of whether implementation mappings exist.
-
-[MOD-004 Development](browser/index.html#development/MOD-004) also presents **Build and resources** after the Development diagrams. This source-owned design table explains the engine, profiles, offline resources and renderer, and links to the package-production contract. Product packaging and runtime customer snapshot generation retain their distinct owners and view concerns. Implementation references stay collapsed below the design.
-
-The [software graph](browser/index.html#development/MOD-004/proposed/topology/browser-software-organization) explains the Rust crate’s internal source units, CLI adapter source, reusable template sources and data-contract resources. The [file and package graph](browser/index.html#development/MOD-004/proposed/topology/browser-file-organization) identifies intended authored sources, bundled resources and generated package/website outputs; the owning design supplies its text tree. The [build and artifacts graph](browser/index.html#development/MOD-004/proposed/topology/browser-build-packaging) distinguishes MOD-013’s reusable CLI candidate from MOD-004’s project website assembly. The website contains platform and project data, which may be embedded together in offline HTML. Execution order and recovery remain in Process.
-
-The [Generation sequence](browser/index.html#process/MOD-004/proposed/sequence/generation-sequence) shows how those components cooperate over time: interpret the model, project browser data, render diagrams, check data/template compatibility, assemble the website and publish. A separate later reading phase loads the embedded template and data without contacting the generator. Development explains structure and the data contract; Process explains ordering and failure handoffs; Physical explains where the generator, artifacts and reader run.
-
-The [reusable template reading design](../modules/MOD-016-engineering-model-management/modules/MOD-004-engineering-context-and-traceability/README.md#reusable-template-reading-design) maps the page shell, navigation/search, view presentation, diagram controls and source disclosure to their internal browser-data inputs. RigorLoop's real pages are the primary reading example; a small independent model such as Harbor Library supplements them to expose accidental project assumptions. A universal presentation schema and a comprehensive second project are deferred.
-
-The [technology decision](../modules/MOD-016-engineering-model-management/modules/MOD-004-engineering-context-and-traceability/README.md#technology-decision) selects the existing Node CLI as a thin adapter, one Rust browser engine, bundled D2 and the plain HTML/CSS/JavaScript reader. MOD-004 Logical shows their component/contract structure and technology annotations; Development shows source/build relationships; Process shows their execution boundaries and recovery outcomes. This is the target design. The Python commands above remain the working repository generator until the packaged replacement is qualified.
-
-The [browser technical model](../modules/MOD-016-engineering-model-management/modules/MOD-004-engineering-context-and-traceability/README.md#technical-model-browser-components-and-contracts) owns component responsibilities, Module mappings, data/artifact authority and linked contracts. [MOD-004 Logical](browser/index.html#logical/MOD-004) shows its [Technical structure](browser/index.html#logical/MOD-004/proposed/topology/browser-technical-structure) inline after the collaboration overview, with section jumps and the existing zoom/expanded controls. Modules without a registered technical topic retain their existing overview. The Development diagrams and their published links remain source/build perspectives of that same design; no extra view tab or authored model copy is introduced.
-
-[Work record storage Logical](browser/index.html#logical/MOD-011) adds **Current record relationships**; [Development](browser/index.html#development/MOD-011) adds **SQLite software organization**. Its Process page also presents **Create a coherent backup** and **Restore an authorized snapshot**. These source-owned D2 views explain the schema, selected binding and explicit maintenance separately from ordinary Change transactions. They describe target behavior, not implemented SQLite support.
-
-The [Review recording sequence](browser/index.html#process/MOD-018/proposed/sequence/record-review-assessment) is under Skills and commands → Process. Its owning [request/result walkthrough](../modules/MOD-018-engineering-operations/modules/MOD-010-engineering-command-interface/README.md#review-recording-walkthrough) explains the public CLI and typed storage boundary with one complete example; it does not introduce another page or operational record.
+| If you need to understand… | Open |
+| --- | --- |
+| How a model becomes an offline page | [Generation sequence](browser/index.html#process/MOD-004/proposed/sequence/generation-sequence) |
+| Which sources, packages, and resources implement the proposed browser | [MOD-004 Development](browser/index.html#development/MOD-004). Expand **Implementation references** for the current Python and web files. |
+| Which components cooperate and why | [Browser technical structure](browser/index.html#logical/MOD-004/proposed/topology/browser-technical-structure) and the owning [technology decision](../modules/MOD-016-engineering-model-management/modules/MOD-004-engineering-context-and-traceability/README.md#technology-decision) |
+| How stored records relate and how backup or restore proceeds | [Work record storage Logical](browser/index.html#logical/MOD-011) and [Process](browser/index.html#process/MOD-011) |
+| How an independent assessment is recorded | [Review recording sequence](browser/index.html#process/MOD-018/proposed/sequence/record-review-assessment) and its [request/result walkthrough](../modules/MOD-018-engineering-operations/modules/MOD-010-engineering-command-interface/README.md#review-recording-walkthrough) |

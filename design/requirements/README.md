@@ -21,20 +21,9 @@ IRs, SRs, Features, and Functions retain `draft` status; 68 Scenarios are confir
 These are bounded definition and coverage conclusions, not requirement approval, implemented behavior, or a complete migration of existing product contracts.
 Current [Requirement Analysis](../../rem/methods/requirement-analysis.md), [Scenario Analysis](../../rem/methods/scenario-analysis.md), and [Functional Analysis](../../rem/methods/functional-analysis.md) define the method; the source register distinguishes each derivation pass.
 
-| IR | Need | SRs | Scenarios | Features |
-| --- | --- | ---: | ---: | ---: |
-| [IR-001](IR-001-preserve-engineering-knowledge-across-sessions/ir.json) | Preserve engineering knowledge across sessions | 5 | 6 | 2 |
-| [IR-002](IR-002-trace-engineering-obligations-and-responsibilities/ir.json) | Trace engineering obligations and responsibilities | 8 | 8 | 2 |
-| [IR-003](IR-003-control-engineering-changes-and-recover-prior-states/ir.json) | Control engineering changes and recover prior states | 11 | 11 | 3 |
-| [IR-004](IR-004-assess-engineering-claims-using-applicable-evidence/ir.json) | Assess engineering claims using applicable evidence | 5 | 4 | 2 |
-| [IR-005](IR-005-keep-engineering-models-valid-and-consistently-interpreted/ir.json) | Keep engineering models valid and consistently interpreted | 4 | 4 | 2 |
-| [IR-006](IR-006-guide-people-and-agents-in-authoring-engineering-models/ir.json) | Guide people and agents in authoring engineering models | 3 | 5 | 1 |
-| [IR-007](IR-007-improve-engineering-practice-from-recorded-lessons/ir.json) | Improve engineering practice from recorded lessons | 4 | 5 | 1 |
-| [IR-008](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/ir.json) | Operate on recorded engineering work through reliable explicit commands | 9 | 10 | 3 |
-| [IR-009](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/ir.json) | Carry out portable guided engineering work across the project lifecycle | 12 | 16 | 3 |
-| [IR-010](IR-010-obtain-trustworthy-compatible-rigorloop-tools/ir.json) | Obtain trustworthy compatible RigorLoop tools | 15 | 11 | 3 |
+Browse the [requirements tree](../architecture/views/browser/index.html#requirements) by stakeholder need. For the editable records, open the matching `IR-…` directory here. Each contains its own `ir.json` and the directories of its system requirements.
 
-Counts and navigation are derived from the JSON records; those records own identities, containment, and relationships.
+JSON records own identities, containment, and relationships.
 Every requirement records all seven 5W2H answers, and SRs define observable acceptance criteria and attributable scope.
 The [Scenario index](scenarios/README.md), [Features](../system/features/README.md), and [Functions](../system/functions/README.md) expose the connected model.
 
@@ -54,82 +43,9 @@ SR-014 is a constraint on existing assessment behavior; it does not create an ar
 
 The [requirement-first workflow analysis](workflow-refactor.md) refines IR-009, adds SR-079–083 and SCN-075–082, and reconciles shared guidance and assessment criteria. The [source register](sources.md#src-workflow-requirement-review) identifies the author-assessed requirement basis and SCN-075–082 confirmation under the document-based exception. The [integrated design](../architecture/README.md#requirement-first-workflow-composition) now supplies Function and AR proposals; detailed boundary design, integrated review and coordinated adoption remain outstanding; no independent review or product activation is claimed.
 
-| SR | Parent | System obligation |
-| --- | --- | --- |
-| [SR-001](IR-001-preserve-engineering-knowledge-across-sessions/SR-001-retain-engineering-definitions-across-sessions/sr.json) | IR-001 | Retain engineering definitions across sessions |
-| [SR-002](IR-001-preserve-engineering-knowledge-across-sessions/SR-002-unambiguous-entity-identity/sr.json) | IR-001 | Unambiguous entity identity |
-| [SR-003](IR-001-preserve-engineering-knowledge-across-sessions/SR-003-preserve-identity-through-entity-evolution/sr.json) | IR-001 | Preserve identity through entity evolution |
-| [SR-004](IR-001-preserve-engineering-knowledge-across-sessions/SR-004-understand-current-definitions-without-history-replay/sr.json) | IR-001 | Understand current definitions without history replay |
-| [SR-005](IR-001-preserve-engineering-knowledge-across-sessions/SR-005-retain-applicable-decision-rationale/sr.json) | IR-001 | Retain applicable decision rationale |
-| [SR-006](IR-003-control-engineering-changes-and-recover-prior-states/SR-006-resume-changes-from-recorded-work-context/sr.json) | IR-003 | Resume changes from recorded work context |
-| [SR-007](IR-003-control-engineering-changes-and-recover-prior-states/SR-007-preserve-human-authority-over-governed-decisions/sr.json) | IR-003 | Preserve human authority over governed decisions |
-| [SR-008](IR-002-trace-engineering-obligations-and-responsibilities/SR-008-author-engineering-relationships-once-and-derive-inverse-views/sr.json) | IR-002 | Author engineering relationships once and derive inverse views |
-| [SR-009](IR-002-trace-engineering-obligations-and-responsibilities/SR-009-traverse-selected-engineering-relationships-with-explicit-completeness/sr.json) | IR-002 | Traverse selected engineering relationships with explicit completeness |
-| [SR-010](IR-002-trace-engineering-obligations-and-responsibilities/SR-010-expose-gaps-and-conflicts-in-architectural-allocation/sr.json) | IR-002 | Expose gaps and conflicts in architectural allocation |
-| [SR-011](IR-002-trace-engineering-obligations-and-responsibilities/SR-011-explain-possible-change-impact-through-engineering-paths/sr.json) | IR-002 | Explain possible change impact through engineering paths |
-| [SR-012](IR-005-keep-engineering-models-valid-and-consistently-interpreted/SR-012-interpret-model-states-using-their-identified-metamodel/sr.json) | IR-005 | Interpret model states using their identified metamodel |
-| [SR-013](IR-005-keep-engineering-models-valid-and-consistently-interpreted/SR-013-diagnose-violations-of-declared-model-rules/sr.json) | IR-005 | Diagnose violations of declared model rules |
-| [SR-014](IR-005-keep-engineering-models-valid-and-consistently-interpreted/SR-014-separate-model-conformance-results-from-engineering-judgments/sr.json) | IR-005 | Separate model conformance results from engineering judgments |
-| [SR-015](IR-005-keep-engineering-models-valid-and-consistently-interpreted/SR-015-prepare-explicit-model-migrations-without-rewriting-history/sr.json) | IR-005 | Prepare explicit model migrations without rewriting history |
-| [SR-020](IR-003-control-engineering-changes-and-recover-prior-states/SR-020-identify-and-preserve-coherent-engineering-baselines/sr.json) | IR-003 | Identify and preserve coherent engineering baselines |
-| [SR-021](IR-003-control-engineering-changes-and-recover-prior-states/SR-021-compare-retained-engineering-states-with-their-original-meaning/sr.json) | IR-003 | Compare retained engineering states with their original meaning |
-| [SR-022](IR-003-control-engineering-changes-and-recover-prior-states/SR-022-recover-retained-baselines-without-altering-historical-meaning/sr.json) | IR-003 | Recover retained baselines without altering historical meaning |
-| [SR-023](IR-003-control-engineering-changes-and-recover-prior-states/SR-023-record-controlled-transitions-and-their-engineering-provenance/sr.json) | IR-003 | Record controlled transitions and their engineering provenance |
-| [SR-024](IR-003-control-engineering-changes-and-recover-prior-states/SR-024-retire-current-view-material-only-after-resolving-surviving-dependencies/sr.json) | IR-003 | Retire current-view material only after resolving surviving dependencies |
-| [SR-025](IR-004-assess-engineering-claims-using-applicable-evidence/SR-025-define-verification-against-identifiable-requirement-criteria/sr.json) | IR-004 | Define verification against identifiable requirement criteria |
-| [SR-026](IR-004-assess-engineering-claims-using-applicable-evidence/SR-026-retain-actual-verification-observations-and-execution-state/sr.json) | IR-004 | Retain actual verification observations and execution state |
-| [SR-027](IR-004-assess-engineering-claims-using-applicable-evidence/SR-027-assess-evidence-applicability-to-the-claimed-engineering-state/sr.json) | IR-004 | Assess evidence applicability to the claimed engineering state |
-| [SR-028](IR-004-assess-engineering-claims-using-applicable-evidence/SR-028-record-scoped-engineering-judgments-from-criterion-coverage/sr.json) | IR-004 | Record scoped engineering judgments from criterion coverage |
-| [SR-029](IR-004-assess-engineering-claims-using-applicable-evidence/SR-029-reassess-claim-support-after-engineering-changes/sr.json) | IR-004 | Reassess claim support after engineering changes |
-| [SR-032](IR-006-guide-people-and-agents-in-authoring-engineering-models/SR-032-select-applicable-canonical-authoring-guidance/sr.json) | IR-006 | Select applicable canonical authoring guidance |
-| [SR-033](IR-006-guide-people-and-agents-in-authoring-engineering-models/SR-033-guide-bounded-engineering-authoring-and-correction/sr.json) | IR-006 | Guide bounded engineering authoring and correction |
-| [SR-034](IR-006-guide-people-and-agents-in-authoring-engineering-models/SR-034-assess-guidance-using-semantic-authoring-outcomes/sr.json) | IR-006 | Assess guidance using semantic authoring outcomes |
-| [SR-035](IR-007-improve-engineering-practice-from-recorded-lessons/SR-035-characterize-reusable-engineering-lessons-from-supported-findings/sr.json) | IR-007 | Characterize reusable engineering lessons from supported findings |
-| [SR-036](IR-007-improve-engineering-practice-from-recorded-lessons/SR-036-present-applicable-lessons-when-preparing-engineering-work/sr.json) | IR-007 | Present applicable lessons when preparing engineering work |
-| [SR-037](IR-007-improve-engineering-practice-from-recorded-lessons/SR-037-prepare-accountable-improvements-for-controlled-adoption/sr.json) | IR-007 | Prepare accountable improvements for controlled adoption |
-| [SR-038](IR-007-improve-engineering-practice-from-recorded-lessons/SR-038-assess-improvement-effects-at-comparable-opportunities/sr.json) | IR-007 | Assess improvement effects at comparable opportunities |
-| [SR-040](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-040-preserve-explicit-command-admission-and-independent-interface-contracts/sr.json) | IR-008 | Preserve explicit command admission and independent interface contracts |
-| [SR-041](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-041-return-coherent-explicitly-selected-engineering-records-and-subject-identities/sr.json) | IR-008 | Return coherent explicitly selected engineering records and subject identities |
-| [SR-042](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-042-validate-current-operational-candidates-without-inventing-decisions/sr.json) | IR-008 | Enforce the current registered record contract without inventing decisions |
-| [SR-043](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-043-construct-lossless-updates-from-explicit-engineering-decisions/sr.json) | IR-008 | Construct lossless updates from explicit engineering decisions |
-| [SR-044](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-044-publish-record-updates-with-fresh-basis-and-coherent-durable-outcomes/sr.json) | IR-008 | Publish record updates with fresh basis and coherent durable outcomes |
-| [SR-045](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-045-recover-interrupted-record-transactions-without-guessing-or-replaying-decisions/sr.json) | IR-008 | Recover interrupted record transactions without guessing or replaying decisions |
-| [SR-046](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-046-return-bounded-faithful-command-outcomes-and-selected-explanations/sr.json) | IR-008 | Return bounded faithful command outcomes and selected explanations |
-| [SR-047](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-047-keep-local-command-diagnostics-private-and-semantically-independent/sr.json) | IR-008 | Keep local command diagnostics private and semantically independent |
-| [SR-050](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-050-expose-distinct-published-engineering-capabilities/sr.json) | IR-009 | Expose distinct published engineering capabilities |
-| [SR-051](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-051-prepare-project-portable-engineering-invocations/sr.json) | IR-009 | Prepare project-portable engineering invocations |
-| [SR-052](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-052-select-complete-resources-for-the-invoked-engineering-path/sr.json) | IR-009 | Select complete resources for the invoked engineering path |
-| [SR-053](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-053-guide-specialist-engineering-work-with-usable-scoped-outputs/sr.json) | IR-009 | Guide specialist engineering work with usable scoped outputs |
-| [SR-054](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-054-coordinate-engineering-handoffs-using-applicable-work-and-assessment-state/sr.json) | IR-009 | Coordinate engineering handoffs using applicable work and assessment state |
-| [SR-055](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-055-separate-portable-output-from-governed-recording/sr.json) | IR-009 | Separate portable output from governed recording |
-| [SR-056](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-056-preserve-guidance-meaning-and-evidence-quality-across-reading-paths/sr.json) | IR-009 | Preserve guidance meaning and evidence quality across reading paths |
-| [SR-060](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-060-produce-faithful-supported-product-candidates/sr.json) | IR-010 | Produce faithful supported product candidates |
-| [SR-061](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-061-generate-candidates-deterministically-outside-active-installations/sr.json) | IR-010 | Generate candidates deterministically outside active installations |
-| [SR-062](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-062-bind-artifact-metadata-to-actual-candidate-bytes/sr.json) | IR-010 | Bind artifact metadata to actual candidate bytes |
-| [SR-063](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-063-qualify-the-actual-executable-cli-package/sr.json) | IR-010 | Qualify the actual executable CLI package |
-| [SR-064](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-064-acquire-and-verify-a-supported-installation-candidate/sr.json) | IR-010 | Acquire and verify a supported installation candidate |
-| [SR-065](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-065-install-verified-units-within-explicit-safe-replacement-boundaries/sr.json) | IR-010 | Install verified units within explicit safe replacement boundaries |
-| [SR-066](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-066-report-installation-plans-and-outcomes-without-exposing-private-data/sr.json) | IR-010 | Report installation plans and outcomes without exposing private data |
-| [SR-067](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-067-select-compatible-release-identity-and-supported-execution-scope/sr.json) | IR-010 | Select compatible release identity and supported execution scope |
-| [SR-068](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-068-prepare-release-projections-from-one-authoritative-profile/sr.json) | IR-010 | Prepare release projections from one authoritative profile |
-| [SR-069](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-069-qualify-the-exact-prepared-release-candidate/sr.json) | IR-010 | Qualify the exact prepared release candidate |
-| [SR-070](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-070-publish-only-the-authorized-immutable-candidate/sr.json) | IR-010 | Publish only the authorized immutable candidate |
-| [SR-071](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-071-record-observed-public-release-outcomes-and-bounded-closeout/sr.json) | IR-010 | Record observed public release outcomes and bounded closeout |
-| [SR-072](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-072-recover-publication-failures-without-overwriting-public-history/sr.json) | IR-010 | Recover publication failures without overwriting public history |
-| [SR-073](IR-010-obtain-trustworthy-compatible-rigorloop-tools/SR-073-coordinate-routine-releases-from-an-authorized-workflow-start/sr.json) | IR-010 | Coordinate routine releases from an authorized workflow start |
-| [SR-074](IR-003-control-engineering-changes-and-recover-prior-states/SR-074-create-coherent-recoverable-operational-backups/sr.json) | IR-003 | Create coherent recoverable operational backups |
-| [SR-075](IR-003-control-engineering-changes-and-recover-prior-states/SR-075-restore-operational-history-without-changing-its-original-meaning/sr.json) | IR-003 | Restore operational history without changing its original meaning |
-| [SR-076](IR-003-control-engineering-changes-and-recover-prior-states/SR-076-transfer-retained-operational-work-with-explicit-project-association/sr.json) | IR-003 | Transfer retained operational work with explicit project association |
-| [SR-077](IR-003-control-engineering-changes-and-recover-prior-states/SR-077-migrate-operational-records-with-explicit-preservation-and-disposition/sr.json) | IR-003 | Migrate operational records with explicit preservation and disposition |
-| [SR-078](IR-008-operate-on-recorded-engineering-work-through-reliable-explicit-commands/SR-078-query-retained-change-history-by-selected-engineering-subject/sr.json) | IR-008 | Query retained change history by selected engineering subject |
-| [SR-079](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-079-reconcile-incoming-requests-with-existing-requirement-owners/sr.json) | IR-009 | Reconcile incoming requests with existing requirement owners |
-| [SR-080](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-080-establish-a-usable-requirement-basis-before-dependent-design/sr.json) | IR-009 | Establish a usable requirement basis before dependent design |
-| [SR-081](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-081-preserve-distinct-authoring-ownership-and-integrated-design-assessment/sr.json) | IR-009 | Preserve distinct authoring ownership and integrated design assessment |
-| [SR-082](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-082-require-one-whole-change-review-gate-after-checked-implementation/sr.json) | IR-009 | Require one whole-change review gate after checked implementation |
-| [SR-083](IR-009-carry-out-portable-guided-engineering-work-across-the-project-lifecycle/SR-083-adopt-replacement-workflow-contracts-without-reinterpreting-history/sr.json) | IR-009 | Adopt replacement workflow contracts without reinterpreting history |
+Find a system obligation in the [searchable SR list](../architecture/views/browser/index.html#search/SR-). For example, [SR-004](IR-001-preserve-engineering-knowledge-across-sessions/SR-004-understand-current-definitions-without-history-replay/sr.json) gives the conditions for understanding a definition without reconstructing its history.
 
-The [architecture model](../architecture/README.md) retains primary Module allocations for 64 Functions; four local-history Functions await allocation. Its 51 ARs comprise ten from the first detailed pilot—nine beneath IR-001 and shared interpretation AR-010 beneath SR-012 in IR-005—and 18 beneath IR-008's SR-040 through SR-047, plus 14 workflow ARs beneath SR-079–083.
-The [CLI cooperation view](../architecture/views/browser/index.html#cooperation) summarizes how those product obligations relate to their Scenarios, Functions, Modules, and Interfaces. Allocation for the remaining SRs is deferred; draft allocation does not establish implementation or satisfaction.
+Follow an SR to its allocated requirements in the [requirements tree](../architecture/views/browser/index.html#requirements). Its Functions identify accountable Modules; the [CLI cooperation view](../architecture/views/browser/index.html#cooperation) illustrates how several owners contribute to one obligation. Allocation describes design responsibility. Verification records establish what was actually assessed.
 The [parent-boundary cooperation view](../architecture/views/browser/index.html#scenarios) adds selected Interface contributions for SCN-019, SCN-053, and SCN-066. These contracts preserve the existing Scenario and requirement definitions and introduce no new ARs or allocation changes. State acquisition, guidance, authority, and evidence support each retain their declared limits; their existence does not establish complete Scenario satisfaction.
 The [original question resolutions](sources.md#src-question-resolution) remain the selected scope basis; the decomposition adds assessable obligations and logical behavior without inventing new service targets or authority policy.
 
@@ -170,7 +86,7 @@ requirements/
 ```
 
 This excerpt shows the selected naming convention using current records.
-The index above lists all IRs and SRs; the [architecture convergence view](../architecture/README.md#requirement-and-function-convergence) lists the 28 ARs and their derived parents and allocations.
+To locate another record, expand its parent in the [requirements tree](../architecture/views/browser/index.html#requirements). Select an AR to inspect its accountable Module and constrained Functions.
 
 ## Directory naming
 

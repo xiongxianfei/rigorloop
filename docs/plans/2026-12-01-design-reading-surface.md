@@ -1,0 +1,7 @@
+# Reduce noise in the engineering design
+
+Change `2026-12-01-design-reading-surface` follows the [canonical ownership plan](2026-10-04-canonical-design-ownership.md). [SR-004](../../design/requirements/IR-001-preserve-engineering-knowledge-across-sessions/SR-004-understand-current-definitions-without-history-replay/sr.json) calls for reading current definitions directly. [Composition](../../design/architecture/composition.md#repository-directory-layout) and the [application profile](../../design/support/README.md) assign facts to stable entities and derive views from them.
+
+1. Make the design entry point route a reader to a requirement, its accountable owner, and the relevant check. Replace hand-copied inventory rows with links to the editable records and existing searchable projections. Preserve decision rationale, historical scope, useful examples, and existing section links.
+2. Retain the self-contained offline HTML, frozen selections and full hash manifest. Generate loose D2 and SVG exports on request. Generation and checking must still handle existing exports, missing required artifacts, drift, and unknown files safely.
+3. Compare canonical entities, browser data, diagram bytes and manifest against the merged source. Exercise the reader routes offline, regenerate and check both layouts in an isolated checkout, and test missing and stale files. Run the essential suite. Obtain independent whole-change review, address findings, then verify the delivered diff.
