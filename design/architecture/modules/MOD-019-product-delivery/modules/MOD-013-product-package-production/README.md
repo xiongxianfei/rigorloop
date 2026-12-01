@@ -1,44 +1,10 @@
-# Package production: workflow replacement identity
+# Product package production
 
-Test scenarios and expected observations are defined in the single [system test design](../../../../../support/test-design/system-test-design.md#additional-integrated-scenarios).
+The v3 product is the complete versioned `skills/` directory at an identified revision. The release unit preserves the catalog, instructions and local resources byte for byte. [Current directory contract](packaging.md#version-3-skills-directory)
 
-This proposed extension realizes AR-041 and supplies [Installation's bounded replacement contract](../MOD-014-verified-skill-installation/README.md). Existing [Packaging](packaging.md) retains archive acquisition, target descriptors, tree-hash algorithms, normalization and qualification ownership. No current package is relabeled or claimed qualified by this design.
+## Proposed browser candidate contract
 
-## Exact package member
-
-Generate a UTF-8 JSON support member `rigorloop-workflow.json` at the archive root. Its closed shape is:
-
-```json
-{
-  "schema_version": 1,
-  "workflow_contract": "requirement-first-v1",
-  "record_contract": "rigorloop-records-v4",
-  "recording_interface": "targeted-recording-v2",
-  "required_skills": ["requirement-analysis", "requirement-review", "system-design", "architecture-design", "route", "design-review", "plan", "delivery-review", "implement", "code-review", "verify"],
-  "retired_skills": ["proposal", "proposal-review", "design"]
-}
-```
-
-The descriptor inventories installed capabilities, including optional specialist reviews; membership does not make every skill a mandatory workflow stage. Workflow owns progression and only final whole-change approval remains mandatory before Verify.
-
-
-For this profile every value and array membership/order above is exact; missing, extra, duplicate or unknown entries reject. It is a replacement contract, not an extensible arbitrary path list or project profile system. Optional support skills remain ordinary verified candidate members; they do not belong in required_skills. The two target roots derive from the trusted selected target descriptor, never from strings in this member.
-
-The member is included in the archive byte checksum and complete archive inventory, but is not installed as project policy or included in the skill-root tree hash. Root tree counts remain scoped to their declared roots; archive member counts include the support member. Existing trusted metadata/versioning and v1/v2 tree-hash compatibility remain unchanged. A local archive cannot provide its own substitute checksum trust root.
-
-Publish this replacement only under a new release identity with matching CLI-bundled trusted metadata; never replace an earlier release's archive or metadata at the same identity. The current installer checks bundled metadata against its own package release and the exact archive checksum. Therefore an old binary retains its old trusted candidate and cannot accept the new archive merely because it ignores the new support member. Qualification must exercise that old-binary/new-candidate rejection with the actual prior released binary, as well as new-binary/profile validation. A failed compatibility check cannot be bypassed with force or local-archive mode.
-
-## Production and consumer parity
-
-Canonical methods remain in `rem/`; authored entrypoints/resources remain in `skills/`. Generate the descriptor from the same fixed supported-contract constants used by package validation and installation, without independent hand-maintained target copies. Include the needed versioned method resources through the packaging boundary. Validate the actual built archive: every required entrypoint exists under the selected target root, obsolete entries/aliases are absent, and each selected conditional resource resolves within the candidate. Verify remaining workflow consumers use the same stage and review meanings; presence of four new directories alone is insufficient.
-
-Release qualifies the exact resulting candidate and CLI capability report together. This descriptor expresses required compatibility; it does not prove the installed CLI supplies it. Guidance must inspect actual capability availability and remain portable or explicitly unavailable for governed recording when no supported v4 backend exists. Installation validates identity and applies authorized units; Governance decides adoption against current policy, actual guidance and operational compatibility.
-
-## Integrity and compatibility
-
-The archive checksum binds the new member without changing the established trusted metadata format or skill-root hash preimage. This avoids a second trust mechanism and preserves unrelated public packaging guarantees. No publication, install, workflow adoption or SQLite qualification is inferred from generation.
-
-## Browser candidate contract
+This separate design has no implementation or distribution in the v3 skills directory. Earlier references to a CLI package describe the proposed browser product.
 
 [Views and traceability’s Build and resources design](../../../MOD-016-engineering-model-management/modules/MOD-004-engineering-context-and-traceability/README.md#build-and-resources) supplies the browser’s required software/resource relationships. Package production consumes that definition and owns assembly, the exact candidate inventory and its qualification. Customer snapshot generation remains MOD-004 runtime behavior; a generated snapshot does not establish a qualified distributable candidate.
 

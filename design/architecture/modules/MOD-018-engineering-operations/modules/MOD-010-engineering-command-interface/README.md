@@ -10,7 +10,6 @@ Humans and agents supply goals, authority, scope, judgments and useful evidence.
 
 ```text
 rigorloop
-├── init <agent>
 ├── change
 │   ├── create
 │   ├── context
@@ -43,7 +42,6 @@ Mutation JSON uses `--input -` on stdin, including shell redirection from a call
 
 | Command after rigorloop | Input and effect |
 | --- | --- |
-| init AGENT | No Change; codex or claude argument. Existing Installation options and replacement authority apply. |
 | change create | Explicit initial intent, request, authority and activity; creates one absent Change. |
 | change context | Read the seven-section handoff; optional bounded exact selectors through --input -. |
 | change update | Explicit related progress, evidence, rationale and retention updates; never review approval or closeout. |
@@ -60,7 +58,7 @@ Mutation JSON uses `--input -` on stdin, including shell redirection from a call
 | version | Executing package identity. |
 | --help | Usage without repository access. |
 
-Browser generate/recover do not advertise dry-run; check is their read-only comparison. Installation retains its qualified preliminary dry-run. Diagnostics, installation and browser retain separate result domains.
+Browser generate/recover do not advertise dry-run; check is their read-only comparison. The v3 local CLI rejects retired installer requests. Diagnostics and the proposed browser command retain separate result domains.
 
 ## Successor package and compatibility boundary
 

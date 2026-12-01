@@ -1,5 +1,7 @@
 # Packaging and distribution
 
+Version 3 distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
+
 MOD-019 composes IR-010's customer and maintainer outcomes across Package production (MOD-013), Skill installation (MOD-014) and Release coordination (MOD-015). It provides IF-006 to Command handling (MOD-010); its child MOD-014 performs installation. IF-005 is the internal artifact boundary. Child Functions, state and detailed contracts remain authoritative; the parent adds no duplicate Function, AR or state store.
 
 Customers obtain a complete compatible CLI, portable skills and the selected browser capability through the declared distribution path. Maintainers qualify, authorize, publish and report an identifiable version. These outcomes require a continuous identity relationship, but production, qualification, destination permission, publication authority and public observations remain separate facts. The Requirements view is an optional System view; this Module's Process view explains the cooperation behind its requirements.

@@ -1,12 +1,12 @@
 # Generated from explicit REM realization facts; do not edit.
-# Source identity: f6c2de6b49e1e8c72b5d2400dc5f8fe35abbd1a50bd1841527e47d218e5161f6
+# Source identity: 24252782dfbc8dfb3e208f24a0384803ab61b3bfb1825a21863fae80195634fa
 # Source-observed physical relationships. Names identify recorded packages, execution contexts, and placement locations; location text does not identify a machine or establish connectivity. Select a placement for exact paths and constraints. This is not deployment or artifact qualification. Storage and isolation shows every recorded state access; Consumer deployment expands archive inputs and installation destinations.
 vars: { d2-config: { layout-engine: elk } }
 direction: right
 
 n_706c6163656d656e743a4d4f442d3031303a6465706c6f796d656e743a434c492072756e74696d65207061636b616765: "CLI runtime package\n\nCLI package root" {
   link: "#physical/MOD-010"
-  tooltip: "CLI runtime package; location: CLI package root; relative paths: dist/bin/rigorloop.js; dist/lib/; dist/metadata/; package.json"
+  tooltip: "CLI runtime package; location: CLI package root; relative paths: dist/bin/rigorloop.js; dist/lib/; package.json"
   style.fill: "#EEF6F1"
   style.stroke: "#597390"
   style.font-color: "#24364A"
@@ -15,7 +15,7 @@ n_706c6163656d656e743a4d4f442d3031303a6465706c6f796d656e743a434c492072756e74696d
 }
 n_657865637574696f6e3a4d4f442d3031303a434c492070726f63657373: "CLI process\nNode.js" {
   link: "#process/MOD-010"
-  tooltip: "Conditional in-process calls: record tasks reach MOD-011; installation reaches MOD-014. No every-call ordering is implied.; Logical Interface ownership remains distinct from process placement.; Qualified Node/SQLite source realization; this mapping supplies no execution or publication evidence."
+  tooltip: "Record tasks reach MOD-011 in the local CLI process.; Logical Interface ownership remains distinct from process placement.; Qualified Node/SQLite source realization; this mapping supplies no execution or publication evidence."
   style.fill: "#ECF3FF"
   style.stroke: "#597390"
   style.font-color: "#24364A"
@@ -23,60 +23,6 @@ n_657865637574696f6e3a4d4f442d3031303a434c492070726f63657373: "CLI process\nNode
   style.border-radius: 7
 }
 n_706c6163656d656e743a4d4f442d3031303a6465706c6f796d656e743a434c492072756e74696d65207061636b616765 -> n_657865637574696f6e3a4d4f442d3031303a434c492070726f63657373: "supplies\nimplementation" {
-  style.stroke: "#526C8A"
-  style.font-color: "#344D67"
-  style.fill: "#FFFFFF"
-  style.font-size: 14
-}
-n_70726f64756365723a4d4f442d303133: "Package production" {
-  link: "#module/MOD-013"
-  tooltip: "Package production (MOD-013)"
-  style.fill: "#FFF5DB"
-  style.stroke: "#597390"
-  style.font-color: "#24364A"
-  style.font-size: 16
-  style.border-radius: 7
-}
-n_706c6163656d656e743a4d4f442d3031333a6465706c6f796d656e743a526576696577656420736f7572636520636865636b6f7574: "Reviewed source checkout\n\nSelected source\nrepository checkout" {
-  link: "#physical/MOD-013"
-  tooltip: "Reviewed source checkout; location: Selected source repository checkout; relative paths: skills/; scripts/resources/adapter-templates/; packages/rigorloop/"
-  style.fill: "#EEF6F1"
-  style.stroke: "#597390"
-  style.font-color: "#24364A"
-  style.font-size: 16
-  style.border-radius: 7
-}
-n_70726f64756365723a4d4f442d303133 -> n_706c6163656d656e743a4d4f442d3031333a6465706c6f796d656e743a526576696577656420736f7572636520636865636b6f7574: "source location" {
-  style.stroke: "#526C8A"
-  style.font-color: "#344D67"
-  style.fill: "#FFFFFF"
-  style.font-size: 14
-}
-n_706c6163656d656e743a4d4f442d3031333a6465706c6f796d656e743a5072657061726564207061636b61676520776f726b7370616365: "Prepared package\nworkspace\n\nTemporary candidate\ncheckout" {
-  link: "#physical/MOD-013"
-  tooltip: "Prepared package workspace; location: Temporary candidate checkout; relative paths: packages/rigorloop/; packages/rigorloop/dist/metadata/"
-  style.fill: "#EEF6F1"
-  style.stroke: "#597390"
-  style.font-color: "#24364A"
-  style.font-size: 16
-  style.border-radius: 7
-}
-n_70726f64756365723a4d4f442d303133 -> n_706c6163656d656e743a4d4f442d3031333a6465706c6f796d656e743a5072657061726564207061636b61676520776f726b7370616365: "workspace location" {
-  style.stroke: "#526C8A"
-  style.font-color: "#344D67"
-  style.fill: "#FFFFFF"
-  style.font-size: 14
-}
-n_706c6163656d656e743a4d4f442d3031333a6465706c6f796d656e743a50726f647563742063616e64696461746520617274696661637473: "Product candidate\nartifacts\n\nExplicit candidate\noutput directory" {
-  link: "#physical/MOD-013"
-  tooltip: "Product candidate artifacts; location: Explicit candidate output directory; relative paths: rigorloop-adapter-codex-{release}.zip; rigorloop-adapter-claude-{release}.zip; xiongxianfei-rigorloop-{version}.tgz; adapter-artifacts-{release}.json; archive-proof-{release}.json"
-  style.fill: "#EEF6F1"
-  style.stroke: "#597390"
-  style.font-color: "#24364A"
-  style.font-size: 16
-  style.border-radius: 7
-}
-n_70726f64756365723a4d4f442d303133 -> n_706c6163656d656e743a4d4f442d3031333a6465706c6f796d656e743a50726f647563742063616e64696461746520617274696661637473: "output location" {
   style.stroke: "#526C8A"
   style.font-color: "#344D67"
   style.fill: "#FFFFFF"

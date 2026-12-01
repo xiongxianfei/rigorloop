@@ -3,7 +3,7 @@
   "type": "module",
   "title": "Package production",
   "status": "draft",
-  "description": "Builds reproducible product candidates and integrity metadata from canonical sources without changing active installations.",
+  "description": "V3 supplies the complete versioned skills directory. Prior target archives and the separate proposed browser product fall outside this publication unit. Earlier design: Builds reproducible product candidates and integrity metadata from canonical sources without changing active installations.",
   "responsibilities": [
     "Select the supported canonical inventory and apply declared target transformations faithfully.",
     "Generate isolated skill and CLI candidates with complete dependencies and reproducible identity.",

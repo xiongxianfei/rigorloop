@@ -1,5 +1,7 @@
 # Engineering definition ownership
 
+Version 3 distributes only the complete `skills/` directory. The record CLI remains repository-local. Adapter production, installation and registry publication descriptions apply to earlier releases.
+
 The repository-held REM model is the entry point for current engineering meaning. Requirements live in `design/requirements/`, Features and Functions in `design/system/`, and Modules, Interfaces and their realization in `design/architecture/`. Reusable engineering methods live in `rem/`. User and contributor instructions live in `docs/`; they reference their governing definitions rather than becoming parallel design owners.
 
 ## Detailed contracts

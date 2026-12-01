@@ -6,11 +6,7 @@ resources:
     target: references/boundary-first-method-v1.md
     consumers:
       - route
-      - system-design
-      - architecture-design
-      - design-review
-      - plan
-      - delivery-review
+      - define
       - implement
-      - code-review
+      - review
       - verify

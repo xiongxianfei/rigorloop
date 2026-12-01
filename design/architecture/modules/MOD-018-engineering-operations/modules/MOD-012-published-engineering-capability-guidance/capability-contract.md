@@ -14,17 +14,14 @@ Skill owns published engineering guidance and its common invocation, resource an
 
 | Responsibility | Owner |
 | --- | --- |
-| Coordinate authorized work and resumption | route; [Workflow](../../../MOD-017-engineering-governance/modules/MOD-006-engineering-change-control/workflow.md) |
-| Interpret RR, reuse/refine requirements, assess the proposed basis | requirement-analysis; optional requirement-review |
-| Define logical behavior and accountable realization | system-design and architecture-design in one loop; optional integrated design-review |
-| Allocate delivery and proof | plan; optional delivery-review |
-| Implement with relevant checks | implement; milestones are checkpoints |
-| Assess the delivered whole Change | code-review; optional interim advice has no approval authority |
-| Assess final success and preserve compact completion | verify |
-| Diagnose defects, maintain CI, investigate uncertainty, learn and submit a PR | Scoped support capabilities under their owning methods and existing authority |
-| Establish vision, principles and repository orientation | Project Foundations |
+| Resume authorized work | route |
+| Resolve requirements, design, planning, exploration or research | define |
+| Implement work, diagnose or repair a defect, maintain CI | implement |
+| Assess requirements, design, delivery or code | review |
+| Assess scoped or final success | verify |
+| Author project vision, capture learning or prepare/submit a PR | vision, learn, pr respectively |
 
-The current canonical inventory contains 20 skills. `proposal`, `proposal-review` and combined `design` are retired from the successor package. A proposal remains valid RR input. Earlier proposals and approvals keep their original meaning and are not automatically requirement approvals. No extra skill is required for each REM entity or analysis method.
+One versioned skills/ directory carries all eight public entries. The latter three are available on demand. Methods inside a skill have distinct subjects and stop conditions. Existing operational stage, review-purpose and record vocabularies remain stable. A catalog rename does not relabel historical decisions. The versioned directory contains every entry and its local resources. Consumers select a pinned revision. No v3 installer transforms instructions or changes an existing installation.
 
 ## Subsystem design graph
 
@@ -186,7 +183,7 @@ Inspect the exact failure, make the smallest correction, run its focused check a
 
 ## Conditional resources
 
-Load only resources whose declared conditions apply. Each mutation-capable package includes its request and record schemas. Shared methods and REM excerpts are projected from their canonical owners with source identities; generated adapters are built from `skills/`. Publication and actual installed-resource checks remain owned by [Packaging](../../../MOD-019-product-delivery/modules/MOD-013-product-package-production/packaging.md). A package validation pass cannot establish semantic quality or review approval.
+Load only resources whose declared conditions apply. Each mutation-capable package includes its request and record schemas. Shared methods and REM excerpts are projected from their canonical owners with source identities; the distributed directory preserves the authored bytes in `skills/`. Publication and copied-resource checks remain owned by [Packaging](../../../MOD-019-product-delivery/modules/MOD-013-product-package-production/packaging.md). A package validation pass cannot establish semantic quality or review approval.
 
 ## Plan assets
 
@@ -196,12 +193,11 @@ Load only resources whose declared conditions apply. Each mutation-capable packa
 
 ```mermaid
 flowchart LR
-  Source["Canonical skills and projected references"] --> Package["Verified target archive"]
-  Package --> Install["Explicit target installation"]
-  Install --> Agent["Agent reads selected skill and resources"]
+  Source["Versioned skills directory"] --> Copy["Complete copy at a selected revision"]
+  Copy --> Agent["Agent reads selected skill and local resources"]
 ```
 
-A successor archive carries its workflow descriptor. Installation verifies candidate identity and explicitly preserves/removes selected obsolete units when authorized; it does not adopt governance or import records. See [Installation](../../../MOD-019-product-delivery/modules/MOD-014-verified-skill-installation/installation.md) and [MOD-014](../../../MOD-019-product-delivery/modules/MOD-014-verified-skill-installation/README.md).
+The directory identifies its edition in `VERSION`. Earlier releases and customized copies can be retained separately when selecting this catalog. Discovery does not adopt governance or import records.
 
 ## Reconciliation and historical provenance
 

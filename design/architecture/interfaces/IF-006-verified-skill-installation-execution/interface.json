@@ -3,7 +3,7 @@
   "type": "interface",
   "title": "Verified skill installation execution",
   "status": "draft",
-  "description": "Explicit supported-target installation with trusted candidate acquisition, scoped destination preflight, authorized replacement, and accurate plans/results.",
+  "description": "This installation interface is retired in v3. The operations below describe the earlier adapter distribution.",
   "operations": [
     {
       "name": "install_selected_skills",

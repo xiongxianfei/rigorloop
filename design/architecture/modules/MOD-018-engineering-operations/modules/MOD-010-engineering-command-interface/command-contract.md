@@ -14,12 +14,10 @@ The current task interface is owned by [Command handling (MOD-010)](README.md). 
 flowchart LR
   Caller["Human or skill-guided agent"] --> Commands["Command handling: admission and results"]
   Commands --> Records["Work records: coherent current state"]
-  Commands --> Installation["Installation: selected package units"]
   Records --> SQLite["Project SQLite and retained payloads"]
-  Installation --> Target["Explicit local agent target"]
 ```
 
-Command handling owns the public interface. [Records](../MOD-011-operational-record-persistence/record-contract.md) owns current operational meaning and persistence; [Installation](../../../MOD-019-product-delivery/modules/MOD-014-verified-skill-installation/installation.md) owns package effects. The MOD-010 and MOD-011 realization views provide implementation detail without merging these responsibilities.
+Command handling owns the public interface. [Records](../MOD-011-operational-record-persistence/record-contract.md) owns current operational meaning and persistence. The MOD-010 and MOD-011 realization views provide implementation detail without merging these responsibilities.
 
 ## Supported operational tasks
 
@@ -53,19 +51,19 @@ Use resource then action. Project root is explicit. Supporting account IDs are C
 
 Store tasks use `store-maintenance-v1`, explicit source/destination expectations and selected preservation scope. SQLite owns ordinary transaction recovery; explicit restore/migrate resume concerns whole-store replacement, not replay of an engineering task. Backup integrity digests are transfer checks, not attachment IDs or review approval.
 
-Installation remains under [Installation](../../../MOD-019-product-delivery/modules/MOD-014-verified-skill-installation/installation.md); diagnostics under [local observability](#local-diagnostic-logging). Git, PR and hosted CI remain optional integration surfaces and grant no workflow authority. Browser publishing remains separately qualified; this adoption does not implement a new customer browser engine.
+General diagnostics are described under [local observability](#local-diagnostic-logging). Git, PR and hosted CI remain optional integration surfaces and grant no workflow authority. Browser publishing remains separately qualified; this adoption does not implement a new customer browser engine.
 
 ## Compatibility and provenance
 
-The successor has no v3 writer, raw SQL command or storage-layout fallback. An earlier qualified executable may serve explicitly retained legacy work. The bounded v3 import adapter preserves required originals and qualified current facts; old Proposal/milestone judgments are never promoted silently. Prior interface semantics are recoverable at commit `39be9c81`, under `docs/design/cli/cli.md` and `packages/rigorloop/dist/`. Installation is not workflow adoption.
+The successor has no v3 writer, raw SQL command or storage-layout fallback. An earlier qualified executable may serve explicitly retained legacy work. The bounded v3 import adapter preserves required originals and qualified current facts; old Proposal/milestone judgments are never promoted silently. Prior interface semantics are recoverable at commit `39be9c81`, under `docs/design/cli/cli.md` and `packages/rigorloop/dist/`. Selecting the skills directory does not adopt workflow policy.
 
 ## Generic commands and local observability
 
-Operational tasks and rejected retired commands use their dedicated interface and renderer. General help/version, installation and log inspection use the shared diagnostic path. Diagnostics cannot change transaction results or engineering authority.
+Operational tasks and rejected retired commands use their dedicated interface and renderer. General help/version and log inspection use the shared diagnostic path. Diagnostics cannot change transaction results or engineering authority.
 
 ### Generic command results
 
-Help exits zero and advertises implemented commands without implying retired commands work. Version exits zero and reports the package name/version. Unknown commands return actionable invalid usage. Generic results use exit classes success/warning=0, internal error=1, blocked=2, validation failure=3, invalid usage/config=4 and refused overwrite/conflict=5; Installation supplies the relevant outcomes. Recording retains its separately defined mappings.
+Help exits zero and advertises implemented commands without implying retired commands work. Version exits zero and reports the package name/version. Unknown commands return actionable invalid usage. Generic results use exit classes success/warning=0, internal error=1, blocked=2, validation failure=3, invalid usage/config=4 and refused overwrite/conflict=5 according to the applicable command contract. Recording retains its separately defined mappings.
 
 Generic detailed JSON remains schema 1 with command, package name/version, cwd, status (`success`, `warning`, `blocked`, `error`), summary, actions, artifacts, blockers, warnings, errors and diagnostics. Actions carry type/path/status/reason; artifacts path/kind/status; diagnostics code/message and applicable path/next_action. Explicit cwd/path outputs are user-requested result data, not permission to log absolute paths. JSON stdout contains only JSON; human stdout contains human output and diagnostics may use stderr. Quiet affects nonessential human output only; debug may add diagnostic detail without removing stable fields. NO_COLOR and --no-color suppress ANSI output.
 
@@ -102,7 +100,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    Process["Local CLI process"] -->|"semantic work"| Project["Selected project / installation targets"]
+    Process["Local CLI process"] -->|"semantic work"| Project["Selected project record store"]
     Process -->|"owned names, safe events"| State["Platform user-state log directory"]
     State -->|"bounded read-only lookup"| Inspect["Log inspection result"]
 ```
@@ -145,7 +143,7 @@ These stable local references reconcile the prior document contract with the cur
 | CLI-SR-27 | Record tasks MUST use targeted-recording-v2 with rigorloop-records-v4, and schema-4 result envelopes. Store maintenance uses its independently versioned store-maintenance-v1 input. Unknown or mixed contracts reject before mutation. |
 | CLI-SR-28 | The successor MUST remove operational v3 writers and old public record-store/context families. Legacy source reading remains confined to qualified import and repository historical validation, never residue-selected dispatch. |
 | CLI-SR-29 | Local observability MUST follow the Local diagnostic logging contract above, preserving bounded private non-authoritative logs. Logging cannot change command semantics, authoritative state or exit status, and is not operational evidence. |
-| CLI-SR-30 | Installation, diagnostics, operational records and maintenance MUST retain their declared independent input/result domains. Init schema 2 reports actual per-unit replacement/retirement outcomes; generic logging does not run around operational tasks. |
+| CLI-SR-30 | General diagnostics and operational recording/maintenance MUST retain their independent input and result domains. V3 MUST reject retired installer commands before project or diagnostic writes. |
 | CLI-SR-32 | Retired workflow-context discovery MUST NOT remain a public successor command. Project capabilities and explicitly selected Change context supply factual reads without inferring activation or requirement acceptance. |
 | CLI-SR-31 | The retired scripts/query-change-record.py path is not an available command. Remove exclusive callers and tests while preserving current query, validation and maintenance safety without a legacy execution fallback. |
 

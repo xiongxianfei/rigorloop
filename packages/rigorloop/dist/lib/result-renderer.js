@@ -4,7 +4,7 @@ const OBSERVABILITY_STATES = new Set(["recorded", "degraded", "disabled"]);
 const CONCISE_FIELDS = new Set([
   "schema_version", "projection", "invocation_id", "command", "operation", "status", "exit_code",
   "change_id", "lifecycle_revision", "state_changed", "next_operation", "codes", "finding_ids",
-  "milestone_ids", "observability", "unit_results",
+  "milestone_ids", "observability",
 ]);
 
 function unique(values) {
@@ -63,7 +63,6 @@ export function projectConciseResult(result, options = {}) {
     finding_ids: unique([...(result.finding_ids ?? []), ...identities.filter((item) => /^F(?:-|\d)/i.test(String(item)))]),
     milestone_ids: unique([...(result.milestone_ids ?? []), result.effective_state?.active_milestone, ...identities.filter((item) => /^M\d+$/i.test(String(item)))]),
     observability,
-    unit_results: result.command === 'init' ? result.unit_results : undefined,
   });
   for (const field of Object.keys(projected)) {
     if (!CONCISE_FIELDS.has(field)) throw new Error(`Unsupported concise result field ${field}`);

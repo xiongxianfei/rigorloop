@@ -65,7 +65,7 @@ Untriggered resources do not block `LR0-route-result`.
 
 The trigger permits a session; evidence controls capture. A single event remains `observation` or `no-durable-lesson` without a reusable pattern or systemic gap. Trigger type does not lower this standard.
 
-Maintainer-driven rule adoption without accumulated evidence is not durable capture. Without repeated review findings, repeated incidents, failed smoke patterns, recurring validation gaps, or prior session evidence, classify the item as `direction`, not `durable-lesson`, and treat it as RR input for requirement-analysis. Resulting accepted obligations may later guide an architectural decision.
+Maintainer-driven rule adoption without accumulated evidence is not durable capture. Without repeated review findings, repeated incidents, failed smoke patterns, recurring validation gaps, or prior session evidence, classify the item as `direction`, not `durable-lesson`, and treat it as RR input for the requirements method in `define`. Resulting accepted obligations may later guide an architectural decision.
 
 Contributor confirmation settles classification only, not destination mutation. Candidate classifications may be recorded; effects require confirmation.
 

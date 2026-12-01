@@ -3,7 +3,7 @@
   "type": "interface",
   "title": "Verifiable product candidate artifacts",
   "status": "draft",
-  "description": "Faithful product artifacts and attributable metadata exchanged between production, release qualification, and verified installation, with candidate checks and published trust kept distinct.",
+  "description": "V3 selects the complete versioned skills directory at one source revision for independent qualification and authorized publication. Earlier design: Faithful product artifacts and attributable metadata exchanged between production, release qualification, and verified installation, with candidate checks and published trust kept distinct.",
   "operations": [
     {
       "name": "provide_product_candidate",
@@ -55,7 +55,7 @@
     {
       "source": "SRC-CUSTOMER-BROWSER-DESIGN",
       "locator": "IF-005",
-      "basis": "System and Architecture Design from SR-084\u2013088 and refined SR-060; proposed responsibility, contract and realization only. No implementation, platform qualification or product availability is established."
+      "basis": "System and Architecture Design from SR-084–088 and refined SR-060; proposed responsibility, contract and realization only. No implementation, platform qualification or product availability is established."
     }
   ]
 }

@@ -12,17 +12,15 @@ The current workflow is owned by [Change control (MOD-006)](README.md). Its requ
 
 ```text
 Request / proposal / issue / incident (RR input)
-  → requirement-analysis
-  → system-design ↔ architecture-design
-  → proportionate plan → implement
-  → whole-change code-review → final verify → authorized PR
+  → define (requirements, design and proportionate plan) → implement
+  → independent whole-change review (code purpose) → final verify → authorized PR
 ```
 
 Requirement Analysis decides reuse, refinement or creation of IR/SR and supporting Feature/Scenario definitions. The responsible author selects a usable requirement basis without an intermediate approval; unfinished Functions or ARs remain design work. System Design defines logical behavior; Architecture Design assigns Module accountability, Interfaces, realization and ARs. Work on them in one iterative loop, updating only affected owners and material interactions. A usable combined design supports proportionate planning without a Design or Delivery Review gate.
 
 Requirement, integrated Design and Delivery Reviews are available when requested or useful for a consequential uncertainty. They are not default prerequisites. An optional assessment cannot grant execution authority, hide an unresolved decision or replace final whole-change review. Explicitly relied-on formal judgments retain their support requirements; recorded adverse findings remain actionable.
 
-Route coordinates authorized work from the current handoff. It cannot supply a specialist's judgment, expand user authority or settle an upstream defect by assigning a downstream task. Wrong needs or obligations return to requirement-analysis; logical behavior to system-design; allocation, Interfaces and ARs to architecture-design; delivery sequencing and proof allocation to plan; code defects to implement or bugfix.
+Route coordinates authorized work from the current handoff. It cannot supply a specialist's judgment, expand user authority or settle an upstream defect by assigning a downstream task. Definition issues return to the responsible requirements, design or plan author through define. Implementation corrections and bounded defect repairs return to implement.
 
 ## Milestones and reviews
 
@@ -40,11 +38,11 @@ An isolated specialist invocation remains isolated unless broader work is author
 
 ## Optional discovery
 
-Explore and Research are optional support, selected by the decision owner. Explore expands an unclear problem or solution space; Research resolves bounded factual uncertainty among known options. Use both only when each has a distinct material question, and neither when ordinary inspection suffices. Explicit standalone invocation produces the owning discovery artifact; incidental investigation can remain within the decision owner's work. Neither activity grants downstream authority or substitutes for requirement/design ownership.
+Exploration and research are optional define methods, selected by the decision owner. Explore expands an unclear problem or solution space; Research resolves bounded factual uncertainty among known options. Use both only when each has a distinct material question, and neither when ordinary inspection suffices. Explicit standalone invocation produces the owning discovery artifact; incidental investigation can remain within the decision owner's work. Neither activity grants downstream authority or substitutes for requirement/design ownership.
 
 ## Adoption and compatibility
 
-The successor pairs requirement-first-v1 skills with targeted-recording-v2 / rigorloop-records-v4. Installation and a prepared Adoption do not activate workflow policy. Active work requires an explicit compatible disposition, including unresolved dependencies and current authority. Earlier executables retain their own declared contracts; the successor has no residue-selected fallback or v3 writer.
+The versioned directory is sufficient for portable use. Projects selecting managed recording supply a compatible targeted-recording-v2 / rigorloop-records-v4 executable. Copying skills or preparing an Adoption does not activate workflow policy. Active work requires an explicit compatible disposition, including unresolved dependencies and current authority. Earlier executables retain their own declared contracts; the successor has no residue-selected fallback or v3 writer.
 
 Legacy Proposal and milestone approvals retain their original scope. Explicit import preserves selected originals and maps only qualified current facts. It does not promote old judgments or bulk-delete `docs/changes/`. The adoption plan's private prior executable records bootstrap progress until the successor qualifies.
 

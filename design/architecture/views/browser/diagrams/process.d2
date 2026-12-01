@@ -1,12 +1,12 @@
 # Generated from explicit REM realization facts; do not edit.
-# Source identity: f6c2de6b49e1e8c72b5d2400dc5f8fe35abbd1a50bd1841527e47d218e5161f6
+# Source identity: 24252782dfbc8dfb3e208f24a0384803ab61b3bfb1825a21863fae80195634fa
 # Edges are recorded conditional calls, not invocation sequence.
 vars: { d2-config: { layout-engine: elk } }
 direction: down
 
 n_657865637574696f6e3a303a4d4f442d303130: "CLI process\nNode.js" {
   link: "#process/MOD-010"
-  tooltip: "Conditional in-process calls: record tasks reach MOD-011; installation reaches MOD-014. No every-call ordering is implied.; Logical Interface ownership remains distinct from process placement.; Qualified Node/SQLite source realization; this mapping supplies no execution or publication evidence."
+  tooltip: "Record tasks reach MOD-011 in the local CLI process.; Logical Interface ownership remains distinct from process placement.; Qualified Node/SQLite source realization; this mapping supplies no execution or publication evidence."
   style.fill: "#F6F9FF"
   style.stroke: "#93A9C6"
   style.font-size: 18
@@ -29,15 +29,6 @@ n_657865637574696f6e3a303a4d4f442d303130: "CLI process\nNode.js" {
     style.font-size: 16
     style.border-radius: 7
   }
-  n_4d4f442d303134: "Skill installation" {
-    link: "#module/MOD-014"
-    tooltip: "Skill installation (MOD-014)"
-    style.fill: "#ECF3FF"
-    style.stroke: "#597390"
-    style.font-color: "#24364A"
-    style.font-size: 16
-    style.border-radius: 7
-  }
   n_49462d303034: "Entry contract\nScoped public command\nexecution" {
     link: "#interface/IF-004"
     tooltip: "Scoped public command execution (IF-004); entry contract declared for this execution context"
@@ -51,14 +42,6 @@ n_657865637574696f6e3a303a4d4f442d303130: "CLI process\nNode.js" {
   n_4d4f442d303130 -> n_4d4f442d303131: "Operational\nrecord access\nand publication" {
     link: "#interface/IF-003"
     tooltip: "Operational record access and publication (IF-003); conditional call"
-    style.stroke: "#526C8A"
-    style.font-color: "#344D67"
-    style.fill: "#FFFFFF"
-    style.font-size: 14
-  }
-  n_4d4f442d303130 -> n_4d4f442d303134: "Verified skill\ninstallation\nexecution" {
-    link: "#interface/IF-006"
-    tooltip: "Verified skill installation execution (IF-006); conditional call"
     style.stroke: "#526C8A"
     style.font-color: "#344D67"
     style.fill: "#FFFFFF"

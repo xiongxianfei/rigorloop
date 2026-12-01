@@ -15,8 +15,7 @@
       "environment": "Node.js",
       "modules": [
         "MOD-010",
-        "MOD-011",
-        "MOD-014"
+        "MOD-011"
       ],
       "entry_interfaces": [
         "IF-004"
@@ -26,15 +25,10 @@
           "caller": "MOD-010",
           "callee": "MOD-011",
           "interface": "IF-003"
-        },
-        {
-          "caller": "MOD-010",
-          "callee": "MOD-014",
-          "interface": "IF-006"
         }
       ],
       "constraints": [
-        "Conditional in-process calls: record tasks reach MOD-011; installation reaches MOD-014. No every-call ordering is implied.",
+        "Record tasks reach MOD-011 in the local CLI process.",
         "Logical Interface ownership remains distinct from process placement.",
         "Qualified Node/SQLite source realization; this mapping supplies no execution or publication evidence."
       ]

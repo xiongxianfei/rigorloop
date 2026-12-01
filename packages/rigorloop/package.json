@@ -1,6 +1,6 @@
 {
   "name": "@xiongxianfei/rigorloop",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Requirement-first engineering for AI coding agents: current handoffs, independent review, verification and local SQLite records.",
   "keywords": [
     "ai-agents",
@@ -13,9 +13,6 @@
     "code-review",
     "repository-workflow",
     "cli",
-    "npm-package",
-    "claude-code",
-    "codex",
     "workflow",
     "testing",
     "validation"
@@ -28,12 +25,6 @@
   "bin": {
     "rigorloop": "dist/bin/rigorloop.js"
   },
-  "files": [
-    "dist/",
-    "package.json",
-    "README.md",
-    "LICENSE"
-  ],
   "scripts": {
     "test": "node --test \"test/**/*.test.js\""
   },
@@ -43,5 +34,6 @@
   "license": "MIT",
   "engines": {
     "node": ">=24.15.0 <25"
-  }
+  },
+  "private": true
 }

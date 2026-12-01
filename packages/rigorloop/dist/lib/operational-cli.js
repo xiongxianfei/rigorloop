@@ -69,7 +69,7 @@ export async function executeOperationalCli(args) {
     if(capability) {
       let store,limitation=null;
       try{store=await inspectStore(root);}catch(error){store={state:'unavailable',revision:null,observation:null,database_schema:null,maintenance:null};limitation=error.operationalCode?error.message:'Store inspection unavailable.';}
-      const description={interface:INTERFACE,record_contract:CONTRACT,workflow_contract:'requirement-first-v1',operations:[...operations].map(name=>name.replace('.',' ')).concat(['capabilities','init','logs','version','--help']).sort()};
+      const description={interface:INTERFACE,record_contract:CONTRACT,workflow_contract:'requirement-first-v1',operations:[...operations].map(name=>name.replace('.',' ')).concat(['capabilities','logs','version','--help']).sort()};
       const output={...description,backend_available:store.state==='ready'||store.state==='absent',limitation:limitation??(store.state==='maintenance'?'Explicit maintenance recovery is pending.':null),identity:'sha256:'+createHash('sha256').update(JSON.stringify(description)).digest('hex'),store};
       return {exitCode:0,output:JSON.stringify(output)+'\n'};
     }

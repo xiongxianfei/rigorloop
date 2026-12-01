@@ -13,3 +13,6 @@ node_modules/
 
 # Project-local operational databases, payloads, diagnostics and recovery state
 .rigorloop/
+
+# Local task briefs
+/tasks/
